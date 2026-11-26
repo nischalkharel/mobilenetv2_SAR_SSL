@@ -11,9 +11,9 @@ showed the opposite from a second scene archive: plain DINO on FAIR-CSAR tiles t
 SSL. So the sign is a property of the pool. `RegionSSL/pool_hit_rate.py` named a candidate cause, measured with the
 method's own windows and the method's own label-free bright regions: on SARDet 27 % of DINO's global views and 42 %
 of its local views hold no bright content at all, driven by the ship-at-sea sources (Shipdataset 45 / 65 %, HRSID
-65 / 81 %), while the land sources sit near 1 to 20 %; on the FAIR tiles the rates are 7 / 15 % (48 smoke tiles; the
-full file is on CRC). Annotated objects point the other way (32 % of SARDet global views hold an object, 11 % of
-FAIR's), so plain DINO seems to need structure in its views, not objects.
+65 / 81 %), while the land sources sit near 1 to 20 %; on all 19,036 FAIR tiles the rates are 13 / 20 %. Annotated
+objects point the other way (32 % of SARDet global views hold an object, 10 % of FAIR's), so plain DINO seems to
+need structure in its views, not objects.
 
 This study tests the cause inside one pool, with everything else held fixed: plain DINO trained on parts of the
 SARDet pool that differ in how much structure a random view sees, each for the same number of steps as the full-pool
@@ -58,10 +58,11 @@ What DINO's own views see on each subset (`RegionSSL/pool_hit_rate.py --pool sar
 | dense | 2.5 % | 11.0 % | 0.0 % | 38 % |
 | sparse | 51.4 % | 73.5 % | 19.0 % | 27 % |
 | random half | 27.0 % | 42.3 % | 9.4 % | 33 % |
-| FAIR-CSAR tiles (48 smoke tiles) | 7.3 % | 15.1 % | 0.0 % | 11 % |
+| FAIR-CSAR tiles (all 19,036) | 13.4 % | 19.8 % | 7.3 % | 10 % |
 
-So dense is the SARDet part that looks like FAIR in this respect and sparse is the opposite; the object column barely
-moves, which is the point: the subsets differ in structure per view, not in objects per view.
+So the land subset sits at FAIR's level, dense is cleaner than FAIR, and sparse and sea are the opposite; the object
+column barely moves, which is the point: the subsets differ in structure per view, not in objects per view. The
+sharpest prediction from this table: DINO on land should transfer about like DINO on FAIR did (+1.8 / +4.1 / +2.4).
 
 Matched steps: the whole-pool DINO run did 100 epochs x 1,469 = 146,900 steps with a 10-epoch (14,690-step) lr
 warmup; each subset gets round(146,900 / steps_per_epoch) epochs and round(14,690 / steps_per_epoch) warmup epochs,

@@ -1,7 +1,7 @@
 # GradientRegions: DINOSAR's content map as a third region proposer
 
-Status 2026-11-25: built, smoke-tested on the PC (proposer on the SARDet and FAIR tiles pools, SSL smoke for the
-gradient row and its control on both pools), registered in every table; not run on CRC.
+Status 2026-11-26: proposer run on CRC for both full pools (2026-11-25, CPU, a few minutes each); the 12 SSL chains
+(rog / rogr on the SARDet pool, frog5 / frogr5 on the FAIR tiles, 3 splits) launched 2026-11-26; fine-tunes pending.
 
 ## 1. Why
 
@@ -45,8 +45,9 @@ the map, connected components, min area 12 px, at most 20 boxes per image by map
 | SARMAE teacher (c11) | 57 % | 12 % | 17.5 | 16 px (44) |
 | gradient content | 59.6 % | 23.9 % | 8.2 | 21 px (104) |
 
-48 FAIR-CSAR tiles (smoke): reached 38.9 % (rule 22.2 %), centres on an object 6.7 % (rule 1.5 %), 13.1 regions per
-tile, extent median 23 px. So the gradient map is the most precise object finder of the three and has the longest
+Full-pool proposer runs on CRC, 300 sampled images each (`regions_box_agreement.json`): SARDet, gradient reached
+55.5 % (rule 59.9 %), centres on an object 23.0 % (rule 6.2 %), 8.7 regions per scene (rule 29.5); FAIR-CSAR tiles,
+gradient reached 49.8 % (rule 33.8 %), centres 5.1 % (rule 1.6 %), 13.7 regions per tile (rule 30.0). So the gradient map is the most precise object finder of the three and has the longest
 size tail. If it still ties the brightness rule after SSL, that is the fourth proposer-independent result and the
 "coarse objectness is enough" reading stands against the strongest label-free proposer in the literature.
 
