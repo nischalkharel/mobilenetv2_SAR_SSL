@@ -370,6 +370,33 @@ function diagSVG(chart, W) {
   return {svg: s, table, legend};
 }
 // ---------------------------------------------------------------- chart block: header, tools, body
+const POOL_NAMES = {none: "none (the ImageNet start)", atr: "ATRNet-STAR chips (65,387 unlabeled chips)", sardet: "SARDet-100K scenes (94,034 scenes)", fair_tiles: "FAIR-CSAR tiles (19,036 native 1 m tiles)", fair_down: "FAIR-CSAR tiles, downsampled (10,769)"};
+const TEST_KEY = {atrnet_acc: ["ATRNet-STAR chips, 1 / 3 / 10 % of the labels", "ATRNet-STAR official test set, 40 vehicle types"], sardet_map: ["SARDet-100K detection labels, 1 / 3 / 10 %", "SARDet-100K official test set, 6 classes"], sardet_chip_mpc: ["SARDet-100K chips, 1 / 3 / 10 % of the labels", "clean SARDet-100K test chips, 6 classes"], fair_chip_mpc: ["FAIR-CSAR chips, 1 / 3 / 10 % of the labels", "clean FAIR-CSAR test chips, 22 classes"]};
+function keyLine(parts) { return `<div class="dkey" role="note">${parts.map(([k, v]) => `<span><b>${esc(k)}</b>${esc(v)}</span>`).join("")}</div>`; }
+function chartKey(chart, test) {   // what every chart was made from: the unlabeled pile, the labeled fine-tuning set, the test set, the repetitions
+  if (chart.datasets) return keyLine([["key", chart.datasets]]);
+  const diag = chart.kind === "diagnostic" || chart.test === "diagnostic";
+  const ids = new Set();
+  (chart.rows || []).forEach(r => r.method_id && ids.add(String(r.method_id).replace(/^diag-/, "")));
+  (chart.panels || []).forEach(p => (p.rows || []).forEach(r => r.method_id && ids.add(String(r.method_id).replace(/^diag-/, ""))));
+  (chart.pairs || []).forEach(p => { if (p.a) ids.add(p.a); if (p.b) ids.add(p.b); });
+  (chart.marks || []).forEach(m => m.method_id && ids.add(m.method_id));
+  if (chart.reference && chart.reference.method_id) ids.add(chart.reference.method_id);
+  if (chart.second_reference && chart.second_reference.method_id) ids.add(chart.second_reference.method_id);
+  const files = diag ? ["classification", "chips", "fair_chips", "detection"] : (test ? [test.data_file] : []);
+  const pools = [], budgets = chart.budgets || BUDGETS, splits = chart.splits || [1, 2, 3]; let noSSL = false, repMin = Infinity, repMax = 0;
+  ids.forEach(id => {
+    let m = null; for (const f of files) { const d = DATA[f]; if (d && d.ok && d.byId[id]) { m = d.byId[id]; break; } }
+    if (!m) return;
+    const p = m.ssl || "none"; if (p === "none") noSSL = true; else if (!pools.includes(p)) pools.push(p);
+    if (!diag) { let n = 0; budgets.forEach(b => splits.forEach(sp => { if (cellOk(m.cells && m.cells[`${b}/${sp}`])) n++; })); const per = Math.round(n / budgets.length); if (per > 0) { repMin = Math.min(repMin, per); repMax = Math.max(repMax, per); } }
+  });
+  const ssl = pools.length ? pools.map(p => POOL_NAMES[p] || p).join(" and ") + (noSSL ? ", plus no SSL (the ImageNet start) as the reference" : "") : (noSSL ? "none: the ImageNet start only" : "see the chart title");
+  const parts = [["self-supervised training on", ssl]];
+  if (!diag && test) { const tk = TEST_KEY[test.id] || [test.dataset, test.dataset]; parts.push(["fine-tuned on", tk[0]], ["tested on", tk[1]], ["repetitions", repMax ? (repMin === repMax ? `${repMax} per bar` : `${repMin} to ${repMax} per bar (see the dots)`) : "–"]); }
+  else parts.push(["shown as", "a diagnostic measurement, not a test score"]);
+  return keyLine(parts);
+}
 function chartHeader(chart, test) {
   const diag = chart.kind === "diagnostic" || chart.test === "diagnostic";
   let title = chart.title || "";
@@ -388,7 +415,7 @@ function renderChart(host, chart) {
   if (hasBars && chart.kind !== "curve") tools.push(`<button type="button" data-t="dots" aria-pressed="${st.dots}">show repetitions</button>`);
   if (hasPairs && hasBars) tools.push(`<button type="button" data-t="view" aria-pressed="${st.view === "pairs"}">show differences</button>`);
   tools.push(`<button type="button" data-t="table" aria-pressed="false">show as table</button>`);
-  host.innerHTML = `${chartHeader(chart, test)}<div class="tools">${tools.join("")}</div><div class="sv ${st.dots ? "" : "nodots"} ${chart.animate === "none" ? "" : `anim anim-${esc(chart.animate || "grow")}`}"></div><div class="extra"></div>${chart.note ? `<p class="note">${chart.note}</p>` : ""}`;
+  host.innerHTML = `${chartHeader(chart, test)}<div class="tools">${tools.join("")}</div><div class="sv ${st.dots ? "" : "nodots"} ${chart.animate === "none" ? "" : `anim anim-${esc(chart.animate || "grow")}`}"></div><div class="extra"></div>${chart.note ? `<p class="note">${chart.note}</p>` : ""}${chartKey(chart, test)}`;
   const provenance = chart.source ? `<div class="source">In our files these values live in: <code>${esc(chart.source)}</code></div>` : "";
   const sv = host.querySelector(".sv"), extra = host.querySelector(".extra");
   if (!diag && !test) { sv.innerHTML = `<p class="err">This chart names a test ("${esc(chart.test)}") that the page does not know.</p>`; return; }
@@ -421,14 +448,16 @@ function cropVars(c) { return c ? `--l:${(-c.x / c.w * 100).toFixed(3)}%;--t:${(
 function zoomTransform(f) { const S = 1 / Math.max(f.w, f.h, 0.05); return `scale(${S.toFixed(3)}) translate(${(-(f.x + f.w / 2 - 0.5 / S) * 100).toFixed(2)}%, ${(-(f.y + f.h / 2 - 0.5 / S) * 100).toFixed(2)}%)`; }
 function figureHTML(b) {
   const wh = ["full", "medium", "small", "thumb"].includes(b.width_hint) ? b.width_hint : "full", inline = b.inline_preview !== false, scroll = !!b.max_height_px;
-  const frameCls = `frame${scroll ? " scroll" : ""}${b.reveal === "zoom-out" && b.focus ? " zoom" : b.reveal === "pan" ? " pan" : ""}`;
+  const plain = !scroll && !b.crop && !(b.reveal === "zoom-out" && b.focus) && b.reveal !== "pan";
+  const frameCls = `frame${scroll ? " scroll" : ""}${b.crop ? " crop" : ""}${plain ? " plain" : ""}${b.reveal === "zoom-out" && b.focus ? " zoom" : b.reveal === "pan" ? " pan" : ""}`;
   const style = `${scroll ? `max-height:${+b.max_height_px}px;` : ""}${b.reveal === "zoom-out" && b.focus ? `--zoom:${zoomTransform(b.focus)};` : ""}`;
   const img = `<img src="${esc(b.src)}" alt="${esc(b.alt || "")}" loading="lazy" data-fig style="${cropVars(b.crop)}">`;
   const mb = b.bytes ? ` (${(b.bytes / 1048576).toFixed(1)} MB)` : "";
-  const open = (b.click_to_open || !inline) ? `<div class="open"><a href="${esc(b.src)}" target="_blank" rel="noopener">open the full-size file${mb} ↗</a></div>` : "";
+  const open = (b.click_to_open || !inline) ? `<div class="open"><button type="button" class="lb-launch" data-lightbox="${esc(b.src)}">view the full picture${mb}</button> <a href="${esc(b.src)}" target="_blank" rel="noopener">open the file in a new tab ↗</a></div>` : "";
+  const dk = b.datasets ? keyLine([["key", b.datasets]]) : "";
   // the key translates the labels printed on the picture (internal names); it stays one click away instead of in the caption area
   const key = b.key ? `<details class="key"><summary>What the labels printed on the picture mean</summary><p>${esc(b.key)}</p></details>` : "";
-  const fig = `<figure class="fig ${wh}">${inline ? `<div class="${frameCls}" style="${style}" data-pan="${b.reveal === "pan" ? 1 : 0}">${b.click_to_open ? `<a href="${esc(b.src)}" target="_blank" rel="noopener" aria-label="open the full-size figure">${img}</a>` : img}</div>` : ""}${open}<figcaption>${b.caption || ""}</figcaption>${key}</figure>`;
+  const fig = `<figure class="fig ${wh}">${dk}${inline ? `<div class="${frameCls}" style="${style}" data-pan="${b.reveal === "pan" ? 1 : 0}" title="click to view the full picture">${img}</div>` : ""}${open}<figcaption>${b.caption || ""}</figcaption>${key}</figure>`;
   return b.collapsed ? `<details class="coll blk rv"><summary>${esc(b.collapse_title || "show the figure")}</summary>${fig}</details>` : `<div class="blk rv">${fig}</div>`;
 }
 function fitFigure(img) {   // once the picture is known: aspect ratio of the frame from the natural size and the crop; pan distance
@@ -516,10 +545,10 @@ function startWindows(host, p) {
   draw(views[0], left); draw(views[1], right);
   views.forEach(v => { v.classList.remove("in"); void v.offsetWidth; v.classList.add("in"); });
   let text = counterText();
-  if (text == null) {   // measured in the drawing: is each window centred on something bright? (the middle third of the window holds bright pixels)
+  if (text == null) {   // measured in the drawing: is each window centered on something bright? (the middle third of the window holds bright pixels)
     const centred = (img, wins) => { const sh = wins.map(w => brightShare(img, {x: w.x + w.s / 3, y: w.y + w.s / 3, s: w.s / 3})); return sh.some(x => x == null) ? null : sh.filter(x => x > 0.03).length; };
     const a = centred(views[0].querySelector("img"), left), b = centred(imgR, right);
-    text = a == null || b == null ? "" : `In this drawing, windows centred on something bright: random windows (left) <b>${a} of ${left.length}</b> · ${p.mode === "random-vs-regions" ? "windows on the bright blobs" : "windows"} (right) <b>${b} of ${right.length}</b>.`;
+    text = a == null || b == null ? "" : `In this drawing, windows centered on something bright: random windows (left) <b>${a} of ${left.length}</b> · ${p.mode === "random-vs-regions" ? "windows on the bright blobs" : "windows"} (right) <b>${b} of ${right.length}</b>.`;
   }
   counter.innerHTML = text;
 }
@@ -690,7 +719,7 @@ function panelHTML(f) {
   const ds = f.datasets || {};
   return `<div class="p-top"><div class="eyebrow">${ch ? `<button type="button" class="pill" data-jump="${esc(ch.id)}" data-close="1">chapter ${ch.number}</button>` : ""}<span>${esc(colourLabel(f.colour))}</span>${f.colour_note ? `<span>· ${esc(f.colour_note)}</span>` : ""}</div><button type="button" class="close" aria-label="close the panel">close ✕</button></div>
     <h2 id="panel-title">${dotHTML(f.colour)}<span>${esc(f.plain_title)}</span></h2>
-    <p class="why"><b>Why this colour:</b> ${esc(f.one_line_why_colour)}</p>
+    <p class="why"><b>Why this color:</b> ${esc(f.one_line_why_colour)}</p>
     <div class="status">${esc(f.status || "")}${f.date ? ` · ${esc(f.date)}` : ""}</div>
     ${badgesHTML(f)}
     <h4>What we trained on, fine-tuned on, tested on</h4>
@@ -708,6 +737,52 @@ function panelHTML(f) {
     <h4>Links</h4><div class="links">${(f.links || []).map(l => `<a href="${esc(l.href)}">${esc(l.text)} →</a>`).join("") || "–"}</div>
     <h4>In our files this is called</h4><div class="internal">${esc(String(f.internal_names || "–").replace(/^In our files (this is called|these are)\s*/i, ""))}</div>
     <div class="nav">${prev ? `<button type="button" data-open="${esc(prev.id)}">← previous finding</button>` : ""}${next ? `<button type="button" data-open="${esc(next.id)}">next finding →</button>` : ""}</div>`;
+}
+// ---------------------------------------------------------------- picture viewer (click a picture: zoom, drag, close, back where you were)
+function ensureLightbox() {
+  let lb = $("lightbox"); if (lb) return lb;
+  lb = document.createElement("div"); lb.id = "lightbox"; lb.hidden = true; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", "picture viewer");
+  lb.innerHTML = `<div class="lb-bar"><span class="lb-cap"></span><span class="lb-tools"><button type="button" data-lb="-" aria-label="zoom out">−</button><span class="lb-pct">100 %</span><button type="button" data-lb="+" aria-label="zoom in">+</button><button type="button" data-lb="fit">fit</button><button type="button" data-lb="1">1:1</button><a class="lb-open" target="_blank" rel="noopener">open file ↗</a><button type="button" class="lb-close" data-lb="close" aria-label="close the picture viewer">✕</button></span></div><div class="lb-stage"><img alt=""></div><p class="lb-hint">scroll or pinch to zoom · drag to move · double-click to zoom in and out · Esc or ✕ to close</p>`;
+  document.body.appendChild(lb);
+  const st = lb._st = {s: 1, x: 0, y: 0, fit: 1, drag: null, prevFocus: null, prevOverflow: "", scrollY: 0};
+  const img = lb.querySelector("img"), stage = lb.querySelector(".lb-stage"), pct = lb.querySelector(".lb-pct");
+  const apply = () => { img.style.transform = `translate(${st.x}px, ${st.y}px) scale(${st.s})`; pct.textContent = Math.round(st.s * 100) + " %"; };
+  const fit = () => { const W = stage.clientWidth, H = stage.clientHeight, w = img.naturalWidth || 1, h = img.naturalHeight || 1; st.fit = Math.min(W / w, H / h, 1); st.s = st.fit; st.x = (W - w * st.s) / 2; st.y = (H - h * st.s) / 2; apply(); };
+  const zoomAt = (f, cx, cy) => { const ns = Math.min(Math.max(st.s * f, st.fit * 0.5), 16), k = ns / st.s; st.x = cx - (cx - st.x) * k; st.y = cy - (cy - st.y) * k; st.s = ns; apply(); };
+  lb._fit = fit;
+  stage.addEventListener("wheel", e => { e.preventDefault(); const r = stage.getBoundingClientRect(); zoomAt(e.deltaY < 0 ? 1.2 : 1 / 1.2, e.clientX - r.left, e.clientY - r.top); }, {passive: false});
+  const pts = new Map(); let pinch = null;
+  stage.addEventListener("pointerdown", e => { pts.set(e.pointerId, e); stage.setPointerCapture(e.pointerId); if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = {d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), s: st.s}; st.drag = null; } else { st.drag = {x: e.clientX - st.x, y: e.clientY - st.y}; stage.classList.add("dragging"); } });
+  stage.addEventListener("pointermove", e => {
+    if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, e);
+    if (pinch && pts.size === 2) { const [a, b] = [...pts.values()], d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), r = stage.getBoundingClientRect(); zoomAt((pinch.s * d / Math.max(1, pinch.d)) / st.s, (a.clientX + b.clientX) / 2 - r.left, (a.clientY + b.clientY) / 2 - r.top); return; }
+    if (st.drag) { st.x = e.clientX - st.drag.x; st.y = e.clientY - st.drag.y; apply(); }
+  });
+  const up = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (!pts.size) { st.drag = null; stage.classList.remove("dragging"); } };
+  stage.addEventListener("pointerup", up); stage.addEventListener("pointercancel", up);
+  stage.addEventListener("dblclick", e => { const r = stage.getBoundingClientRect(); if (st.s > st.fit * 1.05) fit(); else zoomAt(2 * st.fit / st.s, e.clientX - r.left, e.clientY - r.top); });
+  lb.addEventListener("click", e => { const b = e.target.closest("[data-lb]"); if (!b) return; const r = stage.getBoundingClientRect(), cx = r.width / 2, cy = r.height / 2, k = b.dataset.lb; if (k === "close") closeLightbox(); else if (k === "+") zoomAt(1.25, cx, cy); else if (k === "-") zoomAt(1 / 1.25, cx, cy); else if (k === "fit") fit(); else if (k === "1") zoomAt(1 / st.s, cx, cy); });
+  addEventListener("resize", () => { if (!lb.hidden) fit(); });
+  return lb;
+}
+function openLightbox(src, caption) {
+  const lb = ensureLightbox(), img = lb.querySelector("img"), st = lb._st;
+  st.prevFocus = document.activeElement; st.scrollY = window.scrollY; st.prevOverflow = document.body.style.overflow; document.body.style.overflow = "hidden";
+  lb.querySelector(".lb-cap").textContent = (caption || "").slice(0, 200); lb.querySelector(".lb-open").href = src;
+  lb.hidden = false; img.style.transform = ""; if (img.getAttribute("src") !== src) img.src = src;
+  const ready = () => lb._fit(); if (img.complete && img.naturalWidth) ready(); else img.addEventListener("load", ready, {once: true});
+  lb.querySelector(".lb-close").focus({preventScroll: true});
+}
+function closeLightbox() {
+  const lb = $("lightbox"); if (!lb || lb.hidden) return;
+  lb.hidden = true; document.body.style.overflow = lb._st.prevOverflow; window.scrollTo(0, lb._st.scrollY);
+  const f = lb._st.prevFocus; if (f && f.focus) f.focus({preventScroll: true});
+}
+function lightboxFromClick(e) {
+  const btn = e.target.closest("[data-lightbox]"); if (btn) { e.preventDefault(); const fig = btn.closest("figure"), cap = fig && fig.querySelector("figcaption"); openLightbox(btn.dataset.lightbox, cap ? cap.textContent : ""); return true; }
+  const im = e.target.closest(".fig .frame img, .panel .thumbs img, .fig .crop-wrap img"); if (!im) return false;
+  e.preventDefault(); const fig = im.closest("figure"), cap = fig ? fig.querySelector("figcaption") : null;
+  openLightbox(im.dataset.full || im.currentSrc || im.src, cap ? cap.textContent : (im.alt || "")); return true;
 }
 let lastFocus = null, hideTimer = null;
 const PAGE_PARTS = () => document.querySelectorAll(".top, .readbar, .story-strip, .story-layout");
@@ -777,7 +852,7 @@ function blockHTML(b, chapter, isLast) {
 }
 function chapterHTML(c, isLast) {
   const L = STORY.legend || {};
-  const side = c.colour ? `<button type="button" class="dotbtn" data-open="${esc(c.finding_id || "")}" aria-label="open the finding of this chapter" ${c.finding_id ? "" : "disabled"}>${dotHTML(c.colour)}</button><span class="cname">${esc(colourLabel(c.colour))}</span>${c.finding_id ? `<span>click the dot for the evidence</span>` : ""}` : `<span>${c.number === 0 ? "the opening" : "a primer: no result yet"}</span>`;
+  const side = c.colour ? `<button type="button" class="dotbtn" data-open="${esc(c.finding_id || "")}" aria-label="open the finding of this chapter" ${c.finding_id ? "" : "disabled"}>${dotHTML(c.colour)}</button><span class="cname">${esc(c.colour ? colourLabel(c.colour) : c.id === "ch-overview" ? "an overview: every result here is told in full further down" : colourLabel(c.colour))}</span>${c.finding_id ? `<span>click the dot for the evidence</span>` : ""}` : `<span>${c.number === 0 ? "the opening" : "a primer: no result yet"}</span>`;
   return `<section class="ch" id="${esc(c.id)}" data-n="${c.number}">
     <div class="ch-head rv"><div><div class="eyebrow"><span class="n">Chapter ${c.number}</span><span>${esc(c.eyebrow || "")}</span></div><h2>${esc(c.title)}</h2>${c.question ? `<p class="q"><b>The question:</b> ${esc(c.question)}</p>` : ""}</div><div class="side">${side}${c.date && !/\d{4}-\d{2}-\d{2}/.test(c.eyebrow || "") ? `<span>${esc(c.date)}</span>` : ""}</div></div>
     ${(c.blocks || []).map(b => blockHTML(b, c, isLast)).join("")}
@@ -795,7 +870,7 @@ function lastChapterExtrasHTML(c) {
   const scale = !hasNumbers && sw ? calloutHTML({type: "callout", tone: "numbers", items: [{value: String(sw.ssl_runs), label: `completed self-supervised training runs${sw.ssl_runs_detail ? ` (${sw.ssl_runs_detail})` : ""}`}, {value: String(sw.finetunes), label: `completed fine-tuning runs${sw.finetunes_detail ? ` (${sw.finetunes_detail})` : ""}`}, {value: `about ${sw.gpu_hours}`, label: "graphics-card hours of self-supervised training"}, {value: String(sw.finetune_hours), label: "hours of fine-tuning"}], footnote: [sw.hardware, sw.counting_rule, sw.footnote].filter(Boolean).join(" ")}) : "";
   // when the chapter's own text already lists the findings by colour (links to #finding-id), the renderer's list is not repeated, so the page ends on the chain
   const ownLists = (c.blocks || []).some(b => b.type === "text" && /href=["']#/.test(String(b.html || "")));
-  return `${lists && !ownLists ? `<div class="blk rv"><div class="eyebrow" style="margin-bottom:8px">Every finding, by colour (click one for its evidence)</div><div class="clist">${lists}</div></div>` : ""}
+  return `${lists && !ownLists ? `<div class="blk rv"><div class="eyebrow" style="margin-bottom:8px">Every finding, by color (click one for its evidence)</div><div class="clist">${lists}</div></div>` : ""}
     ${STORY.limits && STORY.limits.length && !inProse(STORY.limits) ? `<div class="blk rv"><div class="eyebrow">The honest limits</div><ol class="limits">${STORY.limits.map(l => `<li>${esc(l)}</li>`).join("")}</ol></div>` : ""}
     ${STORY.next && STORY.next.length && !inProse(STORY.next) ? `<div class="blk rv"><div class="eyebrow">What is next, cheapest first</div><ul class="nextl">${STORY.next.map(l => `<li>${esc(l)}</li>`).join("")}</ul></div>` : ""}
     ${scale ? `<div class="blk">${scale}</div>` : ""}`;
@@ -817,7 +892,7 @@ function stripHTML() {
 }
 function keyHTML() {
   const L = STORY.legend || {}, order = L.order || COLOURS, cols = L.colours || {};
-  return `<div class="eyebrow">Colour key</div>${order.map(c => `<div class="k-row">${dotHTML(c)}<div><b>${esc((cols[c] || {}).label || c)}</b><span>${esc((cols[c] || {}).meaning || "")}</span></div></div>`).join("")}${L.badge_note ? `<div class="k-note">${esc(L.badge_note)}</div>` : ""}`;
+  return `<div class="eyebrow">Color key</div>${order.map(c => `<div class="k-row">${dotHTML(c)}<div><b>${esc((cols[c] || {}).label || c)}</b><span>${esc((cols[c] || {}).meaning || "")}</span></div></div>`).join("")}${L.badge_note ? `<div class="k-note">${esc(L.badge_note)}</div>` : ""}`;
 }
 function footHTML() {
   const m = STORY.meta || {}, sw = STORY.scale_of_work || {};
@@ -875,12 +950,13 @@ async function main() {
   chaps.querySelectorAll(".fig .frame.zoom, .fig .frame.pan").forEach(observe);
   // interactions
   document.addEventListener("click", e => {
+    if (lightboxFromClick(e)) return;
     const o = e.target.closest("[data-open]"); if (o && o.dataset.open) { e.preventDefault(); openFinding(o.dataset.open); return; }
     const j = e.target.closest("[data-jump]"); if (j && j.dataset.jump) { e.preventDefault(); jumpTo(j.dataset.jump); return; }
     const rc = e.target.closest(".rc-toggle"); if (rc) { const box = rc.closest(".recap"), open = box.classList.toggle("open"); rc.textContent = open ? "show the latest step only" : "show the whole chain"; rc.setAttribute("aria-expanded", String(open)); return; }
     if (e.target === $("panelbg")) closePanel();
   });
-  document.addEventListener("keydown", e => { if (e.key === "Escape") closePanel(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") { const lb = $("lightbox"); if (lb && !lb.hidden) { closeLightbox(); return; } closePanel(); } });
   const sj = $("strip-jump"); if (sj) sj.addEventListener("change", () => { if (sj.value) jumpTo(sj.value); sj.value = ""; });
   addEventListener("hashchange", applyHash);
   let rt = null; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => REDRAW.forEach(h => { if (h._redraw) h._redraw(); }), 220); });
