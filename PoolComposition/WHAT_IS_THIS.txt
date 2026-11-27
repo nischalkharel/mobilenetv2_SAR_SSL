@@ -24,6 +24,16 @@ resolution too. Matched steps AND matched warmup steps: every subset trains for 
 14,690-step warmup (halves 200 epochs / warmup 20; land 165 / 16; sea 254 / 25; data/counts.json; train_ssl.py refuses
 a config that disagrees). The pool is the audited SSL pool (official train scenes only; val and test never read).
 
+Result (2026-11-27, tracker c15)
+--------------------------------
+All 15 runs done. ATRNet test accuracy 1 / 3 / 10 %: whole pool 17.8 / 41.8 / 72.3; dense 16.9 / 42.3 / 72.0; sparse
+15.6 / 40.3 / 72.2; random half 17.4 / 42.9 / 72.1; land 15.8 / 40.6 / 72.1; sea 16.4 / 42.5 / 72.0; no SSL 20.7 /
+43.4 / 71.7; plain DINO on FAIR tiles 22.6 / 47.5 / 74.2. Spread across the six SARDet pools 2.2 / 2.7 / 0.3 points;
+all below no SSL at 1 % on every split (at 3 % clearly only the sparse half). The prediction (land / dense up, sea / sparse down) did NOT hold: dense minus sparse
++1.3 / +2.0 / -0.2, land minus sea -0.6 / -1.9 / +0.1, random half = whole pool. The empty-view explanation of c13 is
+at most a minor part of the cause (the emptiest half is 2.2 / 1.6 below the whole pool); the archive-level cause is
+open (sensor / resolution mix; 78 % of the pool's images are 256-px pictures upscaled to 512 px). DESIGN.md section 6.
+
 Method
 ------
 RegionDINO in mode "scene" (RegionSSL engine): no object views, no region file, the same views, head, loss and

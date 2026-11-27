@@ -1,7 +1,7 @@
 # GradientRegions: DINOSAR's content map as a third region proposer
 
-Status 2026-11-26: proposer run on CRC for both full pools (2026-11-25, CPU, a few minutes each); the 12 SSL chains
-(rog / rogr on the SARDet pool, frog5 / frogr5 on the FAIR tiles, 3 splits) launched 2026-11-26; fine-tunes pending.
+Status 2026-11-27: done. 12 SSL runs (2026-11-26, 3 splits each) and their fine-tunes on ATRNet chips, SARDet chips
+and FAIR chips are in; results in section 6 and tracker conclusion c14. Study closed as a proposer question.
 
 ## 1. Why
 
@@ -46,7 +46,7 @@ the map, connected components, min area 12 px, at most 20 boxes per image by map
 | gradient content | 59.6 % | 23.9 % | 8.2 | 21 px (104) |
 
 Full-pool proposer runs on CRC, 300 sampled images each (`regions_box_agreement.json`): SARDet, gradient reached
-55.5 % (rule 59.9 %), centres on an object 23.0 % (rule 6.2 %), 8.7 regions per scene (rule 29.5); FAIR-CSAR tiles,
+55.5 % (rule 59.9 %), centres on an object 23.0 % (rule 6.2 %), 8.7 usable regions per scene (rule 29.5); FAIR-CSAR tiles,
 gradient reached 49.8 % (rule 33.8 %), centres 5.1 % (rule 1.6 %), 13.7 regions per tile (rule 30.0). So the gradient map is the most precise object finder of the three and has the longest
 size tail. If it still ties the brightness rule after SSL, that is the fourth proposer-independent result and the
 "coarse objectness is enough" reading stands against the strongest label-free proposer in the literature.
@@ -64,3 +64,35 @@ and SARDet chips. Proposer jobs: CPU, well under an hour each.
 
 See WHAT_IS_THIS.txt. Run folders: `outputs/ssl/<stamp>_regiondino_o_gradient[_random]_ssl_mobilenetv2_split<s>_seed<s-1>/`
 (SARDet pool) and `FAIR_chips/outputs/ssl/<stamp>_fair_rog[r]_tiles500_ssl_mobilenetv2_split<s>_seed<s-1>/`.
+
+## 6. Results (2026-11-27, tracker c14)
+
+Mean over three splits at 1 / 3 / 10 % labels; per-split pairs in `SARDet_to_ATR/outputs/compare/cross_dataset.md`,
+`SARDet_chips/outputs/compare/chips.md`, `FAIR_chips/outputs/compare/chips.md`.
+
+| test | gradient regions | brightness rule | gradient-size random control | plain DINO (same pool) |
+|---|---|---|---|---|
+| ATRNet chips, SSL on SARDet (accuracy) | 26.6 / 49.9 / 74.2 | 27.2 / 49.0 / 73.7 | 20.1 / 44.5 / 72.3 | 17.8 / 41.8 / 72.3 |
+| ATRNet chips, SSL on FAIR tiles 500 ep (accuracy) | 27.6 / 49.9 / 74.5 | 26.8 / 50.0 / 74.7 | 23.5 / 47.3 / 73.8 | 22.6 / 47.5 / 74.2 |
+| FAIR chips, SSL on FAIR tiles 500 ep (mean per-class) | 28.9 / 34.0 / 44.7 | 28.6 / 34.0 / 43.7 | 26.3 / 31.2 / 41.4 | 27.3 / 32.9 / 43.6 |
+| SARDet chips, SSL on SARDet (mean per-class) | 81.8 / 91.9 / 97.1 | 82.4 / 91.9 / 96.8 | 81.9 / 91.8 / 96.9 | 82.2 / 92.1 / 97.0 |
+| SARDet chips, SSL on FAIR tiles (mean per-class) | 80.6 / 91.2 / 97.0 | 82.5 / 90.6 / 96.7 | 80.7 / 91.6 / 97.0 | 81.1 / 92.8 / 97.2 |
+
+Paired per split: gradient minus rule is -0.6 / +1.0 / +0.5 on ATRNet from SARDet (7 of 9 pairs positive, one split
+-2.2 at 1 %), +0.8 / 0.0 / -0.1 on ATRNet from FAIR (5 of 9), +0.3 / 0.0 / +1.0 on FAIR chips (7 of 9): a tie within
+about a point everywhere, a small but consistent 3 % edge on the SARDet pool (+0.7 / +0.9 / +1.3) and no 10 % one. Gradient minus its own
+size-matched control: +6.5 / +5.5 / +1.9 (ATRNet from SARDet), +4.1 / +2.6 / +0.7 (ATRNet from FAIR), +2.6 / +2.8 /
++3.3 (FAIR chips): 27 of 27 pairs positive. SARDet chips: null, as every row (c09). Full-pool proposer check: the
+gradient map centres on an annotated object 23 % of the time (rule 6 %), reaches 55.5 % of boxes (rule 59.9 %), 8.7
+usable regions per scene on the 300 checked scenes (rule 29.5); on FAIR 5.1 % / 49.8 % / 13.7 (rule 1.6 % / 33.8 % / 30.0).
+
+Reading: the third label-free finder gives the same answer as the SARMAE teacher (c11, c12, c13): placing object-sized
+views on bright structure is what carries the gain on the chip transfer (on the ATRNet test each finder beats its size-matched random
+control by 3 to 7 points at 1 % labels; on FAIR chips the gradient map and the teacher do, the brightness rule does
+not, -0.2 at 1 %), and a finder that is three to four times as precise about annotated
+objects, with a third as many regions, transfers the same. For the paper: DINOSAR's content map (the map only; its
+anchor picker, crop sampler, ViT backbone and losses were not run) works no better than a pixel rule inside this view
+policy, so the view policy carries the result and the
+method stays cheap. A tie within about one point of the mean on three splits is a tie at this precision (95 % intervals of
+about 3 points at 1 % labels), not proof of equality; across the three finders the gaps reach 1.9 points (teacher
+minus rule at 1 % from the SARDet pool).

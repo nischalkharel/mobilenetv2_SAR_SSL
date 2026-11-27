@@ -22,10 +22,16 @@ Measured on 300 SARDet-100K scenes (annotations read only to measure): objects r
 61.7 %, SARMAE teacher 57 %), region centres on an object 23.9 % (rule 7.0 %, teacher 12 %), 8.2 regions per scene
 (rule 27.5), extent median 21 px (rule 10, teacher 16). The most precise finder of the three.
 
-Status (2026-11-25)
--------------------
-Built and smoke-tested on the PC (proposer on both pools, SSL for the gradient row and its control on the SARDet
-pool and on the FAIR-CSAR tiles). Nothing run on CRC yet. Rows it adds: SARDet pool -> ATRNet transfer (XA ...
+Status (2026-11-27): done, tracker c14
+--------------------------------------
+Proposer run on CRC for both pools (2026-11-25); 12 SSL runs (2026-11-26) and all fine-tunes done 2026-11-27.
+Result: the gradient finder TIES the brightness rule on the three tests that can separate methods (ATRNet from SARDet 26.6 / 49.9 / 74.2 vs 27.2 /
+49.0 / 73.7; ATRNet from FAIR 27.6 / 49.9 / 74.5 vs 26.8 / 50.0 / 74.7; FAIR chips 28.9 / 34.0 / 44.7 vs 28.6 / 34.0 /
+43.7; SARDet chips saturated, cannot tell) and beats its own size-matched random control on 27 of 27 pairs of the three informative
+tests (+6.5 / +5.5 / +1.9, +4.1 / +2.6 / +0.7, +2.6 / +2.8 / +3.3). Third finder, same answer as the SARMAE teacher:
+on the chip transfer, placement on bright structure carries the gain and the finder's precision does not (the map
+only was ported; DINOSAR's full recipe was not run). DESIGN.md section 6 has the table.
+Built and smoke-tested on the PC 2026-11-25 (proposer on both pools, SSL for the gradient row and its control). Rows it adds: SARDet pool -> ATRNet transfer (XA ...
 gradient regions / gradient-size random windows), SARDet chips, optional detection; FAIR tiles 500 epochs ->
 FAIR chips (fair_rog_tiles500 / fair_rogr_tiles500) and the XF transfer.
 

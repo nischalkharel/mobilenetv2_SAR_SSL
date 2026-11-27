@@ -1,8 +1,8 @@
 # PoolComposition: does what the scene pool contains set the sign of plain scene SSL?
 
-Status 2026-11-26: built, smoke-tested on the PC (lists, SSL on three subset pools, fine-tune naming), reviewed by
-an agent (five documentation / design items, all applied below), registered in the transfer table and the tracker; not
-run on CRC.
+Status 2026-11-27: done. 15 SSL runs (launched 2026-11-26 evening, all completed) and the 15 ATRNet fine-tunes are
+in; results in section 6 and tracker conclusion c15. The prediction of section 1 did NOT hold: no subset moves plain
+DINO out of the whole-pool band. Built and reviewed 2026-11-26.
 
 ## 1. The question
 
@@ -100,3 +100,43 @@ of an effect and differences of 2 points or more are detectable; finer differenc
 
 See WHAT_IS_THIS.txt. Run folders `outputs/ssl/<stamp>_dino_<subset>_ssl_mobilenetv2_split<s>_seed<s-1>/`; fine-tunes
 in `SARDet_to_ATR/outputs/finetune/<stamp>_XA_dino_<subset>_sardetssl_mobilenetv2[_labeled_set_<b>pct][_split<s>]_seed0/`.
+
+## 6. Results (2026-11-27, tracker c15)
+
+ATRNet-STAR SOC-40 test accuracy, mean over three splits at 1 / 3 / 10 % labels (`SARDet_to_ATR/outputs/compare/cross_dataset.md`):
+
+| pool for plain DINO | scenes | epochs | 1 % | 3 % | 10 % | minus whole pool | minus no SSL |
+|---|---|---|---|---|---|---|---|
+| whole SARDet pool (reference) | 94,034 | 100 | 17.8 | 41.8 | 72.3 | - | -3.0 / -1.6 / +0.5 |
+| dense scenes only | 47,017 | 200 | 16.9 | 42.3 | 72.0 | -0.9 / +0.4 / -0.3 | -3.9 / -1.2 / +0.2 |
+| sparse scenes only | 47,017 | 200 | 15.6 | 40.3 | 72.2 | -2.2 / -1.6 / -0.1 | -5.2 / -3.2 / +0.4 |
+| random half (size control) | 47,017 | 200 | 17.4 | 42.9 | 72.1 | -0.3 / +1.1 / -0.1 | -3.3 / -0.5 / +0.4 |
+| land sources only | 57,036 | 165 | 15.8 | 40.6 | 72.1 | -2.0 / -1.3 / -0.2 | -5.0 / -2.8 / +0.4 |
+| sea sources only | 36,998 | 254 | 16.4 | 42.5 | 72.0 | -1.4 / +0.6 / -0.3 | -4.3 / -0.9 / +0.3 |
+| no SSL (ImageNet start) | - | - | 20.7 | 43.4 | 71.7 | | |
+| plain DINO on FAIR-CSAR tiles, 500 epochs (the comparison point) | 19,036 | 500 | 22.6 | 47.5 | 74.2 | +4.8 / +5.6 / +1.9 | +1.8 / +4.1 / +2.4 |
+
+Spread across the six SARDet pools: 2.2 / 2.7 / 0.3 points. Every subset is below no SSL at 1 % on every split (0 of 15
+pairs positive); at 3 % clearly only the sparse half (-2.9 / -2.1 / -4.5), the other four within three-split noise
+of it (2 of 15 pairs positive); at 10 % all within half a point of it. Dense minus sparse (disjoint halves of the
+same size, same passes): +1.3 / +2.0 / -0.2, splits positive 2 of 3 / 3 of 3 / 1 of 3: a small effect in the predicted direction at 1 and 3 %, far short of the 4.8 /
+5.6-point gap to the FAIR row. Land minus sea: -0.6 / -1.9 / +0.1 (1 of 3, 0 of 3, 2 of 3): a tie at 1 %, opposite to the prediction at 3 %. Random half
+minus whole pool: -0.3 / +1.1 / -0.1: half the images with twice the passes costs nothing. Land, whose view statistics
+match FAIR's (background-only views 14 / 27 % vs 13 / 20 %), is 6.8 / 6.9 / 2.1 below DINO on FAIR (9 of 9 pairs);
+dense, cleaner than FAIR in that respect (2.5 / 11 %), is still 3.9 below no SSL at 1 % on every split; the sparse
+half is 2.2 / 1.6 below the whole pool, so the empty-view share has a small effect in the predicted direction.
+
+Reading: the empty-view explanation of section 1 is at most a minor part of the cause. At the precision three splits give (differences of
+about 2 points are detectable), no re-selection of the SARDet pool by bright-area density, by land or sea source, or by
+size changes the sign of plain DINO's transfer; whatever makes this archive a poor pool for plain DINO is shared by all
+five of its large, overlapping parts. Candidates not tested here: the mix of sensors and resolutions (0.1 to 25 m)
+across nine detection datasets, and the one property every part keeps and FAIR lacks: 78 % of the pool's images are
+smaller than 512 px (76 % are 256 x 256) and are upscaled to 512 px before views are cut (72 to 88 % in every part),
+against FAIR-CSAR's single sensor, single 1 m resolution and native 512-px tiles. The constructive side is unchanged: the object-only view policy lifts
+the same whole pool to 27.2 / 49.0 / 73.7, so changing where the views are cut inside each image does what changing
+which images are in the pool did not. Limits: one architecture, one target test, three splits; dense / sparse moves
+source shares as well as content (section 2); FAIR had 500 epochs on 19k tiles, these pools 100 to 254 epochs on 37k
+to 94k scenes (steps matched, repetitions not). Cheapest next probes of the archive-level cause: plain DINO on the one
+SARDet source that matches FAIR-CSAR in sensor, resolution and native size (SAR-AIRcraft: Gaofen-3, 1 m, native 512-px
+scenes; OGSOD is 3 m and 256-px), the downsampled FAIR pool (configs exist), the
+reverse direction. None is needed for the method claim.

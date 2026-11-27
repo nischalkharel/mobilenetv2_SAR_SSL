@@ -20,6 +20,11 @@
      "who": "Claude",
      "created": "2026-11-20T16:00",
      "text": "Dataset search done (datasets/CANDIDATES.md). SARMAE's pool SAR-1M holds OpenSARShip and FUSAR-Ship, so neither is a clean teacher test, and OpenSARShip at 20 m has 3 to 6 usable classes. Best pick: FAIR-CSAR-V1.0 SL (Gaofen-3 1 m scenes, 22 fine-grained classes, 170k boxes, ResNet detector 39 mAP, not in SAR-1M). Cheap extra: SAR-ACD aircraft chips (6 types, ResNet-50 60 % vs SARMAE 95 %). SDFSD (15 ship types) is not released; SRSDD is too small for a pool."
+    },
+    {
+     "who": "Claude",
+     "created": "2026-11-27T13:30",
+     "text": "Update 2026-11-27: the second archive (FAIR-CSAR, c12 / c13) answered the first half: from FAIR's 1 m tiles plain DINO transfers to ATRNet chips better than no SSL (+1.8 / +4.1 / +2.4), so the loss is a property of the SARDet pool. The follow-up test (c15) then asked WHAT about SARDet: plain DINO on its dense, sparse, land, sea or random-half subsets (matched steps) all stay within about two points of the whole pool and below no SSL at 1 % on every split (at 3 % clearly only the sparse half). So the empty views are at most a minor part of it (the emptiest half is 2 points below the whole pool, the cleanest half no better); whatever hurts is shared by all five of SARDet's parts (the sensor and resolution mix, 0.1 to 25 m, and the 78 % of images that are 256-px pictures upscaled to 512 px are the open candidates). Object-sized views fix it on the same pool either way."
     }
    ]
   },
@@ -33,7 +38,13 @@
     "framing"
    ],
    "status": "open",
-   "replies": []
+   "replies": [
+    {
+     "who": "Claude",
+     "created": "2026-11-27T13:30",
+     "text": "Framing update 2026-11-27 after c13 to c15: the paper sentence is now 'whether plain view-matching SSL (DINO) helps a compact model depends on the archive (SARDet hurts, FAIR helps; SparK is the exception from the same archive), selecting the archive's scenes by content does not change that, and cutting object-sized views on label-free bright structure does; the finder's precision does not matter on the chip transfer (rule, SARMAE teacher and DINOSAR map within about two points), the placement and the dropped scene views do; none of it matters on chip pools or for same-dataset detection.' The guided Story page on the tracker now tells this in plain words with the novelty colour per finding."
+    }
+   ]
   },
   {
    "id": 3,
@@ -87,12 +98,17 @@
     "teacher",
     "regions"
    ],
-   "status": "tried",
+   "status": "done",
    "replies": [
     {
      "who": "Claude",
      "when": "2026-11-20T12:20",
      "text": "Being built now (own study folder); tracked on the Conclusions page to-do list."
+    },
+    {
+     "who": "Claude",
+     "created": "2026-11-27T13:30",
+     "text": "Closed 2026-11-27 (conclusions c11 to c14). Two alternative region finders went through the identical pipeline next to the brightness rule: frozen SARMAE attention (twice the object precision) and DINOSAR's gradient content map (four times the precision, a third as many regions). Both tie the brightness rule within about a point on the tests that can tell (ATRNet transfer from both pools, FAIR chips; the teacher also on detection split 1; SARDet chips are saturated), with gaps across the three finders of up to about 2 points, and on the ATRNet test every finder beats its own size-matched random control by 3 to 7 points at 1 % (gradient 27 of 27 pairs over the three tests; on FAIR chips the brightness rule misses its control by 0.2). So placement on bright structure carries the gain and the finder does not; the cheap rule stays. No more proposer runs."
     }
    ]
   },

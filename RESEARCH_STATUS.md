@@ -1,7 +1,7 @@
-# Research status, 2026-11-26: what we have, what it shows, what is missing
+# Research status, 2026-11-27: what we have, what it shows, what is missing
 
 One document, updated in place when something changes. The numbers come from the tracker (`tracker/`, conclusions
-c01 to c13 in `tracker/web/conclusions.js`); every experiment is named SSL-dataset / FINETUNE-dataset /
+c01 to c15 in `tracker/web/conclusions.js`); every experiment is named SSL-dataset / FINETUNE-dataset /
 TEST-dataset / technique. Accuracies are mean per-class accuracy on the test set unless said otherwise, averaged
 over three splits (each split = its own labeled draw and its own SSL seed), at 1 / 3 / 10 % of the labels.
 
@@ -31,14 +31,18 @@ views, same optimizer; the FAIR runs at 100 and at 500 epochs):
 - ViewScale: the object-only recipe with fixed-size random windows (32 / 64 / 128 / 256 / 512 px).
 - TeacherRegions: the object-only recipe with regions proposed by a frozen SAR foundation model (SARMAE ViT-B
   attention) instead of the pixel rule, with a size-matched random control.
+- GradientRegions: the object-only recipe with regions from DINOSAR's ratio-gradient content map (the published
+  content-aware-crop recipe), with a size-matched random control; both pools.
+- PoolComposition: plain DINO on five fixed subsets of the SARDet pool (dense / sparse by label-free bright area, a
+  random half, land / sea by source), matched to the whole pool's steps and warmup, tested on ATRNet chips.
 
 Evaluations: ATRNet chip classification (SSL on ATRNet chips = in-domain; SSL on SARDet scenes = cross-dataset);
 SARDet detection (Faster R-CNN, mAP@0.5:0.95); SARDet chip classification; FAIR-CSAR chip classification (SSL on
 FAIR tiles = same dataset; SSL on SARDet scenes = cross-dataset). Plus frozen-backbone response maps on chips and
 scenes (where the network looks).
 
-Scale of what exists: 87 completed SSL runs, 531 fine-tune results (222 ATRNet classification, 111 detection, 90
-SARDet chips, 108 FAIR chips), about 640 A100 GPU-hours on CRC. Tooling: one SSL engine shared by every method,
+Scale of what exists: 114 completed SSL runs, 576 fine-tune results (249 ATRNet classification, 111 detection, 108
+SARDet chips, 126 FAIR chips), about 830 A100 GPU-hours on CRC. Tooling: one SSL engine shared by every method,
 CRC job scripts with self-resuming chains, a local results tracker with per-experiment pop-ups, conclusions and a
 glossary, run records with code commit, data hashes and cost per run.
 
@@ -51,7 +55,7 @@ glossary, run records with code commit, data hashes and cost per run.
 | ATRNet chips / ATRNet / ATRNet / LeJEPA | 36.2 | 56.6 | 75.5 | ties DINO | c01 |
 | ATRNet chips / ATRNet / ATRNet / SparK | 24.7 | 50.3 | 74.6 | weakest in-domain | c01 |
 | ATRNet chips / ATRNet / ATRNet / CondDINO | 40.8 | 60.1 | 78.6 | +5.7 over DINO, but uses metadata; controls = DINO | c02 (parked) |
-| SARDet scenes / ATRNet / ATRNet / DINO | 17.8 | 41.9 | 72.3 | scene SSL transfers WORSE than ImageNet | c03 |
+| SARDet scenes / ATRNet / ATRNet / DINO | 17.8 | 41.8 | 72.3 | scene SSL transfers WORSE than ImageNet | c03 |
 | SARDet scenes / ATRNet / ATRNet / LeJEPA | 12.2 | 32.8 | 64.6 | much worse | c03 |
 | SARDet scenes / ATRNet / ATRNet / SparK | 22.7 | 48.0 | 73.9 | the only plain method that carries over | c03 |
 | SARDet scenes / ATRNet / ATRNet / RegionDINO object-only | 27.2 | 49.0 | 73.7 | +9.4 / +7.1 / +1.4 over DINO; best cross-dataset result | c04 |
@@ -78,6 +82,11 @@ glossary, run records with code commit, data hashes and cost per run.
 | FAIR tiles / ATRNet / ATRNet / random windows (control), 500 epochs | 23.9 | 48.8 | 74.0 | placement +2.8 / +1.2 / +0.7 (9 of 9); smaller than from SARDet (+6.3 / +3.6 / +1.0) but the same sign everywhere | c13 |
 | FAIR tiles / ATRNet / ATRNet / teacher (SARMAE) regions, 500 epochs | 26.4 | 49.6 | 74.4 | = brightness rule (fifth tie); its size-matched control 23.0 / 47.7 / 73.7 | c13 |
 | FAIR tiles / SARDet chips / SARDet chips / all five backbones | 81.0 to 82.5 | 90.6 to 92.8 | 96.7 to 97.2 | saturated, null, like every other backbone | c13, c09 |
+| SARDet scenes / ATRNet / ATRNet / gradient-map (DINOSAR) regions | 26.6 | 49.9 | 74.2 | = brightness rule (-0.6 / +1.0 / +0.5); its size-matched control 20.1 / 44.5 / 72.3 | c14 |
+| FAIR tiles / ATRNet / ATRNet / gradient-map regions, 500 epochs | 27.6 | 49.9 | 74.5 | = brightness rule (+0.8 / 0.0 / -0.1); its control 23.5 / 47.3 / 73.8 | c14 |
+| FAIR tiles / FAIR / FAIR / gradient-map regions, 500 epochs | 28.9 | 34.0 | 44.7 | = brightness rule (+0.3 / 0.0 / +1.0); its control 26.3 / 31.2 / 41.4; overall accuracy ties the teacher row (49.3 vs 49.4 / 56.4 / 64.5) | c14 |
+| SARDet scenes / SARDet chips / SARDet chips / gradient-map regions (both pools) | 80.6 to 81.8 | 91.2 to 91.9 | 97.0 to 97.1 | saturated, null | c14, c09 |
+| SARDet dense / sparse / random half / land / sea scenes / ATRNet / ATRNet / plain DINO, matched steps | 15.6 to 17.4 | 40.3 to 42.9 | 72.0 to 72.2 | every subset within about 2 points of the whole pool (17.8 / 41.8 / 72.3), all below no SSL at 1 % on every split, at 3 % clearly only the sparse half; dense - sparse +1.3 / +2.0 / -0.2, land - sea -0.6 / -1.9 / +0.1 | c15 |
 
 Response maps (c07): on full scenes the ImageNet weights are the most object-focused backbone (peak in a box 36 %),
 plain DINO spreads over the scene (8 to 11 %), object-only brings it back (29 to 33 %); on chips the object-only
@@ -96,10 +105,19 @@ backbone peaks in the vehicle box 56 to 62 % of the time against 17 to 19 % for 
    (`RegionSSL/pool_hit_rate.py`, DINO's own windows against the method's label-free bright regions): on SARDet a
    global view is background-only 27 % of the time and a local view 42 %, with the ship-at-sea sources (39 % of the
    pool) at 45 to 81 %; on all 19,036 FAIR tiles 13 % and 20 % (the SARDet land subset alone: 14 % and 27 %).
-   Annotated objects go the other way (32 % of SARDet global views hold an object, 10 % of FAIR's), so what plain
-   DINO needs in a view is structure,
-   not objects. Caveat: FAIR backbones had 500 epochs on 19k tiles, SARDet backbones 100 epochs on 94k scenes;
-   steps matched, repetitions per image not.
+   Annotated objects go the other way (32 % of SARDet global views hold an object, 10 % of FAIR's). **Tested
+   directly 2026-11-27 (c15), at most a minor factor:** plain DINO on the SARDet subsets with the fewest empty views (dense:
+   2.5 / 11 %; land: 14 / 27 %, FAIR's level) transfers like the whole pool and below no SSL (dense 16.9 / 42.3 /
+   72.0, land 15.8 / 40.6 / 72.1 vs whole 17.8 / 41.8 / 72.3, no SSL 20.7 / 43.4 / 71.7), the sea subset is no worse
+   than the land one, the emptiest (sparse) half is only 2.2 / 1.6 below the whole pool, and a random half equals
+   the whole. So the empty-view share is a difference between the two archives and at most a minor part of the
+   cause; whatever hurts plain DINO on SARDet is shared by all five of its parts (open candidates: the mix of nine
+   sensors and resolutions from 0.1 to 25 m, and the 78 % of pool images that are 256-px pictures upscaled to 512 px
+   before views are cut, against FAIR's native 512-px tiles). Claim 2 now reads: the archive decides the sign of plain view-matching SSL (DINO; SparK transfers
+   positively from the same archive, +1.9 / +4.6 / +2.2), content curation of the archive does not change it for
+   DINO, object-sized views on bright structure do (object-only on the same whole pool:
+   27.2 / 49.0 / 73.7). Caveat: FAIR backbones had 500 epochs on 19k tiles, SARDet backbones 100 to 254 epochs on
+   37k to 94k scenes; steps matched, repetitions per image not.
 3. **Strong, three pool-to-test pairs.** Cutting DINO's views around label-free bright regions (RegionDINO
    object-only) gives the best cross-dataset result from both scene pools: SARDet -> ATRNet +9.4 / +7.1 / +1.4 over
    DINO, FAIR -> ATRNet +4.2 / +2.5 / +0.5, SARDet -> FAIR chips +3.9 / +4.2 / +4.1; positive on every split of all
@@ -115,11 +133,15 @@ backbone peaks in the vehicle box 56 to 62 % of the time against 17 to 19 % for 
 5. **Medium.** Crop size and placement are two separate effects: small views help detection and transfer alike
    (control = object-only on detection; ViewScale curve rises to 256 px); placement matters only when the test is
    object chips cut from a different dataset.
-6. **Strong, five tests.** A 1.3 GB SAR foundation model as the region proposer does not beat the brightness rule
-   (ATRNet transfer from both pools, SARDet detection, SARDet chips, FAIR chips), even where it finds more objects
-   (FAIR: 41 vs 34 %), while both proposers beat their own random controls (FAIR -> ATRNet: teacher +3.4 / +1.9 /
-   +0.7 over its control, 9 of 9). The method stays cheap and teacher-free. The DINOSAR gradient map is the third
-   proposer (GradientRegions, running).
+6. **Strong, two alternative finders, nine test-pool pairs.** Neither a 1.3 GB SAR foundation model (SARMAE
+   attention; ATRNet transfer from both pools, SARDet detection, SARDet chips, FAIR chips) nor the published
+   content-aware-crop map (DINOSAR's ratio-gradient map, c14; ATRNet transfer from both pools, FAIR chips, SARDet
+   chips) beats the brightness rule as the region finder on the tests that can separate methods: every comparison is
+   within about a point of the mean (the teacher -1.9 at 1 % from the SARDet pool), even though the gradient map centres on annotated objects four times as often as the rule (23 vs 6 %) and the teacher finds
+   more objects on FAIR (41 vs 34 %). On the ATRNet chip test every finder beats its own size-matched random control by 3 to 7 points at 1 %
+   (gradient: 27 of 27 pairs on the three informative tests; teacher 9 of 9 FAIR -> ATRNet); on FAIR chips the rule
+   does not (-0.2 at 1 %) while the other two do. The method stays cheap and teacher-free, and the ported content
+   map (not DINOSAR's full recipe) is a baseline row, not a rival.
 7. **Bounds.** Object views do not help when the SSL images are already chips (c06). SARDet's own chips are too easy
    to separate methods (c09). CondDINO is a real but metadata-dependent effect (c02), a side section at most.
 
@@ -134,8 +156,8 @@ dataset, negative results explained, and reproducibility. All of that exists:
 | Data and protocol | three datasets, leakage controls, splits, label budgets, metrics | done; `preprocessing_dataset/SUBSETS.md`, `SARDet/DESIGN.md`, `FAIR_chips/DESIGN.md`, `datasets/` |
 | Baseline study | A0 vs DINO / LeJEPA / SparK in-domain, CondDINO | done (c01, c02) |
 | The transfer problem | scene SSL vs chips, response maps | done (c03, c07) |
-| RegionDINO | method, both modes, controls, ViewScale, TeacherRegions | done (c04, c05, c08, c10, c11) |
-| Second dataset | FAIR-CSAR same-dataset and cross-dataset; FAIR backbones on ATRNet and SARDet chips | done (c12, c13) |
+| RegionDINO | method, both modes, controls, ViewScale, TeacherRegions, GradientRegions | done (c04, c05, c08, c10, c11, c14) |
+| Second dataset | FAIR-CSAR same-dataset and cross-dataset; FAIR backbones on ATRNet and SARDet chips; the pool-composition test | done (c12, c13, c15) |
 | Detection | SARDet detection suite | done for the main rows; ViewScale and teacher rows split 1 only |
 | Cost | SSL cost per method is recorded (GPU-hours, peak memory, steps); detector MACs / CPU latency script exists | no per-method CPU inference table, no comparison against a larger reference model |
 | Discussion and limits | c06, c09, the FAIR control nuance, equal-epoch caveats | material exists in DESIGN files and conclusions; not written as prose |
@@ -164,8 +186,9 @@ What a reviewer will ask for that we cannot answer today, ranked by how cheap th
 
 | gap | why it matters | cost | status |
 |---|---|---|---|
+| A DINOSAR-style content-map proposer as a baseline | the published recipe must be in the table | 12 SSL runs, about 70 GPU-h | DONE 2026-11-27 (c14): ties the brightness rule on the three tests that can tell, beats its size-matched control 27 of 27; the map only was ported, not DINOSAR's full recipe |
 | Transfer of the FAIR-trained backbones to ATRNet chips (SSL-FAIR / FINETUNE-ATRNet / TEST-ATRNet) and to SARDet chips | a second SCENE ARCHIVE for claim 3 | fine-tunes only, about 5 GPU-h | DONE 2026-11-26 (c13): claim 3 holds from both pools; claim 2 revised (pool-dependent) |
-| Why the two pools differ for plain DINO | claim 2 is now "it depends on the pool"; a reviewer will ask what about the pool | measured 2026-11-26 (`RegionSSL/outputs/pool_hit_rate_sardet.json`): 27 % / 42 % of SARDet global / local views are background-only, driven by the sea sources; FAIR 13 % / 20 % (all tiles). The causal test is cheap: plain DINO on SARDet land sources only vs sea sources only, tested on ATRNet (2 pools x 3 splits, about 20 GPU-h) | diagnostic done; causal test BUILT 2026-11-26 (`PoolComposition/`: plain DINO on dense / sparse / random-half / land / sea subsets of the SARDet pool, matched steps and warmup, reviewed), awaiting CRC launch |
+| Why the two pools differ for plain DINO | claim 2 is now "it depends on the pool"; a reviewer will ask what about the pool | diagnostic (2026-11-26): 27 % / 42 % of SARDet global / local views background-only, FAIR 13 % / 20 %. Causal test (2026-11-27, c15, about 105 GPU-h): plain DINO on dense / sparse / random-half / land / sea subsets, matched steps, tested on ATRNet | DONE, negative: no subset moves out of the whole-pool band (spread 2.2 / 2.7 / 0.3 points), all below no SSL at 1 % on every split (at 3 % clearly only the sparse half). The empty-view share is at most a minor part of the cause. Open candidates: sensor / resolution mix (0.1 to 25 m), 78 % of pool images being 256-px pictures upscaled to 512 px. Cheapest probe: plain DINO on the SAR-AIRcraft source alone (Gaofen-3, 1 m, native 512 px, 13,581 scenes), about 20 GPU-h |
 | Second compact architecture on the key setting (no SSL, DINO, RegionDINO object-only; SSL on SARDet, test on ATRNet) | "is it MobileNetV2-specific?"; sponsor request | about 30 GPU-h SSL + fine-tunes | not started; candidates MobileNetV3, EfficientNet-B0 |
 | A larger reference (ResNet-50 with the same recipe, or SARMAE fine-tuned on the same labeled sets) | "how close does the compact model get" | 1 to 2 SSL runs x 3 splits, or fine-tunes only for SARMAE | not started |
 | CPU cost table (parameters, MACs, latency per chip) for MobileNetV2 vs the reference | the deployment argument of the whole project | hours on the PC | script exists for the detector only |
@@ -177,9 +200,9 @@ What a reviewer will ask for that we cannot answer today, ranked by how cheap th
 
 ## 6. Recommended order from here
 
-1. Done 2026-11-26 (c13), and the pool diagnostic with it (background-only views 27 / 42 % on SARDet vs 7 / 15 %
-   on FAIR). Next for claim 2: the PoolComposition runs (plain DINO on SARDet dense / sparse / random-half / land / sea
-   subsets, matched steps and warmup, tested on ATRNet; built and reviewed, about 105 GPU-h).
+1. Done 2026-11-27: the pool-composition test (c15, negative: content curation does not change the sign) and the
+   gradient-map finder (c14: ties the rule). The proposer question is closed. The archive-level cause of the SARDet
+   pool's negative transfer is open; one single-source pool run (SAR-AIRcraft only: Gaofen-3, 1 m, native 512 px) is the cheapest probe if GPU time allows.
 2. Write the related-work section now, in parallel with any runs; it decides how the method is named and framed.
 3. Second compact architecture on the key setting (three methods, three splits).
 4. CPU cost table and one larger reference model.
@@ -188,10 +211,11 @@ What a reviewer will ask for that we cannot answer today, ranked by how cheap th
 
 ## 7. Where things are
 
-- Tracker: `python tracker/serve.py` (port 8765); pages: overview, classification, detection, chips, FAIR-CSAR,
-  maps, conclusions, glossary, ideas.
+- Tracker: `python tracker/serve.py` (port 8765); pages: overview, story (the guided walk-through in plain words),
+  classification, detection, chips, FAIR-CSAR, maps, conclusions, glossary, ideas.
 - Study folders, each with `WHAT_IS_THIS.txt` and `DESIGN.md`: `Experiments/` (A0 to A3, CondDINO), `SARDet/`
-  (detection suite), `SARDet_to_ATR/`, `RegionSSL/`, `ViewScale/`, `TeacherRegions/`, `SARDet_chips/`, `FAIR_chips/`.
+  (detection suite), `SARDet_to_ATR/`, `RegionSSL/`, `ViewScale/`, `TeacherRegions/`, `GradientRegions/`,
+  `PoolComposition/`, `SARDet_chips/`, `FAIR_chips/`.
 - Datasets: `datasets/CANDIDATES.md`, `datasets/outputs/fair_csar_inventory.md`.
 - Meeting notes: `../Biweekly_nischal_ngc/`, `../P3_weekly/`. Open items from meetings: `TODO.md` sections 5 to 7.
 - Running log of every session: `claude_log.md`.

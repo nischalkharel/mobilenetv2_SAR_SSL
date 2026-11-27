@@ -10,6 +10,11 @@
 | P4 scrambled (control) | 34.8 / - / - | 34.8 (0.0) | 56.3 / - / - | 56.3 (0.0) | 77.4 / - / - | 77.4 (0.0) |
 | P4 3-field (control) | 34.7 / - / - | 34.7 (0.0) | 56.0 / - / - | 56.0 (0.0) | 76.8 / - / - | 76.8 (0.0) |
 | XA DINO on SARDet | 17.1 / 18.0 / 18.1 | 17.8 (0.5) | 41.4 / 41.8 / 42.3 | 41.8 (0.4) | 71.3 / 72.8 / 72.7 | 72.3 (0.8) |
+| XA DINO on SARDet dense scenes only | 17.2 / 17.8 / 15.7 | 16.9 (1.1) | 42.4 / 42.7 / 41.6 | 42.3 (0.6) | 71.9 / 71.8 / 72.2 | 72.0 (0.2) |
+| XA DINO on SARDet sparse scenes only | 14.8 / 14.9 / 17.1 | 15.6 (1.3) | 39.9 / 40.8 / 40.0 | 40.3 (0.5) | 72.5 / 71.9 / 72.1 | 72.2 (0.3) |
+| XA DINO on a random half of SARDet (size control) | 17.0 / 17.1 / 18.2 | 17.4 (0.6) | 42.2 / 43.2 / 43.3 | 42.9 (0.6) | 71.2 / 72.4 / 72.8 | 72.1 (0.8) |
+| XA DINO on SARDet land sources only | 15.7 / 16.3 / 15.3 | 15.8 (0.5) | 40.9 / 42.2 / 38.7 | 40.6 (1.8) | 72.1 / 72.2 / 72.0 | 72.1 (0.1) |
+| XA DINO on SARDet sea sources only | 16.6 / 15.5 / 17.1 | 16.4 (0.8) | 42.7 / 43.2 / 41.6 | 42.5 (0.8) | 71.6 / 72.0 / 72.4 | 72.0 (0.4) |
 | XA LeJEPA on SARDet | 12.3 / 13.4 / 11.1 | 12.3 (1.2) | 31.6 / 34.4 / 32.4 | 32.8 (1.4) | 64.0 / 65.4 / 64.2 | 64.6 (0.8) |
 | XA SparK on SARDet | 21.5 / 23.3 / 23.2 | 22.7 (1.0) | 47.4 / 48.5 / 48.2 | 48.0 (0.6) | 74.0 / 73.9 / 73.9 | 73.9 (0.1) |
 | XA RegionDINO scene+object on SARDet | 19.7 / 21.0 / 20.1 | 20.2 (0.7) | 45.5 / 46.2 / 45.5 | 45.7 (0.4) | 73.4 / 73.2 / 73.5 | 73.4 (0.2) |
@@ -33,10 +38,14 @@
 | XF RegionDINO object-only on FAIR-CSAR, random windows (control) | 23.8 / 24.0 / 24.1 | 23.9 (0.2) | 48.1 / 49.8 / 48.6 | 48.8 (0.9) | 73.8 / 74.1 / 74.0 | 74.0 (0.1) |
 | XF RegionDINO object-only on FAIR-CSAR | 26.7 / 26.1 / 27.6 | 26.8 (0.8) | 49.8 / 50.5 / 49.5 | 49.9 (0.5) | 74.7 / 74.9 / 74.3 | 74.7 (0.3) |
 | XF RegionDINO object-only on FAIR-CSAR, teacher-size random windows (control) | 22.8 / 22.8 / 23.4 | 23.0 (0.3) | 47.1 / 48.8 / 47.2 | 47.7 (1.0) | 73.7 / 73.9 / 73.6 | 73.7 (0.1) |
+| XF RegionDINO object-only on FAIR-CSAR, gradient regions | 27.6 / 27.9 / 27.3 | 27.6 (0.3) | 50.1 / 49.8 / 49.7 | 49.9 (0.2) | 74.5 / 74.4 / 74.7 | 74.5 (0.2) |
+| XA RegionDINO object-only, gradient regions | 27.5 / 25.1 / 27.2 | 26.6 (1.3) | 49.5 / 50.2 / 50.1 | 49.9 (0.4) | 74.2 / 74.1 / 74.3 | 74.2 (0.1) |
+| XA RegionDINO object-only, gradient-size random windows (control) | 19.6 / 20.1 / 20.6 | 20.1 (0.5) | 44.3 / 45.0 / 44.1 | 44.5 (0.5) | 72.7 / 73.2 / 70.9 | 72.3 (1.2) |
+| XF RegionDINO object-only on FAIR-CSAR, gradient-size random windows (control) | 23.4 / 23.2 / 23.9 | 23.5 (0.4) | 48.3 / 46.2 / 47.5 | 47.3 (1.1) | 74.1 / 74.0 / 73.4 | 73.8 (0.4) |
 
 ## Paired differences per split (test accuracy points): SARDet-SSL minus its reference, and minus A0
 
-Reference = the same method's ATRNet-SSL row (A1/A2/A3) for DINO/LeJEPA/SparK; = XA DINO on SARDet for the XA RegionDINO rows; = A1 for XI DINO (suite recipe) and = XI DINO for the XI RegionDINO rows (same engine, same pool, only the object views differ).
+Reference = the same method's ATRNet-SSL row (A1/A2/A3) for DINO/LeJEPA/SparK; = XA DINO on SARDet for the XA RegionDINO rows and the SARDet-subset DINO rows; = A1 for XI DINO (suite recipe) and = XI DINO for the XI RegionDINO rows (same engine, same pool, only the object views differ).
 
 | method | budget | vs reference (s1 / s2 / s3) | mean | vs A0 (s1 / s2 / s3) | mean |
 |---|---|---|---|---|---|
@@ -67,6 +76,21 @@ Reference = the same method's ATRNet-SSL row (A1/A2/A3) for DINO/LeJEPA/SparK; =
 | XA RegionDINO object-only, teacher-size random windows (control) | 1pct | +1.4 / -0.2 / +0.7 | +0.6 | -2.2 / -2.9 / -1.9 | -2.4 |
 | XA RegionDINO object-only, teacher-size random windows (control) | 3pct | +1.1 / +1.1 / -0.3 | +0.6 | -0.2 / -0.0 / -2.6 | -1.0 |
 | XA RegionDINO object-only, teacher-size random windows (control) | 10pct | +1.1 / -0.0 / -0.5 | +0.2 | +1.3 / +1.1 / -0.1 | +0.8 |
+| XA DINO on SARDet land sources only | 1pct | -1.4 / -1.8 / -2.8 | -2.0 | -5.0 / -4.5 / -5.4 | -5.0 |
+| XA DINO on SARDet land sources only | 3pct | -0.5 / +0.3 / -3.6 | -1.3 | -1.9 / -0.8 / -5.8 | -2.8 |
+| XA DINO on SARDet land sources only | 10pct | +0.7 / -0.6 / -0.7 | -0.2 | +0.9 / +0.5 / -0.3 | +0.3 |
+| XA DINO on SARDet sea sources only | 1pct | -0.6 / -2.5 / -1.0 | -1.4 | -4.2 / -5.3 / -3.6 | -4.3 |
+| XA DINO on SARDet sea sources only | 3pct | +1.3 / +1.3 / -0.7 | +0.6 | -0.1 / +0.2 / -2.9 | -0.9 |
+| XA DINO on SARDet sea sources only | 10pct | +0.3 / -0.8 / -0.3 | -0.3 | +0.4 / +0.4 / +0.0 | +0.3 |
+| XA DINO on SARDet dense scenes only | 1pct | +0.0 / -0.3 / -2.4 | -0.9 | -3.6 / -3.0 / -5.0 | -3.9 |
+| XA DINO on SARDet dense scenes only | 3pct | +1.0 / +0.9 / -0.7 | +0.4 | -0.4 / -0.2 / -2.9 | -1.2 |
+| XA DINO on SARDet dense scenes only | 10pct | +0.6 / -1.0 / -0.4 | -0.3 | +0.7 / +0.1 / -0.1 | +0.2 |
+| XA DINO on SARDet sparse scenes only | 1pct | -2.3 / -3.2 / -1.0 | -2.2 | -5.9 / -6.0 / -3.6 | -5.2 |
+| XA DINO on SARDet sparse scenes only | 3pct | -1.5 / -1.0 / -2.3 | -1.6 | -2.9 / -2.1 / -4.5 | -3.2 |
+| XA DINO on SARDet sparse scenes only | 10pct | +1.1 / -0.9 / -0.6 | -0.1 | +1.2 / +0.3 / -0.2 | +0.4 |
+| XA DINO on a random half of SARDet (size control) | 1pct | -0.1 / -0.9 / +0.1 | -0.3 | -3.7 / -3.7 / -2.6 | -3.3 |
+| XA DINO on a random half of SARDet (size control) | 3pct | +0.8 / +1.4 / +1.1 | +1.1 | -0.6 / +0.2 / -1.2 | -0.5 |
+| XA DINO on a random half of SARDet (size control) | 10pct | -0.1 / -0.4 / +0.1 | -0.1 | -0.0 / +0.8 / +0.5 | +0.4 |
 | XA ViewScale e32 (fixed 32-px windows) | 1pct | +1.4 / -0.4 / +0.7 | +0.6 | -2.2 / -3.2 / -1.9 | -2.4 |
 | XA ViewScale e32 (fixed 32-px windows) | 3pct | +1.2 / +0.6 / +0.4 | +0.7 | -0.2 / -0.6 / -1.8 | -0.8 |
 | XA ViewScale e32 (fixed 32-px windows) | 10pct | +0.9 / -0.5 / -0.3 | +0.0 | +1.0 / +0.7 / +0.0 | +0.6 |
