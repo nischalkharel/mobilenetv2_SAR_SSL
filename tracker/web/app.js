@@ -159,3 +159,90 @@ function drawer(host, m, field, fmt, unitName) {
       : `<div class="cell empty">${bud(b)} labels, split ${s}: not run</div>`).join("")}</div>`;
   host.scrollIntoView({behavior: "smooth", block: "nearest"});
 }
+
+// ---- automatic key: every chart, table and picture gets a line under it that explains each code it shows ----
+// [pattern, term as shown in the key, plain explanation]
+const CODE_KEY = [
+  [/\bSSL-[^\s/]+\s*\/\s*FINETUNE-/, "SSL-X / FINETUNE-Y / TEST-Z", "self-supervised training (no labels) on dataset X, then fine-tuned with labels on dataset Y, then scored on dataset Z's test set"],
+  [/\bSSL\b/, "SSL", "self-supervised learning: training on unlabeled pictures before any labels are used"],
+  [/\bno SSL\b|ImageNet start/, "no SSL / ImageNet start", "MobileNetV2 with its standard ImageNet photo weights, fine-tuned directly with no self-supervised step (the baseline)"],
+  [/\bA0\b/, "A0", "the baseline: ImageNet start, no SSL, fine-tuned and tested on ATRNet-STAR"],
+  [/\bA[123]\b/, "A1 / A2 / A3", "SSL on the ATRNet-STAR chips themselves (A1 = DINO, A2 = LeJEPA, A3 = SparK), then fine-tuned and tested on ATRNet-STAR"],
+  [/\bP4\w*|CondDINO/, "P4 / CondDINO", "DINO whose running average is kept separately per recording condition (sensor setting, polarization); 'scrambled' = the same with the conditions shuffled, a control"],
+  [/\bXA\b/, "XA", "SSL on the SARDet-100K scenes (94,034 scenes), then fine-tuned and tested on the ATRNet-STAR chips"],
+  [/\bXF\b/, "XF", "SSL on the FAIR-CSAR tiles (19,036 1 m tiles, 500 passes), then fine-tuned and tested on the ATRNet-STAR chips"],
+  [/\bXI\b/, "XI", "our object-window training code run on the ATRNet-STAR chips themselves, then fine-tuned and tested on ATRNet-STAR"],
+  [/\bXC\b/, "XC", "planned: SSL on a new scene archive; not run yet"],
+  [/\bS1\b/, "S1", "SSL on the SARDet-100K scenes, then fine-tuned and tested on chips cut from SARDet-100K's own boxes"],
+  [/\bS2\b/, "S2", "planned chip study with SSL on 2 x 2 tiles of the SARDet-100K scenes; not run"],
+  [/RegionDINO/, "RegionDINO", "our method: DINO whose training views are cut around bright regions found by a label-free brightness rule"],
+  [/object-only/, "object-only", "RegionDINO with every view cut around a bright region and no whole-scene views (the version that works)"],
+  [/scene\+object/, "scene+object", "RegionDINO that keeps DINO's whole-scene views and adds the object views"],
+  [/random windows|random-window|\(control\)|\bcontrol\b/, "random windows / control", "the same window sizes as the method, placed at random spots instead of on bright regions; if it gains as much, the placement did nothing"],
+  [/ViewScale|\be(32|64|128|256|512)\b/, "ViewScale e32 ... e512", "object-only training with random square windows of one fixed size (32 to 512 pixels of a 512-pixel frame) instead of windows on bright regions"],
+  [/teacher regions|teacher cls|teacher norm|\brotr?\b/, "teacher regions", "windows placed on regions found by the attention of SARMAE, a large pretrained radar model (cls and norm are its two kinds of attention map)"],
+  [/gradient regions|gradient content|\brogr?\b/, "gradient regions", "windows placed on regions from DINOSAR's published content map (a brightness-change map)"],
+  [/brightness rule|felz_grouped/, "brightness rule (felz_grouped)", "our label-free rule: superpixels brighter than the picture's median, grouped into boxes"],
+  [/dense scenes|sparse scenes|land sources|sea sources|random half/, "dense / sparse / land / sea / random half", "plain DINO trained on one part of the SARDet-100K archive instead of all of it, for the same number of steps"],
+  [/\bsplit\s*\d|\bsplits?\b/, "split", "one repetition: a different random labeled subset (and seed); every bar averages three"],
+  [/\b(1|3|10) ?%/, "1 % / 3 % / 10 %", "the share of the labeled training set used for fine-tuning"],
+  [/\bmAP\b/, "mAP", "the standard detection score, 0 to 100: how well predicted boxes match the true boxes, averaged over strict and lenient overlap"],
+  [/mean per-class|per-class/, "mean per-class accuracy", "accuracy computed for each class separately, then averaged, so rare classes count as much as common ones"],
+  [/in-domain/, "in-domain", "SSL and test on the same dataset"],
+  [/cross-dataset/, "cross-dataset", "SSL on one dataset, fine-tuned and tested on another"],
+];
+// codes printed inside picture files (the browser cannot read pixels): filename pattern -> the terms printed on it
+const IMG_KEY = [
+  [/response_maps/, ["no SSL / ImageNet start", "A1 / A2 / A3", "XA", "XI", "RegionDINO", "object-only", "scene+object", "random windows / control", "split"], "Heat maps = where the network responds most strongly before fine-tuning; white box = the annotated object; 'box 10 %' = the share of the picture covered by that box."],
+  [/scene_maps/, ["no SSL / ImageNet start", "XA", "RegionDINO", "object-only", "scene+object", "random windows / control", "split"], "Heat maps = where the network responds most strongly in a whole scene before fine-tuning; white boxes = annotated objects; 'boxes 1 %' = the share of the scene they cover."],
+  [/detection_samples/, ["no SSL / ImageNet start", "RegionDINO", "object-only", "random windows / control", "1 % / 3 % / 10 %", "split"], "Green boxes = the truth, red boxes = the detector's predictions; 'backbone response' = where the network responds most strongly."],
+  [/ViewScale|curve\.png/, ["ViewScale e32 ... e512", "XA", "RegionDINO", "object-only", "1 % / 3 % / 10 %"], "x axis = the fixed window size in pixels of a 512-pixel frame."],
+  [/felz_grouped|segment_lab|box_zoom/, ["brightness rule (felz_grouped)"], "'hit' = an annotated box well covered by a found region; 'touched' = a box that a region at least overlaps."],
+  [/check_300|regions_cls|preview_zoom/, ["teacher regions", "brightness rule (felz_grouped)"], "white = annotated boxes (drawn only to measure); red = brightness rule; blue / yellow = SARMAE attention regions."],
+  [/GradientRegions|regions_preview|regions_fair_tiles/, ["gradient regions", "brightness rule (felz_grouped)"], "white = annotated boxes (drawn only to measure); red = brightness rule; blue = DINOSAR content map."],
+  [/view_preview|view_check/, ["SSL"], "Each row = one unlabeled picture followed by the training views the method cuts from it."],
+];
+const KEY_BY_TERM = Object.fromEntries(CODE_KEY.map(([, t, d]) => [t, d]));
+function keyTermsIn(text) { return CODE_KEY.filter(([rx]) => rx.test(text)).map(([, t]) => t); }
+function keyLineHTML(terms, extra) {
+  const items = terms.filter(t => KEY_BY_TERM[t]).map(t => `<span><b>${esc(t)}</b> = ${esc(KEY_BY_TERM[t])}</span>`);
+  if (extra) items.push(`<span>${esc(extra)}</span>`);
+  return items.length ? `<span class="ck-h">Key</span>${items.join("")}` : "";
+}
+function putKey(after, html) {
+  let k = after.nextElementSibling;
+  if (!(k && k.classList.contains("ckey"))) { if (!html) return; k = document.createElement("div"); k.className = "ckey"; after.after(k); }
+  if (!html) { k.remove(); return; }
+  if (k.dataset.sig !== html) { k.dataset.sig = html; k.innerHTML = html; }
+}
+function autoKeys() {
+  if (document.body.classList.contains("story-page")) {   // the story page draws its own chart keys; only pictures with codes printed on them and no key of their own get one here
+    document.querySelectorAll("img").forEach(im => {
+      const src = im.getAttribute("src") || ""; if (!src.startsWith("/file/")) return;   // story/img pictures were redrawn with plain titles
+      const hit = IMG_KEY.find(([rx]) => rx.test(src)); if (!hit) return;
+      const box = im.closest("figure") || im.closest(".blk"); if (!box || box.querySelector(".figkey")) return;
+      putKey(box, keyLineHTML(hit[1], hit[2]));
+    });
+    return;
+  }
+  document.querySelectorAll("svg[role=img]").forEach(svg => {
+    const host = svg.parentElement; if (!host || host.closest(".ckey")) return;
+    const box = host.getBoundingClientRect(); if (box.width && box.width < 240) return;
+    putKey(host, keyLineHTML(keyTermsIn(svg.textContent)));
+  });
+  document.querySelectorAll("table").forEach(tb => {
+    if (tb.closest(".ckey") || tb.closest("#pop")) return;
+    const after = tb.closest(".tw") || tb;
+    putKey(after, keyLineHTML(keyTermsIn(tb.textContent)));
+  });
+  document.querySelectorAll("img").forEach(im => {
+    const src = im.getAttribute("src") || ""; if (!src.startsWith("/file/")) return;
+    const hit = IMG_KEY.find(([rx]) => rx.test(src)); if (!hit) return;
+    const after = im.closest("a") || im;
+    putKey(after, keyLineHTML(hit[1], hit[2]));
+  });
+}
+let KEY_TIMER = null;
+function scheduleKeys() { clearTimeout(KEY_TIMER); KEY_TIMER = setTimeout(autoKeys, 120); }
+new MutationObserver(muts => { if (muts.some(m => !(m.target.closest && m.target.closest(".ckey")))) scheduleKeys(); }).observe(document.documentElement, {childList: true, subtree: true});
+addEventListener("load", scheduleKeys);

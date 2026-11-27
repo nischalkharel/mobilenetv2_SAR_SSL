@@ -456,7 +456,7 @@ function figureHTML(b) {
   const open = (b.click_to_open || !inline) ? `<div class="open"><button type="button" class="lb-launch" data-lightbox="${esc(b.src)}">view the full picture${mb}</button> <a href="${esc(b.src)}" target="_blank" rel="noopener">open the file in a new tab ↗</a></div>` : "";
   const dk = b.datasets ? keyLine([["key", b.datasets]]) : "";
   // the key translates the labels printed on the picture (internal names); it stays one click away instead of in the caption area
-  const key = b.key ? `<details class="key"><summary>What the labels printed on the picture mean</summary><p>${esc(b.key)}</p></details>` : "";
+  const key = b.key ? `<div class="dkey figkey" role="note"><span><b>key</b>${esc(b.key)}</span></div>` : "";
   const fig = `<figure class="fig ${wh}">${dk}${inline ? `<div class="${frameCls}" style="${style}" data-pan="${b.reveal === "pan" ? 1 : 0}" title="click to view the full picture">${img}</div>` : ""}${open}<figcaption>${b.caption || ""}</figcaption>${key}</figure>`;
   return b.collapsed ? `<details class="coll blk rv"><summary>${esc(b.collapse_title || "show the figure")}</summary>${fig}</details>` : `<div class="blk rv">${fig}</div>`;
 }
@@ -930,6 +930,7 @@ function applyHash() { const h = decodeURIComponent(location.hash.slice(1)); if 
 // ---------------------------------------------------------------- boot
 async function main() {
   const story = $("story"), hero = $("hero"), chaps = $("chapters");
+  document.body.classList.add("story-page");
   await shell("story.html");
   if (typeof STORY === "undefined" || !STORY || !STORY.chapters) { hero.innerHTML = `<div class="eyebrow">Story</div><h1>The story page is not filled yet</h1><p class="subtitle">tracker/web/story_data.js (the content) is missing or does not define STORY. The renderer (story.js) is in place and waits for it.</p>`; return; }
   CHAPTERS = (STORY.chapters || []).slice().sort((a, b) => a.number - b.number);
