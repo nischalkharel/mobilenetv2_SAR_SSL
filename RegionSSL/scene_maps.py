@@ -18,9 +18,11 @@ Run from the repository root (GPU: a few minutes for 3 splits; CPU smoke: --imag
     python RegionSSL/scene_maps.py
     python RegionSSL/scene_maps.py --images 1500 --rows 6 --splits 1,2,3 --figure-split 1
     python RegionSSL/scene_maps.py --images 8 --rows 2 --splits 1 --device cpu --model "smoke=path/to/backbone.pth" --out outputs/scene_maps_smoke
+    python RegionSSL/scene_maps.py --plain-names      # the figure's titles in the Story page's words -> scene_maps_split<k>_plain.png
 Writes RegionSSL/outputs/scene_maps/scene_maps.md, scene_maps_per_model.csv, scene_maps_per_source.csv,
 scene_maps_per_image.csv and scene_maps_split<k>.png / .pdf. Analysis only; nothing here is used by training. The
-SARDet suite is imported read-only.
+SARDet suite is imported read-only. --plain-names changes only the text printed on the figure (PLAIN_NAMES, kept in
+step with tracker/story_figures.py); the tables keep the labels.
 """
 import argparse
 import csv
@@ -54,6 +56,17 @@ METHODS = [("DINO on SARDet", "dino"), ("LeJEPA on SARDet", "lejepa"), ("SparK o
 IMAGENET = "ImageNet start (no SSL)"
 REFERENCE = "DINO on SARDet"
 SIZE = 512
+# the figure's column titles in the Story page's plain words (--plain-names)
+PLAIN_NAMES = {
+    IMAGENET: IMAGENET,
+    "DINO on SARDet": "plain DINO on SARDet-100K",
+    "LeJEPA on SARDet": "LeJEPA on SARDet-100K",
+    "SparK on SARDet": "SparK on SARDet-100K",
+    "RegionDINO scene+object": "whole-scene views + object windows",
+    "RegionDINO scene+object, random windows": "scene + object windows, random places",
+    "RegionDINO object-only": "object-window training",
+    "RegionDINO object-only, random windows": "object-window training, random places",
+}
 
 
 def models_for_split(split: int, overrides: dict, only: set | None) -> dict:
@@ -125,7 +138,9 @@ def main():
     ap.add_argument("--model", action="append", default=[], metavar="LABEL=PATH", help="add or override a backbone file (any split)")
     ap.add_argument("--only", default="", help="comma-separated labels to keep (after --model)")
     ap.add_argument("--out", default="outputs/scene_maps", help="output folder, relative to RegionSSL/")
+    ap.add_argument("--plain-names", action="store_true", help="figure titles in the Story page's words (PLAIN_NAMES); file suffix _plain")
     a = ap.parse_args()
+    shown = (lambda label: PLAIN_NAMES.get(label, label)) if a.plain_names else (lambda label: label)
     overrides = {n: Path(p) for n, p in (spec.split("=", 1) for spec in a.model)}
     only = {s.strip() for s in a.only.split(",") if s.strip()} or None
     splits = [int(s) for s in a.splits.split(",")]
@@ -217,17 +232,23 @@ def main():
                     if ci > 0:
                         up = maps_fig[col][i]
                         ax.imshow(up / (up.max() + 1e-12), cmap="jet", alpha=0.45, vmin=0, vmax=1)
-                        ax.set_title(f"{col}\nboxes {100 * mass[col][i]:.0f} %", fontsize=6.5)
+                        ax.set_title(f"{shown(col)}\nboxes {100 * mass[col][i]:.0f} %", fontsize=6.5)
                     else:
                         ax.set_title(f"{r['source']}  {r['file_name']}\n{len(gt)} objects, {100 * mk.mean():.1f} % of the scene", fontsize=6.5)
                     for x1, y1, x2, y2 in (gt.numpy() * sc):
                         ax.add_patch(Rectangle((x1, y1), x2 - x1, y2 - y1, fill=False, edgecolor="white", linewidth=0.8))
                     ax.set_xticks([])
                     ax.set_yticks([])
-            fig.suptitle(f"Frozen backbones on SARDet-100K test scenes, split {split}, no fine-tuning; white boxes = annotations", fontsize=8.5)
+            if a.plain_names:
+                fig.suptitle(f"Where each frozen network responds on SARDet-100K test scenes (repetition {split}, no fine-tuning); white boxes = the "
+                             "annotated objects; 'boxes N %' = share of the response inside them. Every network was trained on SARDet-100K scenes.",
+                             fontsize=8.5)
+            else:
+                fig.suptitle(f"Frozen backbones on SARDet-100K test scenes, split {split}, no fine-tuning; white boxes = annotations", fontsize=8.5)
             fig.tight_layout()
-            fig.savefig(out / f"scene_maps_split{split}.png", dpi=170)
-            fig.savefig(out / f"scene_maps_split{split}.pdf")
+            stem = f"scene_maps_split{split}" + ("_plain" if a.plain_names else "")
+            fig.savefig(out / f"{stem}.png", dpi=170)
+            fig.savefig(out / f"{stem}.pdf")
             plt.close(fig)
     # per source, averaged over the splits run
     labels = [IMAGENET] + [l for l, _ in METHODS] + list(overrides)

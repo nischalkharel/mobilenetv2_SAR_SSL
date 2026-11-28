@@ -1,6 +1,9 @@
 """ViewScale analysis: gain against SSL window extent, from the two compare tables that already exist.
 
     python ViewScale/analyze.py      -> ViewScale/outputs/analysis/{curve.png, curve.csv, summary.md}
+    python ViewScale/analyze.py --plain-names --out tracker/web/story/img/window_size_curve.png
+                                     -> the same chart with the Story page's plain names printed on it (only the chart;
+                                        the csv and the summary keep the internal names); run by tracker/story_figures.py
 
 Reads
   SARDet_to_ATR/outputs/compare/cross_dataset.csv   (ATRNet transfer: method, budget, split, test_accuracy)
@@ -9,6 +12,7 @@ and plots, per label budget, the paired gain of each window extent over its refe
 no-SSL baseline for detection), with the two existing RegionDINO object-only rows (proposed regions; random
 windows of the region sizes) as marked reference points. Transfer = mean over the 3 splits; detection = split 1 only.
 """
+import argparse
 import csv
 import sys
 from collections import defaultdict
@@ -36,6 +40,28 @@ DET_MARKS = {"object-only (proposed regions)": "RegionDINO_object:regiondino_o_s
              "object-only, random windows": "RegionDINO_object:regiondino_o_random_ssl_mobilenetv2"}
 # object sizes for the axis caption (SARDet_chips/DESIGN.md: annotation box longer side, native px, medians)
 OBJECT_MEDIANS = {"tank": 21, "bridge": 17, "ship": 37, "aircraft": 79, "harbor": 80}
+# every sentence printed on the chart: the internal wording, and the Story page's plain words (--plain-names;
+# keep the plain set in step with tracker/story_figures.py)
+TEXT = {
+    "internal": {
+        "transfer": "ATRNet-STAR chips, transfer (gain over plain DINO, accuracy points, mean of 3 splits)",
+        "detection": "SARDet-100K detection (gain over no SSL, mAP x 100, split 1)",
+        "ticks": ["regions", "random\nctrl"],
+        "xlabel": "SSL window extent, px in the 512-px frame (right: the two existing object-only rows)",
+        "suptitle": "ViewScale: how the SSL gain changes with the window size (object-only recipe, random square windows of one extent)",
+        "footer": "Object sizes for scale (median longer box side, native px): {obj}.\n"
+                  "Star = RegionDINO object-only (windows on proposed regions, median region 10 px); open square = its random-window control (same sizes, random places).",
+    },
+    "plain": {
+        "transfer": "ATRNet-STAR chip test (gain over plain DINO, accuracy points, mean of 3 repetitions)",
+        "detection": "SARDet-100K detection test (gain over the ImageNet start, mAP points, repetition 1)",
+        "ticks": ["bright\nblobs", "random\nplaces"],
+        "xlabel": "window size, pixels in the 512-pixel frame (right: the two object-window networks)",
+        "suptitle": "Window-size sweep: how the gain changes with the window size (object-window recipe, random square windows of one fixed size)",
+        "footer": "Object sizes for scale (median longer box side, native pixels): {obj}.\n"
+                  "Star = object-window training (windows on the bright blobs the rule found, median 10 px); open square = its random-place control (same sizes, random places).",
+    },
+}
 
 
 def read(path):
@@ -60,15 +86,20 @@ def mean_by_budget(g):
     return {b: (sum(v) / len(v), min(v), max(v), len(v)) for b, v in by.items()}
 
 
-def main():
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--plain-names", action="store_true", help="print the Story page's plain names on the chart (chart only, no csv / summary)")
+    ap.add_argument("--out", type=Path, default=None, help="where to write the chart (default outputs/analysis/curve.png)")
+    a = ap.parse_args(argv)
+    text = TEXT["plain" if a.plain_names else "internal"]
+    out_png = a.out or OUT / "curve.png"
     xfer = read(REPO / "SARDet_to_ATR" / "outputs" / "compare" / "cross_dataset.csv")
     det_dirs = sorted((REPO / "SARDet" / "compare" / "outputs").glob("20*"))
     det = read(det_dirs[-1] / "runs.csv")
     det = [r for r in det if r["seed"] == "0"]
-    panels = [("ATRNet-STAR chips, transfer (gain over plain DINO, accuracy points, mean of 3 splits)",
-               xfer, "test_accuracy", 1.0, XFER_REF, XFER_ROWS, XFER_MARKS),
-              ("SARDet-100K detection (gain over no SSL, mAP x 100, split 1)",
-               det, "best_test_map", 100.0, DET_REF, DET_ROWS, DET_MARKS)]
+    panels = [(text["transfer"], xfer, "test_accuracy", 1.0, XFER_REF, XFER_ROWS, XFER_MARKS),
+              (text["detection"], det, "best_test_map", 100.0, DET_REF, DET_ROWS, DET_MARKS)]
+    out_png.parent.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)
     table = []          # csv rows
     fig, axes = plt.subplots(1, 2, figsize=(12.5, 4.8))
@@ -98,8 +129,8 @@ def main():
         ax.axhline(0, color="#999", lw=1)
         ax.set_xscale("log", base=2)
         ax.set_xticks(EXTENTS + [1000, 1500]); ax.set_xlim(26, 1900)
-        ax.set_xticklabels([str(e) for e in EXTENTS] + ["regions", "random\nctrl"], fontsize=9)
-        ax.set_xlabel("SSL window extent, px in the 512-px frame (right: the two existing object-only rows)", fontsize=9.5)
+        ax.set_xticklabels([str(e) for e in EXTENTS] + text["ticks"], fontsize=9)
+        ax.set_xlabel(text["xlabel"], fontsize=9.5)
         ax.set_ylabel("gain, points")
         ax.set_title(title, fontsize=10)
         ax.grid(axis="y", color="#e5e5e5")
@@ -107,12 +138,13 @@ def main():
             ax.spines[side].set_visible(False)
         ax.legend(frameon=False, fontsize=9)
     obj = ", ".join(f"{k} {v}" for k, v in OBJECT_MEDIANS.items())
-    fig.suptitle("ViewScale: how the SSL gain changes with the window size (object-only recipe, random square windows of one extent)", fontsize=11)
-    fig.text(0.5, 0.012, f"Object sizes for scale (median longer box side, native px): {obj}.\n"
-             "Star = RegionDINO object-only (windows on proposed regions, median region 10 px); open square = its random-window control (same sizes, random places).",
-             ha="center", fontsize=8.5, color="#444")
+    fig.suptitle(text["suptitle"], fontsize=11)
+    fig.text(0.5, 0.012, text["footer"].format(obj=obj), ha="center", fontsize=8.5, color="#444")
     fig.tight_layout(rect=(0, 0.07, 1, 0.95))
-    fig.savefig(OUT / "curve.png", dpi=150)
+    fig.savefig(out_png, dpi=150)
+    if a.plain_names:                                    # the tables keep the internal row names
+        print("wrote", out_png)
+        return
     with open(OUT / "curve.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(table[0]))
         w.writeheader(); w.writerows(table)

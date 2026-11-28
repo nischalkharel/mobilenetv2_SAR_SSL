@@ -25,6 +25,8 @@ Standard library only; nothing to install.
 | `web/app.js`, `web/app.css` | shared chart code (plain SVG), tables, tooltip, theme |
 | `web/*.html` | the pages; each has its own short script at the bottom |
 | `web/glossary.js` | every label and abbreviation in plain words (the Glossary page); add a line when a new label appears |
+| `web/story.html`, `web/story.js`, `web/story_data.js` | the guided Story page and its content (plain words only, no internal names) |
+| `story_figures.py`, `web/story/img/` | plain-title copies of the study figures the Story page shows: `.venv\Scripts\python.exe tracker\story_figures.py` rebuilds them from the originals (titles repainted, or the script re-run with `--plain-names`); the originals and the other pages are untouched |
 | `ideas.json` | the idea box, committed with the repository so it travels with the code |
 
 ## Where the numbers come from

@@ -9,7 +9,7 @@ detection suite (`SARDet/`) and the ATRNet experiment folders are imported read-
 
 | file / folder | what it does |
 |---|---|
-| `segment_lab.py`, `box_zoom.py` | the lab that chose the region rule (`felz_grouped`) and shows what it finds against the GT boxes |
+| `segment_lab.py`, `box_zoom.py` | the lab that chose the region rule (`felz_grouped`) and shows what it finds against the GT boxes (`--plain-names`: panel titles in the Story page's words; `chip_lab.py` has the same option) |
 | `make_regions.py` | runs the rule once over the whole SSL pool and stores each region's box (`regions/regions.npz`, not committed; `regions/regions_summary.json`, committed) |
 | `rssl/` | this study's code: `regions.py` (storage), `region_data.py` (scene views + object views), `regiondino.py` (the method), `region_engine.py` (copy of the suite's SSL engine that lets a method bring its own dataset) |
 | `RegionDINO_scene_object/` | method 1: DINO on the whole image **plus** DINO on object views (double forward: scene crops and object crops) |

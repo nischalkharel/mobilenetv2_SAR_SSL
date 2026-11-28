@@ -19,8 +19,10 @@ Run from the repository root (GPU, a few minutes for 3 splits):
     python SARDet_to_ATR/response_maps.py
     python SARDet_to_ATR/response_maps.py --chips 2000 --rows 6 --splits 1,2,3 --figure-split 1
     python SARDet_to_ATR/response_maps.py --chips 64 --rows 3 --splits 1 --model "name=path/to/backbone.pth" --out outputs/smoke
+    python SARDet_to_ATR/response_maps.py --plain-names      # the figure's titles in the Story page's words -> response_maps_split<k>_plain.png
 Writes SARDet_to_ATR/outputs/compare/response_maps.md, response_maps_per_model.csv, response_maps_per_chip.csv and
-response_maps_split<k>.png / .pdf. Analysis only: nothing here is used by training.
+response_maps_split<k>.png / .pdf. Analysis only: nothing here is used by training. --plain-names changes only the
+text printed on the figure (PLAIN_NAMES, kept in step with tracker/story_figures.py); the tables keep the labels.
 """
 import argparse
 import csv
@@ -57,6 +59,23 @@ SARDET_METHODS = [("XA DINO on SARDet", "dino"), ("XA LeJEPA on SARDet", "lejepa
 REFERENCE = "XA DINO on SARDet"
 IMAGENET = "ImageNet start (no SSL)"
 A1 = "A1 DINO on ATRNet (in-domain, split 1)"
+# the figure's column titles in the Story page's plain words (--plain-names)
+PLAIN_NAMES = {
+    IMAGENET: IMAGENET,
+    A1: "plain DINO on ATRNet-STAR chips",
+    "XA DINO on SARDet": "plain DINO on SARDet-100K scenes",
+    "XA LeJEPA on SARDet": "LeJEPA on SARDet-100K scenes",
+    "XA SparK on SARDet": "SparK on SARDet-100K scenes",
+    "RegionDINO scene+object": "whole-scene views + object windows",
+    "RegionDINO scene+object, random windows": "scene + object windows, random places",
+    "RegionDINO object-only": "object-window training",
+    "RegionDINO object-only, random windows": "object-window training, random places",
+    "XI DINO (suite recipe) on ATRNet": "chips: plain DINO, same engine",
+    "XI RegionDINO scene+object on ATRNet": "chips: whole-chip views + object windows",
+    "XI RegionDINO scene+object on ATRNet, random": "chips: whole-chip + object, random places",
+    "XI RegionDINO object-only on ATRNet": "chips: object-window training",
+    "XI RegionDINO object-only on ATRNet, random": "chips: object windows, random places",
+}
 
 
 def models_for_split(split: int, overrides: dict, only: set | None) -> dict:
@@ -112,7 +131,9 @@ def main():
     ap.add_argument("--model", action="append", default=[], metavar="LABEL=PATH", help="add or override a backbone file (any split)")
     ap.add_argument("--only", default="", help="comma-separated labels to keep (after --model)")
     ap.add_argument("--out", default="outputs/compare", help="output folder, relative to SARDet_to_ATR/")
+    ap.add_argument("--plain-names", action="store_true", help="figure titles in the Story page's words (PLAIN_NAMES); file suffix _plain")
     a = ap.parse_args()
+    shown = (lambda label: PLAIN_NAMES.get(label, label)) if a.plain_names else (lambda label: label)
     overrides = {}
     for spec in a.model:
         n, p = spec.split("=", 1)
@@ -201,18 +222,25 @@ def main():
                     if ci > 0:
                         up = upsample(torch.tensor(maps_fig[col][i])[None])[0].numpy()
                         ax.imshow(up / (up.max() + 1e-12), cmap="jet", alpha=0.45, vmin=0, vmax=1)
-                        ax.set_title(f"{col}\nbox {100 * shares[col][i]:.0f} %", fontsize=6.5)
+                        ax.set_title(f"{shown(col)}\nbox {100 * shares[col][i]:.0f} %", fontsize=6.5)
                     else:
                         ax.set_title(f"{r['class_name'].replace('_', ' ')}\n{r['scene']}, {r['band']}, dep {r['depression']}, az {r['azimuth']}", fontsize=6.5)
                     ax.add_patch(Rectangle((b["xmin"] - 0.5, b["ymin"] - 0.5), b["xmax"] - b["xmin"] + 1, b["ymax"] - b["ymin"] + 1,
                                            fill=False, edgecolor="white", linewidth=1.0))
                     ax.set_xticks([])
                     ax.set_yticks([])
-            fig.suptitle(f"Frozen backbone response maps on ATRNet-STAR test chips (split {split} backbones, no fine-tuning); "
-                         "white box = vehicle annotation", fontsize=9)
+            if a.plain_names:
+                fig.suptitle(f"Where each frozen network responds on ATRNet-STAR test chips (repetition {split}, no fine-tuning); white box = "
+                             "the vehicle annotation; 'box N %' = share of the response inside the box. The object-window networks and "
+                             "their controls were trained on SARDet-100K scenes; 'chips:' columns on the ATRNet-STAR chips with the same engine.",
+                             fontsize=9)
+            else:
+                fig.suptitle(f"Frozen backbone response maps on ATRNet-STAR test chips (split {split} backbones, no fine-tuning); "
+                             "white box = vehicle annotation", fontsize=9)
             fig.tight_layout()
-            fig.savefig(out / f"response_maps_split{split}.png", dpi=200)
-            fig.savefig(out / f"response_maps_split{split}.pdf")
+            stem = f"response_maps_split{split}" + ("_plain" if a.plain_names else "")
+            fig.savefig(out / f"{stem}.png", dpi=200)
+            fig.savefig(out / f"{stem}.pdf")
             plt.close(fig)
     lines.append(f"Written {datetime.now().isoformat(timespec='seconds')}.")
     (out / "response_maps.md").write_text("\n".join(lines) + "\n", encoding="utf-8")

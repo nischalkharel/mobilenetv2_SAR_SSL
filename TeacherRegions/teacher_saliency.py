@@ -189,9 +189,21 @@ def regions_from_map(m, top_q=2.0, min_area=12, max_regions=20):
 
 
 # ---------------------------------------------------------------- previews and the box check --------------------------
-def preview(pool, rows, stores, out_png, cols=4):
-    """Scenes with the regions of each store drawn (one colour per store) and the GT boxes in white."""
+# plain names of the region stores for the preview key line (--plain-names; the Story page's words, kept in step with
+# tracker/story_figures.py); the colours are then named in words too
+PLAIN_NAMES = {"brightness rule": "brightness rule", "teacher cls": "SARMAE attention map",
+               "teacher norm": "SARMAE second attention map (dropped)", "gradient content": "DINOSAR content-map finder"}
+COLOUR_WORDS = {"#ff4d4d": "red", "#4da6ff": "blue", "#ffd24d": "yellow"}
+
+
+def preview(pool, rows, stores, out_png, cols=4, names=None):
+    """Scenes with the regions of each store drawn (one colour per store) and the GT boxes in white.
+
+    names: store name -> plain name for the key line (PLAIN_NAMES); None keeps the store names and the colour codes.
+    """
     colors = ["#ff4d4d", "#4da6ff", "#ffd24d"]
+    label = (lambda n: names.get(n, n)) if names else (lambda n: n)
+    colour = (lambda c: COLOUR_WORDS.get(c, c)) if names else (lambda c: c)
     tiles = []
     for r in rows:
         im = pool.load_for_proposal(r).convert("RGB"); d = ImageDraw.Draw(im)
@@ -204,7 +216,8 @@ def preview(pool, rows, stores, out_png, cols=4):
         tiles.append(im.resize((384, int(384 * im.size[1] / im.size[0]))))
     h = max(t.size[1] for t in tiles); rows_n = int(np.ceil(len(tiles) / cols))
     sheet = Image.new("RGB", (cols * 388, rows_n * (h + 4) + 24), "black")
-    ImageDraw.Draw(sheet).text((4, 4), "white = annotation boxes (measure only); " + "; ".join(f"{c} = {n}" for (n, _), c in zip(stores.items(), colors)), fill="white")
+    ImageDraw.Draw(sheet).text((4, 4), f"white = annotation boxes ({'used only to measure' if names else 'measure only'}); "
+                               + "; ".join(f"{colour(c)} = {label(n)}" for (n, _), c in zip(stores.items(), colors)), fill="white")
     for i, t in enumerate(tiles):
         sheet.paste(t, ((i % cols) * 388, 24 + (i // cols) * (h + 4)))
     sheet.save(out_png)
@@ -223,6 +236,7 @@ def main():
     ap.add_argument("--out-dir", type=Path, help="default TeacherRegions/outputs/regions_<signal>")
     ap.add_argument("--diagnose", action="store_true", help="box agreement of brightness-rule vs cls vs norm regions on the processed images (reads annotations only to measure)")
     ap.add_argument("--preview", type=int, default=0, help="draw this many scenes with all region sets")
+    ap.add_argument("--plain-names", action="store_true", help="the preview's key line uses PLAIN_NAMES (file <stem>_preview_plain.png)")
     a = ap.parse_args()
     pool = pools.get(a.pool)
     rows = pool.rows()
@@ -269,8 +283,9 @@ def main():
                 print(f"{name:18} {100 * v['gt_boxes_with_a_region']:23.1f} % {100 * v['region_centre_in_a_box']:23.1f} % {v['usable_regions_per_image']:14.1f} {100 * v['images_without_regions']:10.1f} %")
             (out_dir / f"{stem}_box_agreement.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
         if a.preview:
-            preview(pool, rows[: a.preview], stores, out_dir / f"{stem}_preview.png")
-            print(f"preview: {out_dir / (stem + '_preview.png')}")
+            png = out_dir / f"{stem}_preview{'_plain' if a.plain_names else ''}.png"
+            preview(pool, rows[: a.preview], stores, png, names=PLAIN_NAMES if a.plain_names else None)
+            print(f"preview: {png}")
 
 
 if __name__ == "__main__":

@@ -1,10 +1,12 @@
 """Segmentation lab: try label-free ways of splitting a SAR image into regions, and check them against the boxes.
 
     python RegionSSL/segment_lab.py --methods bright,cfar,felz,slic --n 12 [--split val] [--seed 0] [--sources HRSID,SSDD]
+    python RegionSSL/segment_lab.py --methods felz_grouped --plain-names --out <folder>    # panel titles in the Story page's words
 
 For each image: run every method, colour the regions, draw the ground-truth boxes (green) on top, and save one
 panel per method (RegionSSL/outputs/segment_lab/<method>.png) plus summary.md with the scores below.
-The boxes are used ONLY to score the methods; the methods themselves never see them.
+The boxes are used ONLY to score the methods; the methods themselves never see them. --plain-names prints the
+method's plain name (PLAIN_NAMES) instead of its key in the panel titles; tracker/story_figures.py uses it.
 
 Scores per method (over all GT boxes / regions of the sampled images):
     box hit rate    share of GT boxes that some region overlaps by at least --hit-iou (default 0.3) IoU,
@@ -142,6 +144,10 @@ def regions_felz_grouped(img):
 METHODS = {"bright": regions_bright, "cfar": regions_cfar, "felz": regions_felz, "slic": regions_slic,
            "bright_shadow": regions_bright_shadow, "bright_grouped": regions_bright_grouped,
            "cfar_wide": regions_cfar_wide, "felz_grouped": regions_felz_grouped}
+# plain names for the panel titles (--plain-names); felz_grouped is "the brightness rule" of the Story page
+PLAIN_NAMES = {"bright": "bright-pixel rule", "cfar": "ring-contrast rule", "felz": "edge-group rule", "slic": "superpixel rule",
+               "bright_shadow": "bright-pixel rule with shadows", "bright_grouped": "bright-pixel rule, grouped",
+               "cfar_wide": "ring-contrast rule, wide ring", "felz_grouped": "brightness rule"}
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -208,6 +214,7 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--hit-iou", type=float, default=0.3)
     ap.add_argument("--out", default=str(HERE / "outputs" / "segment_lab"))
+    ap.add_argument("--plain-names", action="store_true", help="panel titles use PLAIN_NAMES instead of the method keys")
     args = ap.parse_args()
     methods = [m.strip() for m in args.methods.split(",")]
     for m in methods:
@@ -260,7 +267,7 @@ def main():
             axes[i][0].imshow(img, cmap="gray", vmin=0, vmax=1)
             axes[i][0].set_title(f"{r['source']} {r['file_name']} ({len(boxes)} boxes)", fontsize=8)
             axes[i][1].imshow(colour_regions(img, labels, crng))
-            axes[i][1].set_title(f"{m}: {n_reg} regions, {100 * fg / img.size:.1f} % foreground", fontsize=8)
+            axes[i][1].set_title(f"{PLAIN_NAMES[m] if args.plain_names else m}: {n_reg} regions, {100 * fg / img.size:.1f} % foreground", fontsize=8)
             axes[i][2].imshow(colour_regions(img, labels, crng))
             draw_boxes(axes[i][2], boxes)
             axes[i][2].set_title(f"boxes hit {hits}/{len(boxes)}, touched {touched}/{len(boxes)}", fontsize=8)
