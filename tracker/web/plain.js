@@ -170,7 +170,34 @@ const STEPS = [
       "Mean per-class accuracy counts rare classes as much as common ones.",
     ],
     aside: "A test that could not tell: chips cut from SARDet-100K's own boxes are too easy (81 % correct with no practice), so every method sat within the noise there.",
-    next: "So is the problem SARDet-100K itself? Practice on a second scene archive.",
+    next: "Now the same chip test, but practice on FAIR-CSAR's own unlabeled pictures.",
+  },
+  {
+    id: "fair-own", short: "FAIR-CSAR on itself",
+    q: "Does practicing on FAIR-CSAR's own pictures help its own chip test?",
+    verdict: "yes", answer: "Yes. About 2 to 4 points at every label budget, once trained long enough.",
+    surprise: "Same 22-class test, opposite result from step 9: DINO practiced on SARDet-100K lands 2.2 points below no SSL; practiced on FAIR-CSAR it lands 2.4 above.",
+    chart: {title: "FAIR-CSAR chip test, 1 % labels: mean per-class accuracy (%)", max: 32, ref: 24.9, refLabel: "no SSL (24.9)", rows: [
+      {l: "no SSL (ImageNet start)", v: 24.9, k: "base"},
+      {l: "DINO on SARDet-100K", sub: "step 9", v: 22.7, k: "dino", ghost: true},
+      {l: "DINO on FAIR-CSAR, 100 passes", v: 26.2, k: "dino", soft: true},
+      {l: "DINO on FAIR-CSAR, 500 passes", v: 27.3, k: "dino"},
+      {l: "object windows on FAIR-CSAR, 500 passes", v: 28.6, k: "region"},
+      {l: "control: same sizes, random spots", v: 28.8, k: "region", hatch: true}]},
+    key: {ssl: "FAIR-CSAR training tiles (19,036, labels ignored; 100 or 500 passes as labeled), or SARDet-100K scenes for the faded bar", ft: "1 % of the FAIR-CSAR chip labels (270 to 313 chips; the rarest classes have 5)", test: "FAIR-CSAR clean test chips (4,486 chips from 26 test scenes, 22 classes), mean per-class accuracy", reps: "3 (mean shown)"},
+    chart2: {title: "FAIR-CSAR chip test: gain of DINO on FAIR-CSAR (500 passes) over no SSL, in points, at each label budget", max: 5, plus: true, rows: [
+      {l: "1 % labels", sub: "24.9 → 27.3", v: 2.4, k: "dino"},
+      {l: "3 % labels", sub: "29.2 → 32.9", v: 3.8, k: "dino"},
+      {l: "10 % labels", sub: "39.6 → 43.6", v: 4.0, k: "dino"}]},
+    key2: {ssl: "FAIR-CSAR training tiles (19,036, labels ignored, 500 passes)", ft: "1 / 3 / 10 % of the FAIR-CSAR chip labels (about 290 / 575 / 1,913 chips)", test: "FAIR-CSAR clean test chips (4,486 chips, 22 classes), mean per-class accuracy", reps: "3 (mean shown)"},
+    pic: {src: "plain/img/q9b_fair_chips.jpg", cap: "How the test is made: every annotated object is cut out of its picture as one square chip (1.5 times the object's length, resized to 128 x 128), and the network names its class. Shown on one airport picture from the sample on this PC; the test chips come from the 26 test scenes."},
+    why: [
+      "The unlabeled tiles come from the same satellite, resolution and kind of scene as the test objects, as in step 1 with the ATRNet-STAR chips.",
+      "It needed long training: after 100 passes the gain at 1 % labels was only +1.3; after 500 passes, +2.4.",
+      "Here the placement of the windows barely matters: object windows and the random control tie (28.6 and 28.8 at 1 %).",
+      "Careful: at 1 % labels the rarest classes have 5 chips, so differences under about 3 points are noise, and training and test scenes differ by date, not always by place.",
+    ],
+    next: "So FAIR-CSAR helps its own test. Does it also help the ATRNet-STAR test, where SARDet-100K hurt?",
   },
   {
     id: "second-archive", short: "Second archive",
@@ -222,7 +249,7 @@ const STEPS = [
       {l: "the sea collections", v: 16.4, k: "dino"},
       {l: "the land collections", v: 15.8, k: "dino"},
       {l: "the emptier half", v: 15.6, k: "dino"},
-      {l: "for comparison: DINO on FAIR-CSAR", sub: "step 10", v: 22.6, k: "dino", ghost: true}]},
+      {l: "for comparison: DINO on FAIR-CSAR", sub: "step 11", v: 22.6, k: "dino", ghost: true}]},
     key: {ssl: "parts of SARDet-100K (37,000 to 57,000 scenes each, same training steps)", ...KEY_ATR},
     pic: {src: "plain/img/q10_archives.jpg", cap: "The archives again. Choosing SARDet-100K's busier scenes does not make it behave like FAIR-CSAR."},
     why: [
@@ -257,7 +284,7 @@ function stepHTML(s, i) {
     <h2>${esc(s.q)}</h2>
     <div class="ans v-${s.verdict}"><span class="chip">${VERDICT[s.verdict]}</span><span>${esc(s.answer)}</span></div>
     ${s.surprise ? surpriseHTML(s.surprise) : ""}
-    ${barsHTML(s.chart)}${keyHTML(s.key)}
+    ${barsHTML(s.chart)}${keyHTML(s.key)}${s.chart2 ? barsHTML(s.chart2) + keyHTML(s.key2) : ""}
     ${s.pic ? picHTML(s.pic) : ""}${s.pic2 ? picHTML(s.pic2) : ""}
     <div class="why"><h3>Why we think this happened</h3><ul>${s.why.map(w => `<li>${esc(w)}</li>`).join("")}</ul></div>
     ${s.extra ? `<div class="extra"><h3>${esc(s.extra.title)}</h3>${surpriseHTML(s.extra.surprise)}${picHTML(s.extra.pic)}<p>${esc(s.extra.text)}</p></div>` : ""}

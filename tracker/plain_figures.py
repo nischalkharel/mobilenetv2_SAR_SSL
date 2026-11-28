@@ -97,6 +97,50 @@ DINO_SD = "DINO, practiced on SARDet-100K scenes"
 OW_SD = "Object windows, practiced on SARDet-100K scenes"
 MAPNOTE = "Red = where the network responds most strongly, before it has seen any label (repetition 1)."
 
+def fair_chip_cutting(name="q9b_fair_chips.jpg"):
+    """How the FAIR-CSAR chip test is made: every annotated object is cut out of its 1 m slice as one square chip
+    (side = max(64, 1.5 x the box's longer side), resized to 128 x 128), the rule in FAIR_chips/make_chips.py.
+    Drawn on one airport slice that is in the PC sample (FAIR_CSAR_ROOT; test chips are cut the same way)."""
+    import sys
+    sys.path.insert(0, str(HERE.parent / "FAIR_chips"))
+    import fair_paths as fp, fair_annotations as fa
+    split, slice_name = "trainval", "GF3_KRN_SL_019362_E43.1_N11.5_20200414_L1A_HH_L10000000001_06656_11187"
+    a = Image.open(fp.png_path(split, slice_name)).convert("L")
+    obs = sorted(fa.objects(split, slice_name), key=lambda o: o["cx"])
+    rx0, ry0, rx1, ry1 = 60, 640, 1024, 950                       # the part of the slice that holds the objects
+    region = a.crop((rx0, ry0, rx1, ry1)).convert("RGB")
+    d = ImageDraw.Draw(region)
+    chips, f_num = [], font(18, True)
+    for i, o in enumerate(obs, 1):
+        side = max(64, 1.5 * o["long"])
+        x0, y0 = o["cx"] - side / 2, o["cy"] - side / 2
+        win = a.crop((round(x0), round(y0), round(x0 + side), round(y0 + side))).resize((128, 128), Image.BILINEAR)
+        chips.append((i, o["class_name"].replace("_", " "), win.convert("RGB")))
+        bx, by = x0 - rx0, y0 - ry0
+        d.rectangle((bx, by, bx + side, by + side), outline=(255, 214, 0), width=2)
+        d.text((bx + 3, by - 22 if by > 24 else by + side + 2), str(i), font=f_num, fill=(255, 214, 0))
+    gap, cw = 14, 150
+    W = max(region.width + 2 * gap, len(chips) * (cw + gap) + gap)
+    fl, fn = font(19, True), font(17)
+    H = gap + 30 + region.height + 24 + 30 + cw + 44 + 30
+    img = Image.new("RGB", (W, H), BG)
+    D = ImageDraw.Draw(img)
+    D.text((gap, gap), "1. One FAIR-CSAR picture (1 m per pixel); yellow squares = the cut for each annotated object", font=fl, fill=FG)
+    img.paste(region, (gap, gap + 30))
+    y = gap + 30 + region.height + 24
+    D.text((gap, y), "2. Each cut becomes one 128 x 128 chip; the network must name its class (22 classes)", font=fl, fill=FG)
+    y += 34
+    for k, (i, cls, c) in enumerate(chips):
+        x = gap + k * (cw + gap)
+        img.paste(c.resize((cw, cw), Image.BILINEAR), (x, y))
+        D.text((x + 3, y + 2), str(i), font=f_num, fill=(255, 214, 0))
+        D.text((x + (cw - D.textlength(cls, font=fn)) / 2, y + cw + 6), cls, font=fn, fill=FG)
+    D.text((gap, y + cw + 34), "The test chips are cut the same way from the 26 test scenes, which no training step ever sees.", font=fn, fill=FG2)
+    OUT.mkdir(parents=True, exist_ok=True)
+    img.save(OUT / name, quality=90)
+    print(name, img.size)
+
+
 if __name__ == "__main__":
     # step 1: practice on the chips, the network looks at the vehicle
     strip("q1_chip_looks.jpg", [L(atr_map(1, 0), CHIP), L(atr_map(1, 1), NOSSL), L(atr_map(1, 2), DINO_ATR),
@@ -136,3 +180,5 @@ if __name__ == "__main__":
     strip("q11_finders.jpg", [L(("finder_boxes_sarmae_sardet.png", (0, 413, 384, 796)), "Red = brightness rule; blue / yellow = SARMAE"),
                               L(("finder_boxes_dinosar_sardet.png", (0, 413, 384, 796)), "Red = brightness rule; blue = DINOSAR map")], h=380,
           note="White = the true ship (drawn only to measure; no finder sees it). The rule also fires on sea speckle; the smart finders mostly do not.")
+    # FAIR-CSAR same-dataset step: how objects become chips
+    fair_chip_cutting()
