@@ -141,7 +141,8 @@ def fair_chip_cutting(name="q9b_fair_chips.jpg"):
     print(name, img.size)
 
 
-if __name__ == "__main__":
+def plain_page_figures():
+    """Close-ups for the Short version page (tracker/web/plain.html)."""
     # step 1: practice on the chips, the network looks at the vehicle
     strip("q1_chip_looks.jpg", [L(atr_map(1, 0), CHIP), L(atr_map(1, 1), NOSSL), L(atr_map(1, 2), DINO_ATR),
                                 L(atr_map(4, 0), CHIP), L(atr_map(4, 1), NOSSL), L(atr_map(4, 2), DINO_ATR)], note=MAPNOTE)
@@ -180,5 +181,39 @@ if __name__ == "__main__":
     strip("q11_finders.jpg", [L(("finder_boxes_sarmae_sardet.png", (0, 413, 384, 796)), "Red = brightness rule; blue / yellow = SARMAE"),
                               L(("finder_boxes_dinosar_sardet.png", (0, 413, 384, 796)), "Red = brightness rule; blue = DINOSAR map")], h=380,
           note="White = the true ship (drawn only to measure; no finder sees it). The rule also fires on sea speckle; the smart finders mostly do not.")
-    # FAIR-CSAR same-dataset step: how objects become chips
-    fair_chip_cutting()
+
+
+# ---- the paper milestones page (tracker/web/paper.html) ----
+def single(name, src, box, size=220):
+    """One square close-up, no label (the page labels it)."""
+    im = Image.open(SRC / src).convert("RGB").crop(box).resize((size, size), Image.LANCZOS)
+    OUT.mkdir(parents=True, exist_ok=True)
+    im.save(OUT / name, quality=90)
+    print(name, im.size)
+
+
+def window_content_closeup(name="m_windows_ship.jpg"):
+    """The windows training really cuts on one ship-at-sea scene, per finder and control, from
+    RegionSSL/window_content.py (RegionSSL/outputs/window_content/); the figure's own two-line title is cut off."""
+    src = HERE.parent / "RegionSSL" / "outputs" / "window_content" / "windows_0000042_HRSID.png"
+    im = Image.open(src).convert("RGB")
+    im = im.crop((0, 76, im.width, im.height))
+    OUT.mkdir(parents=True, exist_ok=True)
+    im.save(OUT / name, quality=90)
+    print(name, im.size)
+
+
+def milestone_figures():
+    window_content_closeup()
+    single("m_atr.jpg", "chip_vs_scene.jpg", (22, 434, 282, 694))
+    single("m_sd.jpg", "sardet_scenes.jpg", (848, 54, 1248, 454))
+    single("m_fair.jpg", "fair_tiles.jpg", (16, 52, 336, 372))
+    strip("m_finders_airport.jpg", [L(("finder_boxes_sarmae_sardet.png", (0, 25, 384, 408)), "Red = brightness rule; blue / yellow = SARMAE"),
+                                     L(("finder_boxes_dinosar_sardet.png", (0, 25, 384, 408)), "Red = brightness rule; blue = DINOSAR map")], h=380,
+          note="An airport scene from SARDet-100K. White = annotated aircraft (drawn only to measure). Every box a finder outputs is drawn; training uses only some of them.")
+
+
+if __name__ == "__main__":
+    plain_page_figures()
+    fair_chip_cutting()        # Short version, FAIR-CSAR same-dataset step: how objects become chips
+    milestone_figures()        # Paper milestones page
