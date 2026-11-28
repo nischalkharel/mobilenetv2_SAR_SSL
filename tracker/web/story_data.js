@@ -521,13 +521,12 @@ const STORY = {
     },
     {
      "type": "figure",
-     "src": "/file/Experiments/mobileNetv2_DINO/outputs/ssl/20261028-170414_A1_dino_ssl_mobilenetv2_split2_seed0/view_preview.png",
+     "src": "story/img/views_plain_dino.png",
      "alt": "Six ATRNet-STAR chips, one per row, each followed by the ten practice views cut from it: two wide views and eight small ones, zoomed, flipped and brightness-shifted.",
      "caption": "What self-supervised training practices on. Six ATRNet-STAR chips (one per row, vehicle name at the left) followed by the ten views plain DINO cuts from each: two wide views and eight small ones, at random places and zooms, flipped, brightness-shifted and sometimes blurred. On ATRNet-STAR chips most views still contain some of the vehicle, which is why this recipe works on chips.",
-     "key": "The title printed on the image says 'DINO views used in training'.",
      "width_hint": "medium",
      "click_to_open": true,
-     "bytes": 1588367,
+     "bytes": 1459641,
      "datasets": "SSL on: ATRNet-STAR chips (the views DINO cuts) · no fine-tuning or test shown"
     },
     {
@@ -536,24 +535,22 @@ const STORY = {
     },
     {
      "type": "figure",
-     "src": "/file/Experiments/mobileNetv2_LeJEPA/outputs/view_check/view_preview.png",
+     "src": "story/img/views_lejepa.png",
      "alt": "Six ATRNet-STAR chips, each followed by eight wide views only.",
      "caption": "LeJEPA practices on eight wide views of each chip and uses a different rule to keep the descriptions well spread. Same chips as the first panel.",
-     "key": "The title printed on the image says 'LeJEPA views used in training'.",
      "width_hint": "thumb",
      "click_to_open": true,
-     "bytes": 1349741,
+     "bytes": 1395959,
      "datasets": "SSL on: ATRNet-STAR chips (the views LeJEPA cuts) · no fine-tuning or test shown"
     },
     {
      "type": "figure",
-     "src": "/file/Experiments/mobileNetv2_SparK/outputs/view_check/view_preview.png",
+     "src": "story/img/views_spark.png",
      "alt": "Three columns: a vehicle chip, one view of it, and the same view with 29 of its 49 patches blacked out; six rows.",
      "caption": "SparK hides most of the picture (the black squares, 29 of 49 patches) and asks the network to fill the missing patches back in: a jigsaw instead of a comparison game.",
-     "key": "The title printed on the image says 'SparK view and mask used in training'.",
      "width_hint": "thumb",
      "click_to_open": true,
-     "bytes": 515624,
+     "bytes": 556155,
      "datasets": "SSL on: ATRNet-STAR chips (the view and mask SparK uses) · no fine-tuning or test shown"
     },
     {
@@ -1385,10 +1382,9 @@ const STORY = {
     },
     {
      "type": "figure",
-     "src": "/file/SARDet_to_ATR/outputs/compare/response_maps_split1_web.jpg",
+     "src": "story/img/response_maps_atrnet_chips.jpg",
      "alt": "Six ATRNet-STAR chips with a white box around the vehicle, each followed by heat maps of where two networks respond most strongly: the ImageNet start and plain DINO trained on the chips.",
      "caption": "Where the network responds most strongly on six test chips (white box = the vehicle), before any fine-tuning. The ImageNet start (left maps) is already roughly on the vehicle; after practicing on the chips (right maps) the hottest spot sits on the vehicle almost every time. Three of the six test chips are shown; open the file for all six.",
-     "key": "Labels printed on the image: 'ImageNet start (no SSL)' = the ImageNet start; 'A1 DINO on ATRNet (in-domain, split 1)' = plain DINO trained on the ATRNet-STAR chips, repetition 1; 'box 10 %' = the share of the chip covered by the vehicle box.",
      "width_hint": "full",
      "crop": {
       "x": 0.0,
@@ -1397,7 +1393,7 @@ const STORY = {
       "h": 0.5
      },
      "click_to_open": true,
-     "bytes": 600235,
+     "bytes": 611111,
      "datasets": "SSL on: ATRNet-STAR chips and SARDet-100K scenes · maps drawn on: ATRNet-STAR test chips, before any fine-tuning"
     },
     {
@@ -1577,10 +1573,9 @@ const STORY = {
     },
     {
      "type": "figure",
-     "src": "/file/SARDet_to_ATR/outputs/compare/scene_maps_split1_web.jpg",
+     "src": "story/img/response_maps_sardet_scenes.jpg",
      "alt": "Six radar scenes with white annotation boxes, each followed by heat maps for four networks: the ImageNet start, plain DINO on the scenes, LeJEPA and SparK.",
      "caption": "Where each network responds most strongly in a whole scene before any fine-tuning (white boxes = the annotated objects, drawn for you). The ImageNet start already lights up on ships and aircraft; after plain DINO on these scenes the response spreads over water and edges. Chapter 9 measures this.",
-     "key": "Labels printed on the image: 'ImageNet start (no SSL)' = the ImageNet start; 'DINO on SARDet' = plain DINO on SARDet-100K; 'LeJEPA on SARDet' = LeJEPA; 'SparK on SARDet' = SparK; 'boxes 1 %' = the share of the scene covered by annotated boxes.",
      "width_hint": "full",
      "crop": {
       "x": 0.0,
@@ -1589,7 +1584,7 @@ const STORY = {
       "h": 1.0
      },
      "click_to_open": true,
-     "bytes": 734289,
+     "bytes": 791715,
      "datasets": "SSL on: SARDet-100K scenes · maps drawn on: SARDet-100K scenes, before any fine-tuning"
     },
     {
@@ -1639,10 +1634,9 @@ const STORY = {
     },
     {
      "type": "figure",
-     "src": "/file/SARDet_to_ATR/outputs/compare/response_maps_split1_web.jpg",
+     "src": "story/img/response_maps_atrnet_chips.jpg",
      "alt": "Six ATRNet-STAR chips with a white box around the vehicle, followed by heat maps of where four networks respond most strongly: the ImageNet start, plain DINO trained on the chips, plain DINO trained on the scenes, and LeJEPA trained on the scenes.",
      "caption": "Where each network 'looks' on a vehicle chip before fine-tuning. The white box is the vehicle. Training on the chips themselves centers the response on the vehicle; plain self-supervised training on scenes with the same recipe looks everywhere but the vehicle. This matches the accuracy numbers. Three of the six test chips are shown; open the file for all six.",
-     "key": "Labels printed on the image: 'ImageNet start (no SSL)' = the ImageNet start; 'A1 DINO on ATRNet (in-domain, split 1)' = plain DINO trained on the ATRNet-STAR chips; 'XA DINO on SARDet' = plain DINO trained on SARDet-100K's scenes; 'XA LeJEPA on SARDet' = LeJEPA trained on the scenes.",
      "width_hint": "full",
      "crop": {
       "x": 0.0,
@@ -1651,15 +1645,14 @@ const STORY = {
       "h": 0.5
      },
      "click_to_open": true,
-     "bytes": 600235,
+     "bytes": 611111,
      "datasets": "SSL on: ATRNet-STAR chips and SARDet-100K scenes · maps drawn on: ATRNet-STAR test chips, before any fine-tuning"
     },
     {
      "type": "figure",
-     "src": "/file/SARDet_to_ATR/outputs/compare/scene_maps_split1_web.jpg",
+     "src": "story/img/response_maps_sardet_scenes.jpg",
      "alt": "Six whole radar scenes with white annotation boxes, followed by heat maps for the ImageNet start, plain DINO on the scenes, LeJEPA and SparK.",
      "caption": "The same measurement on whole scenes. Hot colors mark the strongest response; white boxes are the annotations, drawn for you only. The start already lights up on the objects; after plain self-supervised training on these scenes the response spreads over the background. Three of the six test scenes are shown; open the file for all six.",
-     "key": "Labels printed on the image: 'ImageNet start (no SSL)' = the ImageNet start; 'DINO on SARDet' = plain DINO on SARDet-100K; 'LeJEPA on SARDet' = LeJEPA; 'SparK on SARDet' = SparK.",
      "width_hint": "full",
      "crop": {
       "x": 0.0,
@@ -1668,7 +1661,7 @@ const STORY = {
       "h": 0.5
      },
      "click_to_open": true,
-     "bytes": 734289,
+     "bytes": 791715,
      "datasets": "SSL on: SARDet-100K scenes · maps drawn on: SARDet-100K scenes, before any fine-tuning"
     },
     {
@@ -1789,8 +1782,8 @@ const STORY = {
      "type": "animation",
      "kind": "slider",
      "params": {
-      "before_src": "/file/SARDet_to_ATR/outputs/compare/response_maps_split1_web.jpg",
-      "after_src": "/file/SARDet_to_ATR/outputs/compare/response_maps_split1_web.jpg",
+      "before_src": "story/img/response_maps_atrnet_chips.jpg",
+      "after_src": "story/img/response_maps_atrnet_chips.jpg",
       "before_label": "ImageNet start",
       "after_label": "plain DINO on the scenes",
       "before_crop": {
@@ -1806,8 +1799,8 @@ const STORY = {
        "h": 1.0
       },
       "second": {
-       "before_src": "/file/SARDet_to_ATR/outputs/compare/scene_maps_split1_web.jpg",
-       "after_src": "/file/SARDet_to_ATR/outputs/compare/scene_maps_split1_web.jpg",
+       "before_src": "story/img/response_maps_sardet_scenes.jpg",
+       "after_src": "story/img/response_maps_sardet_scenes.jpg",
        "before_label": "ImageNet start",
        "after_label": "plain DINO on the scenes",
        "before_crop": {
@@ -1868,10 +1861,9 @@ const STORY = {
     },
     {
      "type": "figure",
-     "src": "/file/SARDet_to_ATR/outputs/compare/scene_maps_split1_web.jpg",
+     "src": "story/img/response_maps_sardet_scenes.jpg",
      "alt": "Six whole radar scenes followed by heat maps; the plain DINO maps spread over water and edges while the SparK maps keep lighting up on the ships and aircraft.",
      "caption": "Two networks trained on the same scenes. Plain DINO (second map column) spreads its response over water and edges; SparK (fourth map column) keeps lighting up on the ships and aircraft.",
-     "key": "Labels printed on the image: 'DINO on SARDet' = plain DINO on SARDet-100K; 'SparK on SARDet' = SparK; 'LeJEPA on SARDet' = LeJEPA; 'ImageNet start (no SSL)' = the ImageNet start.",
      "width_hint": "full",
      "crop": {
       "x": 0.0,
@@ -1880,7 +1872,7 @@ const STORY = {
       "h": 1.0
      },
      "click_to_open": true,
-     "bytes": 734289,
+     "bytes": 791715,
      "datasets": "SSL on: SARDet-100K scenes · maps drawn on: SARDet-100K scenes, before any fine-tuning"
     },
     {
@@ -2081,14 +2073,14 @@ const STORY = {
     },
     {
      "type": "figure",
-     "src": "/file/Experiments/mobileNetv2_SparK/outputs/ssl/20261027-153237_A3_spark_ssl_mobilenetv2_seed0/charts/reconstruction_epoch100.png",
+     "src": "story/img/spark_reconstruction.png",
      "alt": "Six ATRNet-STAR chips in three columns: the whole view, the same view with hidden patches blacked out, and the view with the hidden patches filled in by the network as smooth gray blurs.",
      "caption": "What SparK produces when asked to fill in hidden patches (right column): smooth, speckle-free guesses of where the bright structure continues. Left: the view; middle: what the network was allowed to see.",
      "width_hint": "small",
      "collapsed": true,
      "collapse_title": "What the SparK network actually draws (after 100 passes)",
      "click_to_open": true,
-     "bytes": 394393,
+     "bytes": 372893,
      "datasets": "SSL on: ATRNet-STAR chips (SparK reconstructions) · no fine-tuning or test shown"
     },
     {
@@ -2326,10 +2318,10 @@ const STORY = {
     },
     {
      "type": "figure",
-     "src": "/file/RegionSSL/outputs/segment_lab/felz_grouped.png",
+     "src": "story/img/brightness_rule_sardet_scenes.png",
      "alt": "Twelve radar scenes, one per row: the scene, the blobs found by the brightness rule tinted in colors, and the same blobs with the dataset's annotation boxes drawn in green.",
      "caption": "The brightness rule in action on very different scenes (the first rows of a tall strip; scroll or open the file for all twelve). Colored blobs are what the rule found with no labels at all; the green boxes are the dataset's own annotations, drawn only so we could check how often a blob lands on an object (about 4 in 5 here). The rule is not a detector: it also grabs bright coastline and roads, and that turned out not to matter.",
-     "key": "The panel titles printed on the image use the rule's file name, 'felz_grouped', and count 'hit' and 'touched' boxes ('hit' = an annotation box well covered by a blob; 'touched' = one that a blob at least overlaps).",
+     "key": "The right-hand panel titles count 'hit' and 'touched' boxes: 'hit' = an annotation box well covered by a blob; 'touched' = one that a blob at least overlaps.",
      "width_hint": "full",
      "crop": {
       "x": 0.0,
@@ -2339,12 +2331,12 @@ const STORY = {
      },
      "max_height_px": 720,
      "click_to_open": true,
-     "bytes": 1737982,
+     "bytes": 1736978,
      "datasets": "Pictures from: SARDet-100K scenes (the brightness rule's regions)"
     },
     {
      "type": "figure",
-     "src": "/file/RegionSSL/outputs/box_zoom/felz_grouped_SADD-SAR-AIRcraft.png",
+     "src": "story/img/brightness_rule_box_zoom.png",
      "alt": "Pairs of zoomed crops around annotated objects: the crop with its green annotation box, and the same crop with the brightness rule's blob tinted; parked vehicles are covered, aircraft are only partly caught.",
      "caption": "Where the rule succeeds and fails. Vehicles in a car park are bright and compact, so the blob covers them. An aircraft at 1 m per pixel is a loose constellation of specks, so the rule often catches only a wing or the fuselage. Training still worked with these imperfect boxes, one of the surprises of the story.",
      "width_hint": "medium",
@@ -2363,10 +2355,9 @@ const STORY = {
     },
     {
      "type": "figure",
-     "src": "/file/SARDet_to_ATR/outputs/compare/response_maps_split1_web.jpg",
+     "src": "story/img/response_maps_atrnet_chips.jpg",
      "alt": "Six ATRNet-STAR chips followed by heat maps for the networks trained on SARDet-100K's scenes: plain DINO, LeJEPA, SparK, whole-scene views plus object windows and its control, object-window training and its random-place control.",
      "caption": "Chapter 9's measurement again, with the new networks: object-window training (second-to-last column) puts the hottest response back on the vehicle; its random-place control (last column) does not. Three of the six test chips are shown; open the file for all six.",
-     "key": "Labels printed on the image: 'XA DINO on SARDet' = plain DINO on SARDet-100K; 'RegionDINO object-only' = object-window training; 'RegionDINO object-only, random windows' = its random-place control; 'RegionDINO scene+object' = whole-scene views plus object windows (chapter 12).",
      "width_hint": "full",
      "crop": {
       "x": 0.0,
@@ -2375,7 +2366,7 @@ const STORY = {
       "h": 0.5
      },
      "click_to_open": true,
-     "bytes": 600235,
+     "bytes": 611111,
      "datasets": "SSL on: ATRNet-STAR chips and SARDet-100K scenes · maps drawn on: ATRNet-STAR test chips, before any fine-tuning"
     },
     {
@@ -2529,10 +2520,9 @@ const STORY = {
     },
     {
      "type": "figure",
-     "src": "/file/SARDet_to_ATR/outputs/compare/response_maps_split1_web.jpg",
+     "src": "story/img/response_maps_atrnet_chips.jpg",
      "alt": "Heat maps on six ATRNet-STAR chips for plain DINO on the scenes, LeJEPA, SparK, whole-scene views plus object windows and its control, and object-window training.",
      "caption": "With the whole-scene views kept (fourth map column), the hottest response stays scattered like plain DINO's (first map column); only the object-only version (last column) brings it onto the vehicle. Three of the six test chips are shown; open the file for all six.",
-     "key": "Labels printed on the image: 'XA DINO on SARDet' = plain DINO on SARDet-100K; 'RegionDINO scene+object' = whole-scene views plus object windows; 'RegionDINO scene+object, random windows' = its random-place control; 'RegionDINO object-only' = object-window training.",
      "width_hint": "full",
      "crop": {
       "x": 0.2,
@@ -2541,7 +2531,7 @@ const STORY = {
       "h": 0.5
      },
      "click_to_open": true,
-     "bytes": 600235,
+     "bytes": 611111,
      "datasets": "SSL on: ATRNet-STAR chips and SARDet-100K scenes · maps drawn on: ATRNet-STAR test chips, before any fine-tuning"
     },
     {
@@ -2924,15 +2914,14 @@ const STORY = {
     },
     {
      "type": "figure",
-     "src": "/file/ViewScale/outputs/analysis/curve.png",
+     "src": "story/img/window_size_curve.png",
      "alt": "A two-panel line chart of gain against window size: the left panel for the ATRNet-STAR chip test with a star far above the curve, the right panel for the SARDet-100K detection test with the star on the curve.",
      "caption": "The original chart from the analysis, offered for the record; the page redraws it above from the same numbers. Does the window size alone explain the gain? Random square windows of one fixed size each, 32 to 512 pixels in the 512-pixel frame. Windows of 128 to 256 pixels (the size of a ship or an aircraft) help most; whole-scene windows help less; tiny windows do nothing. But object-sized windows placed on bright structure (star) beat every fixed size by a wide margin on the ATRNet-STAR chip test. The two panels are two different tests with different units and must not be read as one axis.",
-     "key": "Labels printed on the image use the study's internal names; the x axis is the window size in pixels.",
      "width_hint": "medium",
      "collapsed": true,
      "collapse_title": "The original analysis chart (click to open)",
      "click_to_open": true,
-     "bytes": 160629,
+     "bytes": 158943,
      "datasets": "SSL on: SARDet-100K scenes · fine-tuned and tested on: ATRNet-STAR chips"
     },
     {
@@ -2977,19 +2966,13 @@ const STORY = {
     },
     {
      "type": "figure",
-     "src": "/file/RegionSSL/outputs/chip_lab/chips_128.png",
+     "src": "story/img/brightness_rule_atrnet_chips.png",
      "alt": "Eight ATRNet-STAR chips, each shown twice: with the white vehicle box, and with the brightness rule's blobs tinted; the blobs often sit on roads and ground clutter rather than on the vehicle.",
      "caption": "The same brightness rule applied to the ATRNet-STAR chips themselves: the chip with the vehicle box in white, and the rule's blobs. On a chip the vehicle is not the only bright thing; the blobs land on roads, tree lines and ground clutter and hit the vehicle box only about one time in three. Windows cut from these are not more vehicle-centered than random ones.",
      "width_hint": "medium",
-     "crop": {
-      "x": 0.0,
-      "y": 0.012,
-      "w": 1.0,
-      "h": 0.988
-     },
      "max_height_px": 640,
      "click_to_open": true,
-     "bytes": 1504727,
+     "bytes": 1509408,
      "datasets": "Pictures from: ATRNet-STAR chips (the brightness rule applied to chips)"
     },
     {
@@ -3374,13 +3357,13 @@ const STORY = {
     },
     {
      "type": "figure",
-     "src": "/file/SARDet/compare/outputs/20261120-103659/detection_samples_1pct_split1_web.jpg",
+     "src": "story/img/detection_samples_1pct.jpg",
      "alt": "Nine radar scenes in rows; columns show the annotated boxes in green and the boxes predicted by detectors trained with 1 % of the labels from four different starts, in red, then two heat-map columns.",
      "caption": "What the detectors actually output after training with only 1 % of the labels. Green boxes are the truth, red boxes the predictions, for four starts: no self-supervised training, plain DINO, object-window training and its random-place control. All four find the obvious ships and aircraft; they differ on faint targets and false alarms, which is where the one-to-two-point gains live. The two right-hand columns show the networks' hot spots, tighter on objects after object-window training.",
-     "key": "Column titles printed on the image: 'no SSL' = the ImageNet start; 'DINO' = plain DINO; 'RegionDINO object-only' = object-window training; 'random windows' = its random-place control; 'backbone response' = where the picture-reading part responds most strongly.",
+     "key": "Small titles printed over the panels: 'GT (n)' = the number of annotated boxes; 'predictions >= 0.5 (n)' = the number of predicted boxes with confidence at least 0.5; 'backbone response (stride 32)' = the hot-spot map of the picture-reading part, one cell per 32 pixels.",
      "width_hint": "full",
      "click_to_open": true,
-     "bytes": 1221265,
+     "bytes": 1210349,
      "datasets": "SSL on: SARDet-100K scenes · fine-tuned on: SARDet-100K detection labels, 1 % · shown on: SARDet-100K test scenes"
     },
     {
@@ -3912,13 +3895,13 @@ const STORY = {
     },
     {
      "type": "figure",
-     "src": "/file/TeacherRegions/outputs/regions_cls_fair_tiles/regions_fair_tiles_preview.png",
+     "src": "story/img/finder_boxes_sarmae_fair.png",
      "alt": "Twelve city and port tiles with red boxes from the brightness rule and yellow boxes from the SARMAE finder covering most of each tile.",
      "caption": "The brightness rule (red) and the SARMAE finder (yellow) on FAIR-CSAR tiles: boxes everywhere, as with every finder on this dense pile. (3.6 MB; opens in a new tab.)",
      "width_hint": "small",
      "click_to_open": true,
      "inline_preview": false,
-     "bytes": 3592949,
+     "bytes": 3516301,
      "datasets": "Pictures from: FAIR-CSAR tiles (brightness rule against the SARMAE finder)"
     },
     {
@@ -4499,10 +4482,9 @@ const STORY = {
     },
     {
      "type": "figure",
-     "src": "/file/TeacherRegions/outputs/check_300/preview_zoom2_top5.png",
+     "src": "story/img/finder_boxes_sarmae_sardet.png",
      "alt": "Radar scenes with thin boxes in three colors: white annotation boxes, red brightness-rule boxes on bright blobs, and blue and yellow boxes from the big model's attention, larger and scattered over the scene.",
      "caption": "Can SARMAE, a big pretrained radar model, point to better places than a pixel rule? Four of sixteen scenes (open the file for all): white = the dataset's annotations (for you only), red = the brightness rule, blue and yellow = the two kinds of box taken from the big model's attention (yellow is a variant we dropped). The big model's boxes are larger squares scattered over the scene, often on empty water; the rule sticks to bright blobs. Trained with either, the small network reached the same accuracy.",
-     "key": "The key line printed at the top of the image reads 'white = annotation boxes (measure only); red = brightness rule; blue = teacher cls; yellow = teacher norm': 'teacher' is SARMAE, 'cls' and 'norm' are its two kinds of attention map.",
      "width_hint": "full",
      "crop": {
       "x": 0.0,
@@ -4511,7 +4493,7 @@ const STORY = {
       "h": 0.49
      },
      "click_to_open": true,
-     "bytes": 2350321,
+     "bytes": 2358201,
      "datasets": "Pictures from: SARDet-100K scenes (where SARMAE's attention points)"
     },
     {
@@ -4704,7 +4686,7 @@ const STORY = {
      "type": "animation",
      "kind": "windows",
      "params": {
-      "scene_src": "/file/TeacherRegions/outputs/check_300/preview_zoom2_top5.png",
+      "scene_src": "story/img/finder_boxes_sarmae_sardet.png",
       "scene_crop": {
        "x": 0.0,
        "y": 0.02,
@@ -4788,24 +4770,23 @@ const STORY = {
     },
     {
      "type": "figure",
-     "src": "/file/GradientRegions/outputs/regions_sardet/regions_preview.png",
+     "src": "story/img/finder_boxes_dinosar_sardet.png",
      "alt": "Twelve radar scenes in a grid with thin boxes: white annotation boxes, many small red boxes from the brightness rule, and fewer larger blue boxes from the DINOSAR content-map finder, both on the same bright things.",
      "caption": "Two label-free ways of choosing where to cut practice windows, drawn on the same twelve scenes. White: the dataset's annotations, for you only. Red: our brightness rule. Blue: the finder built from the published content map (how much the picture changes around each pixel). The blue finder draws fewer, larger boxes and lands on labeled objects almost four times as often, yet training with either gave the same accuracy.",
-     "key": "The key line printed at the top of the image reads 'white = annotation boxes (measure only); red = brightness rule; blue = gradient content': 'gradient content' is the DINOSAR content-map finder.",
      "width_hint": "full",
      "click_to_open": true,
-     "bytes": 1703914,
+     "bytes": 1583569,
      "datasets": "Pictures from: SARDet-100K scenes (brightness rule against DINOSAR's content map)"
     },
     {
      "type": "figure",
-     "src": "/file/GradientRegions/outputs/regions_fair_tiles/regions_fair_tiles_preview.png",
+     "src": "story/img/finder_boxes_dinosar_fair.png",
      "alt": "Twelve city tiles with red and blue boxes covering most of each tile.",
      "caption": "The same two finders on the FAIR-CSAR tiles. Almost everything is bright structure, so both finders fill the tile with boxes; a random window also lands on structure, which is why the random control trails by less on this pile. (3.5 MB; opens in a new tab.)",
      "width_hint": "small",
      "click_to_open": true,
      "inline_preview": false,
-     "bytes": 3539990,
+     "bytes": 3449638,
      "datasets": "Pictures from: FAIR-CSAR tiles (brightness rule against DINOSAR's content map)"
     },
     {
@@ -6710,8 +6691,8 @@ const STORY = {
     }
    ],
    "figures": [
-    "/file/Experiments/mobileNetv2_DINO/outputs/ssl/20261028-170414_A1_dino_ssl_mobilenetv2_split2_seed0/view_preview.png",
-    "/file/SARDet_to_ATR/outputs/compare/response_maps_split1_web.jpg"
+    "story/img/views_plain_dino.png",
+    "story/img/response_maps_atrnet_chips.jpg"
    ]
   },
   {
@@ -7213,8 +7194,8 @@ const STORY = {
    ],
    "figures": [
     "story/img/sardet_scenes.jpg",
-    "/file/SARDet_to_ATR/outputs/compare/scene_maps_split1_web.jpg",
-    "/file/SARDet_to_ATR/outputs/compare/response_maps_split1_web.jpg"
+    "story/img/response_maps_sardet_scenes.jpg",
+    "story/img/response_maps_atrnet_chips.jpg"
    ]
   },
   {
@@ -7458,8 +7439,8 @@ const STORY = {
     }
    ],
    "figures": [
-    "/file/SARDet_to_ATR/outputs/compare/response_maps_split1_web.jpg",
-    "/file/SARDet_to_ATR/outputs/compare/scene_maps_split1_web.jpg"
+    "story/img/response_maps_atrnet_chips.jpg",
+    "story/img/response_maps_sardet_scenes.jpg"
    ]
   },
   {
@@ -7690,8 +7671,8 @@ const STORY = {
     }
    ],
    "figures": [
-    "/file/SARDet_to_ATR/outputs/compare/scene_maps_split1_web.jpg",
-    "/file/Experiments/mobileNetv2_SparK/outputs/ssl/20261027-153237_A3_spark_ssl_mobilenetv2_seed0/charts/reconstruction_epoch100.png"
+    "story/img/response_maps_sardet_scenes.jpg",
+    "story/img/spark_reconstruction.png"
    ]
   },
   {
@@ -7925,9 +7906,9 @@ const STORY = {
    ],
    "figures": [
     "story/img/windows_vs_regions.jpg",
-    "/file/RegionSSL/outputs/segment_lab/felz_grouped.png",
-    "/file/RegionSSL/outputs/box_zoom/felz_grouped_SADD-SAR-AIRcraft.png",
-    "/file/SARDet_to_ATR/outputs/compare/response_maps_split1_web.jpg"
+    "story/img/brightness_rule_sardet_scenes.png",
+    "story/img/brightness_rule_box_zoom.png",
+    "story/img/response_maps_atrnet_chips.jpg"
    ]
   },
   {
@@ -8150,7 +8131,7 @@ const STORY = {
     }
    ],
    "figures": [
-    "/file/SARDet_to_ATR/outputs/compare/response_maps_split1_web.jpg"
+    "story/img/response_maps_atrnet_chips.jpg"
    ]
   },
   {
@@ -8395,8 +8376,8 @@ const STORY = {
     }
    ],
    "figures": [
-    "/file/RegionSSL/outputs/chip_lab/chips_128.png",
-    "/file/SARDet_to_ATR/outputs/compare/response_maps_split1_web.jpg"
+    "story/img/brightness_rule_atrnet_chips.png",
+    "story/img/response_maps_atrnet_chips.jpg"
    ]
   },
   {
@@ -8676,7 +8657,7 @@ const STORY = {
     }
    ],
    "figures": [
-    "/file/SARDet/compare/outputs/20261120-103659/detection_samples_1pct_split1_web.jpg"
+    "story/img/detection_samples_1pct.jpg"
    ]
   },
   {
@@ -9110,7 +9091,7 @@ const STORY = {
     }
    ],
    "figures": [
-    "/file/ViewScale/outputs/analysis/curve.png"
+    "story/img/window_size_curve.png"
    ]
   },
   {
@@ -9433,7 +9414,7 @@ const STORY = {
     }
    ],
    "figures": [
-    "/file/TeacherRegions/outputs/check_300/preview_zoom2_top5.png"
+    "story/img/finder_boxes_sarmae_sardet.png"
    ]
   },
   {
@@ -10007,7 +9988,7 @@ const STORY = {
    ],
    "figures": [
     "story/img/fair_tiles.jpg",
-    "/file/TeacherRegions/outputs/regions_cls_fair_tiles/regions_fair_tiles_preview.png"
+    "story/img/finder_boxes_sarmae_fair.png"
    ]
   },
   {
@@ -10634,7 +10615,7 @@ const STORY = {
    "figures": [
     "story/img/sardet_scenes.jpg",
     "story/img/fair_tiles.jpg",
-    "/file/TeacherRegions/outputs/regions_cls_fair_tiles/regions_fair_tiles_preview.png"
+    "story/img/finder_boxes_sarmae_fair.png"
    ]
   },
   {
@@ -11088,8 +11069,8 @@ const STORY = {
     }
    ],
    "figures": [
-    "/file/GradientRegions/outputs/regions_sardet/regions_preview.png",
-    "/file/GradientRegions/outputs/regions_fair_tiles/regions_fair_tiles_preview.png"
+    "story/img/finder_boxes_dinosar_sardet.png",
+    "story/img/finder_boxes_dinosar_fair.png"
    ]
   },
   {
@@ -11755,7 +11736,7 @@ const STORY = {
  },
  "_notes": [
   "Written 2026-11-27 by the content writer from story_notes/final_outline.md and data_schema.md; numbers from the compare tables and pair_counts.txt.",
-  "Figure 'key' fields quote labels printed on the images (internal names), as data_schema.md allows; 'internal_names' is the only other place internal names appear.",
+  "Figures that carried internal names on their pixels were replaced on 2026-11-27 by plain-title copies under story/img/ (made by tracker/story_figures.py; the originals stay where the study scripts wrote them). A figure 'key' now remains only where it explains a symbol or an abbreviation printed on the picture; 'internal_names' is the only other place internal names appear.",
   "Chapter 23 carries the limits and the what-is-next list as text blocks; STORY.limits and STORY.next hold the same items for a sidebar or the footer; render one of the two in the page body, not both.",
   "Row means typed in 'values' follow the compare tables' printed means (the mean of the unrounded repetition values, rounded once); round-each-repetition-first reproduces them in all but about 25 cells, which differ by 0.1; see story_notes/content_report.md."
  ]
