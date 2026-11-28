@@ -193,8 +193,8 @@ const CODE_KEY = [
 ];
 // codes printed inside picture files (the browser cannot read pixels): filename pattern -> the terms printed on it
 const IMG_KEY = [
-  [/response_maps/, ["no SSL / ImageNet start", "A1 / A2 / A3", "XA", "XI", "RegionDINO", "object-only", "scene+object", "random windows / control", "split"], "Heat maps = where the network responds most strongly before fine-tuning; white box = the annotated object; 'box 10 %' = the share of the picture covered by that box."],
-  [/scene_maps/, ["no SSL / ImageNet start", "XA", "RegionDINO", "object-only", "scene+object", "random windows / control", "split"], "Heat maps = where the network responds most strongly in a whole scene before fine-tuning; white boxes = annotated objects; 'boxes 1 %' = the share of the scene they cover."],
+  [/response_maps/, ["no SSL / ImageNet start", "A1 / A2 / A3", "XA", "XI", "RegionDINO", "object-only", "scene+object", "random windows / control", "split"], "Heat maps = where the network responds most strongly before fine-tuning; white box = the annotated object; 'box N %' = the share of the network's response (the heat) that falls inside that box."],
+  [/scene_maps/, ["no SSL / ImageNet start", "XA", "RegionDINO", "object-only", "scene+object", "random windows / control", "split"], "Heat maps = where the network responds most strongly in a whole scene before fine-tuning; white boxes = annotated objects; 'boxes N %' = the share of the network's response (the heat) that falls inside those boxes."],
   [/detection_samples/, ["no SSL / ImageNet start", "RegionDINO", "object-only", "random windows / control", "1 % / 3 % / 10 %", "split"], "Green boxes = the truth, red boxes = the detector's predictions; 'backbone response' = where the network responds most strongly."],
   [/ViewScale|curve\.png/, ["ViewScale e32 ... e512", "XA", "RegionDINO", "object-only", "1 % / 3 % / 10 %"], "x axis = the fixed window size in pixels of a 512-pixel frame."],
   [/felz_grouped|segment_lab|box_zoom/, ["brightness rule (felz_grouped)"], "'hit' = an annotated box well covered by a found region; 'touched' = a box that a region at least overlaps."],
