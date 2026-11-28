@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Short version · SAR SSL tracker</title>
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="viewer.css">
+<link rel="stylesheet" href="plain.css">
+</head>
+<body>
+<div class="top"><div class="in"><span class="brand">SAR SSL tracker</span><nav id="nav"></nav><span class="meta" id="meta"></span></div></div>
+<main class="plain">
+  <div class="eyebrow">The short version</div>
+  <h1>What we asked, what happened, and why we think so</h1>
+
+  <section class="tldr">
+    <div><b>The question</b><p>Can a phone-sized network (MobileNetV2) teach itself from unlabeled radar pictures, so it needs fewer labels?</p></div>
+    <div class="v-yes"><b>On the same kind of pictures</b><p>Yes. Practicing on unlabeled vehicle chips lifts it from 21 % to 35 % correct with 1 % of the labels.</p></div>
+    <div class="v-no"><b>On a big pile of scenes</b><p>At first, no: practicing on 94,034 SARDet-100K scenes made it worse than no practice.</p></div>
+    <div class="v-yes"><b>Our fix</b><p>Cut the practice windows around bright things and drop the whole-scene views: 17.8 → 27.2.</p></div>
+    <div class="v-partly"><b>Still open</b><p>Why SARDet-100K hurts while a second archive, FAIR-CSAR, helps.</p></div>
+  </section>
+
+  <details class="words" open>
+    <summary>The few words this page uses</summary>
+    <dl>
+      <dt>SSL (practice)</dt><dd>Self-supervised learning: the network trains on unlabeled pictures before it sees any label.</dd>
+      <dt>DINO, LeJEPA</dt><dd>Two SSL methods that cut random windows out of a picture and teach the network that windows of one picture belong together.</dd>
+      <dt>SparK</dt><dd>An SSL method that hides patches of a picture and asks the network to fill them back in.</dd>
+      <dt>No SSL</dt><dd>The starting point: MobileNetV2 with its standard ImageNet photo weights, trained on the labels directly.</dd>
+      <dt>Chip / scene</dt><dd>A chip is a small picture cut around one object (128 pixels). A scene is a big picture of an area (512 pixels or more) with a few small objects.</dd>
+      <dt>Object windows</dt><dd>Our fix: practice windows cut around bright blobs that a simple rule finds, with no labels.</dd>
+      <dt>Control</dt><dd>The same window sizes placed at random spots. If it gains as much, the placement did nothing.</dd>
+      <dt>1 % labels</dt><dd>Only 1 % of the labeled training pictures are used (652 chips for ATRNet-STAR). Every number here is the mean of 3 repetitions unless the key says otherwise.</dd>
+    </dl>
+  </details>
+
+  <div class="howto"><span class="chip c-yes">Yes</span><span class="chip c-no">No</span><span class="chip c-partly">Partly</span><span class="chip c-explains">Explains it</span><span class="sep">the answer to each question</span><span class="sbadge">Surprise</span><span class="sep">not what we expected</span></div>
+  <nav class="journey" id="journey" aria-label="the questions in order"></nav>
+
+  <div id="steps"></div>
+
+  <section class="step stand" id="stand">
+    <div class="sn">Where we stand</div>
+    <h2>Every route on one chart</h2>
+    <div id="stand-chart"></div>
+    <div class="cards3">
+      <div><h3>What we can say</h3><ul>
+        <li>Practice on the same kind of pictures helps a small network a lot (known before us; our baseline).</li>
+        <li>Practice on someone else's scene archive can hurt. It did for DINO and LeJEPA from SARDet-100K, on two different chip tests.</li>
+        <li>Cutting the windows around bright things, with no labels, repairs it from both archives, and a smart finder is not needed.</li>
+      </ul></div>
+      <div class="surprise-card"><h3>What surprised us</h3><ul>
+        <li>More radar pictures made the network worse.</li>
+        <li>SparK, weakest on chips, was the only method that survived the scenes.</li>
+        <li>A second archive flipped the loss into a gain.</li>
+        <li>A 1.3 GB radar model picked better boxes and trained no better network.</li>
+        <li>On detection, random windows helped as much as object windows.</li>
+      </ul></div>
+      <div><h3>What is next</h3><ul>
+        <li>Redo the archive comparisons with the same number of unlabeled pictures per pile.</li>
+        <li>Practice on one clean source inside SARDet-100K (SAR-AIRcraft) to find what causes the loss.</li>
+        <li>Compare against a public radar foundation model fine-tuned on our splits, with CPU cost.</li>
+        <li>More repetitions for the closest calls.</li>
+      </ul></div>
+    </div>
+    <p class="aside">A side road, parked: grouping DINO's running average by the sensor's recording condition adds about 6 points on the chips, but it needs the viewing angle of every unlabeled chip, which the other methods never get. Full detail for every step is on the <a href="story.html">Story</a> page.</p>
+  </section>
+</main>
+<script src="app.js"></script>
+<script src="viewer.js"></script>
+<script src="plain.js"></script>
+</body>
+</html>

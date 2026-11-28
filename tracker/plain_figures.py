@@ -1,0 +1,138 @@
+"""Close-up pictures for the plain summary page (tracker/web/plain.html).
+
+Each output is cut from the composite figures in tracker/web/story/img/ (made by story_figures.py) and
+re-labeled in large plain words, so the page shows exactly the panels it talks about.
+Run:  python tracker/plain_figures.py      (writes tracker/web/plain/img/*.jpg)
+"""
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageFont
+
+HERE = Path(__file__).resolve().parent
+SRC = HERE / "web" / "story" / "img"
+OUT = HERE / "web" / "plain" / "img"
+BG, FG, FG2 = (18, 20, 24), (232, 234, 240), (174, 180, 194)
+
+
+def font(size, bold=False):
+    """A readable system font: Segoe UI / Arial on Windows, DejaVu on Linux (CRC); PIL default as last resort."""
+    names = ["segoeuib.ttf", "arialbd.ttf", "DejaVuSans-Bold.ttf"] if bold else ["segoeui.ttf", "arial.ttf", "DejaVuSans.ttf"]
+    for n in names:
+        try:
+            return ImageFont.truetype(n, size)
+        except OSError:
+            pass
+    return ImageFont.load_default(size)
+
+
+def wrap(draw, text, f, width):
+    """Split text into lines that fit in `width` pixels."""
+    lines, cur = [], ""
+    for w in text.split():
+        t = (cur + " " + w).strip()
+        if draw.textlength(t, font=f) <= width or not cur:
+            cur = t
+        else:
+            lines.append(cur)
+            cur = w
+    return lines + ([cur] if cur else [])
+
+
+# ---- panel grids of the composite figures (original pixel coordinates, read off the figures) ----
+def atr_map(row, col):      # response_maps_atrnet_chips.jpg: 6 rows x 15 columns of about 159-px panels
+    x0, y0 = round(1.3 * (10 + 132.9 * col)) + 2, round(1.3 * (41 + 140.4 * row)) + 2
+    return ("response_maps_atrnet_chips.jpg", (x0, y0, x0 + 155, y0 + 155))
+
+
+def scene_map(row, col):    # response_maps_sardet_scenes.jpg: 6 rows x 9 columns of about 227-px panels
+    x0, y0 = round(1.2 * (23 + 220.5 * col)) + 2, round(1.2 * (66 + 224.2 * row)) + 2
+    return ("response_maps_sardet_scenes.jpg", (x0, y0, x0 + 223, y0 + 223))
+
+
+def det(row, col):          # detection_samples_1pct.jpg: first 7 rows x 7 columns of about 257-px panels
+    x0, y0 = round(1.29 * (25 + 242.6 * col)) + 2, round(1.29 * (50 + 218.0 * row)) + 2
+    return ("detection_samples_1pct.jpg", (x0, y0, x0 + 252, y0 + 252))
+
+
+def strip(name, panels, h=300, gap=14, label_px=20, note=None):
+    """Lay panels side by side at height h, each with its label above, and an optional note below."""
+    tiles = []
+    for (src, box, label, *own_h) in panels:     # a panel may carry its own height (true relative scale)
+        ph = own_h[0] if own_h else h
+        im = Image.open(SRC / src).convert("RGB").crop(box)
+        im = im.resize((round(im.width * ph / im.height), ph), Image.LANCZOS)
+        tiles.append((im, label))
+    cols = [max(t.width, 200) for t, _ in tiles]      # a narrow picture still gets room for its label
+    W = sum(cols) + gap * (len(tiles) + 1)
+    tmp = ImageDraw.Draw(Image.new("RGB", (10, 10)))
+    fl, fn = font(label_px, True), font(label_px - 2)
+    lab = [wrap(tmp, l, fl, c) for c, (t, l) in zip(cols, tiles)]
+    lab_h = max(len(l) for l in lab) * (label_px + 6) + 8
+    nt = wrap(tmp, note, fn, W - 2 * gap) if note else []
+    top = gap
+    H = top + lab_h + h + gap + (len(nt) * (label_px + 4) + 6 if nt else 0)
+    img = Image.new("RGB", (W, H), BG)
+    d = ImageDraw.Draw(img)
+    x = gap
+    for (t, _), ls, c in zip(tiles, lab, cols):
+        for i, line in enumerate(ls):
+            y = top + lab_h - 8 - (len(ls) - i) * (label_px + 6)
+            d.text((x + (c - d.textlength(line, font=fl)) / 2, y), line, font=fl, fill=FG)
+        img.paste(t, (x + (c - t.width) // 2, top + lab_h + h - t.height))     # centered, bottom-aligned
+        x += c + gap
+    for i, line in enumerate(nt):
+        d.text((gap, top + lab_h + h + 10 + i * (label_px + 4)), line, font=fn, fill=FG2)
+    OUT.mkdir(parents=True, exist_ok=True)
+    img.save(OUT / name, quality=90)
+    print(name, img.size)
+
+
+def L(src_box, label, height=None):
+    return (*src_box, label) + ((height,) if height else ())
+
+
+CHIP = "Radar chip (white box = the vehicle)"
+NOSSL = "No SSL (ImageNet start)"
+DINO_ATR = "DINO, practiced on ATRNet-STAR chips"
+DINO_SD = "DINO, practiced on SARDet-100K scenes"
+OW_SD = "Object windows, practiced on SARDet-100K scenes"
+MAPNOTE = "Red = where the network responds most strongly, before it has seen any label (repetition 1)."
+
+if __name__ == "__main__":
+    # step 1: practice on the chips, the network looks at the vehicle
+    strip("q1_chip_looks.jpg", [L(atr_map(1, 0), CHIP), L(atr_map(1, 1), NOSSL), L(atr_map(1, 2), DINO_ATR),
+                                L(atr_map(4, 0), CHIP), L(atr_map(4, 1), NOSSL), L(atr_map(4, 2), DINO_ATR)], note=MAPNOTE)
+    # step 2: one chip next to one scene, same pixel scale
+    strip("q2_chip_vs_scene.jpg", [L(("chip_vs_scene.jpg", (22, 434, 282, 694)), "ATRNet-STAR chip: one vehicle fills it", 105),
+                                   L(("chip_vs_scene.jpg", (304, 52, 1328, 1076)), "SARDet-100K scene at the same pixel size: the yellow boxes are its 6 aircraft")],
+          h=420, note="Both drawn at the same pixel scale. The chip is 128 px (about 19 m across); the scene is 512 px (about 500 m). Most of a scene is ground or water.")
+    # step 3: practice on scenes, the network looks away from the vehicle
+    strip("q3_scene_looks_away.jpg", [L(atr_map(1, 0), CHIP), L(atr_map(1, 2), DINO_ATR), L(atr_map(1, 3), DINO_SD),
+                                      L(atr_map(4, 0), CHIP), L(atr_map(4, 2), DINO_ATR), L(atr_map(4, 3), DINO_SD)], note=MAPNOTE)
+    # step 3b: SparK keeps looking at the ships in a scene
+    strip("q3_spark_scene.jpg", [L(scene_map(4, 0), "Harbor scene (white boxes = ships)"), L(scene_map(4, 2), "DINO, practiced on SARDet-100K"),
+                                 L(scene_map(4, 4), "SparK, practiced on SARDet-100K")],
+          note="Red = strongest response. DINO lights up the picture's border; SparK lights up the ships.")
+    # step 4: the windows, and where the fixed network looks
+    strip("q4_windows.jpg", [L(("windows_vs_regions.jpg", (16, 48, 528, 560)), "Plain DINO: windows at random spots"),
+                             L(("windows_vs_regions.jpg", (544, 48, 1056, 560)), "Our fix: windows on bright blobs (found with no labels)")], h=380,
+          note="One SARDet-100K airport scene. Orange / blue = the random views; green = the bright blobs the rule finds.")
+    strip("q4_fix_looks.jpg", [L(atr_map(1, 0), CHIP), L(atr_map(1, 3), DINO_SD), L(atr_map(1, 8), OW_SD),
+                               L(atr_map(4, 0), CHIP), L(atr_map(4, 3), DINO_SD), L(atr_map(4, 8), OW_SD)], note=MAPNOTE)
+    # step 5: keeping the whole-scene views
+    strip("q5_keep_scene_views.jpg", [L(atr_map(1, 0), CHIP), L(atr_map(1, 3), "Plain DINO (whole-scene views)"),
+                                      L(atr_map(1, 6), "Whole-scene views + object windows"), L(atr_map(1, 8), "Object windows only")], note=MAPNOTE)
+    # step 8: detection, object windows and random windows find the same boxes
+    strip("q8_detection.jpg", [L(det(2, 0), "Truth (green)"), L(det(2, 1), "No SSL: predictions (red)"),
+                               L(det(2, 3), "Object windows: predictions"), L(det(2, 4), "Random windows: predictions")],
+          note="Ships at sea, SARDet-100K detection test, detectors fine-tuned with 1 % of the labels.")
+    # step 10: the two archives
+    strip("q10_archives.jpg", [L(("sardet_scenes.jpg", (16, 54, 416, 454)), "SARDet-100K: ship at sea"),
+                               L(("sardet_scenes.jpg", (432, 554, 832, 954)), "SARDet-100K: near-empty sea"),
+                               L(("sardet_scenes.jpg", (848, 54, 1248, 454)), "SARDet-100K: airport"),
+                               L(("fair_tiles.jpg", (16, 52, 336, 372)), "FAIR-CSAR: airport"),
+                               L(("fair_tiles.jpg", (352, 52, 672, 372)), "FAIR-CSAR: port")], h=260,
+          note="SARDet-100K mixes nine collections (0.1 to 25 m per pixel, many near-empty sea scenes); FAIR-CSAR is one satellite at 1 m, almost all structure.")
+    # step 11: the two smart finders on one noisy sea tile
+    strip("q11_finders.jpg", [L(("finder_boxes_sarmae_sardet.png", (0, 413, 384, 796)), "Red = brightness rule; blue / yellow = SARMAE"),
+                              L(("finder_boxes_dinosar_sardet.png", (0, 413, 384, 796)), "Red = brightness rule; blue = DINOSAR map")], h=380,
+          note="White = the true ship (drawn only to measure; no finder sees it). The rule also fires on sea speckle; the smart finders mostly do not.")

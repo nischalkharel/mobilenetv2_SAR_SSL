@@ -25,9 +25,10 @@ async function load(name) {
 
 // ---- shell: nav + meta line ----
 async function shell(active) {
-  const pages = [["index.html", "Overview"], ["story.html", "Story"], ["conclusions.html", "Conclusions"], ["classification.html", "Classification"], ["detection.html", "Detection"], ["maps.html", "Response maps"], ["chips.html", "Chips"], ["fair.html", "FAIR-CSAR"], ["runs.html", "Runs"], ["ideas.html", "Ideas"], ["glossary.html", "Glossary"]];
+  const pages = [["index.html", "Overview"], ["story.html", "Story"], ["conclusions.html", "Conclusions"], ["classification.html", "Classification"], ["detection.html", "Detection"], ["maps.html", "Response maps"], ["chips.html", "Chips"], ["fair.html", "FAIR-CSAR"], ["runs.html", "Runs"], ["ideas.html", "Ideas"], ["glossary.html", "Glossary"], ["plain.html", "Short version"]];
   const nav = $("nav");
   nav.innerHTML = pages.map(([h, t]) => `<a href="${h}" class="${h === active ? "active" : ""}">${t}</a>`).join("");
+  const on = nav.querySelector(".active"); if (on) nav.scrollLeft = Math.max(0, on.offsetLeft - nav.clientWidth / 2);   // a narrow bar scrolls, keep the current page in view
   try {
     const m = await load("meta");
     $("meta").innerHTML = `data collected ${esc(m.collected.replace("T", " "))} at ${esc(m.commit)} &middot; <a href="#" id="refresh">refresh</a>`;
@@ -216,6 +217,7 @@ function putKey(after, html) {
   if (k.dataset.sig !== html) { k.dataset.sig = html; k.innerHTML = html; }
 }
 function autoKeys() {
+  if (document.body.classList.contains("own-keys")) return;   // pages that write every key themselves (plain.html)
   if (document.body.classList.contains("story-page")) {   // the story page draws its own chart keys; only pictures with codes printed on them and no key of their own get one here
     document.querySelectorAll("img").forEach(im => {
       const src = im.getAttribute("src") || ""; if (!src.startsWith("/file/")) return;   // story/img pictures were redrawn with plain titles
