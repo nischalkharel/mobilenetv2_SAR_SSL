@@ -1,0 +1,36 @@
+{
+  "run_name": "fair_spark_tiles500_ssl_mobilenetv2",
+  "method": "spark_scene",
+  "_note": "SparK on the FAIR-CSAR pool 'fair_tiles' (native 2 x 2 512-px tiles of the trainval slices, 1 m per pixel), in the RegionSSL engine like fair_dino_tiles500 (FAIR_chips/scene_ssl_methods.py). Every method key equals SARDet/SparK_SARDet/config_ssl.json (the SARDet-100K run); only the pool, the epoch count (matched steps) and the warm-up (matched share) differ. Grid fill 2026-11-29.",
+  "pool": "fair_tiles",
+  "overrides": {
+    "epochs": 500,
+    "_note": "500 epochs x 297 steps = 148,500 optimizer steps, the SARDet-100K pool's count (146,900), as fair_dino_tiles500"
+  },
+  "spark_views": {
+    "blur_p": 0.0,
+    "_blur_note": "one 224 px global view per image from the shared recipe; the authors use crop + flip only ('minimal augmentation'), so no blur"
+  },
+  "spark": {
+    "mask_ratio": 0.6,
+    "densify_norm": "bn",
+    "_densify_note": "set explicitly: the authors' arg_util.py leaves it EMPTY (no normalisation) for any model name without 'resnet'/'convnext'",
+    "decoder_width": 768,
+    "recon_channels": 1,
+    "_recon_note": "1 = reconstruct the single SAR channel (A3 change); 3 = the authors' literal target, which here would include the per-channel ImageNet offsets (CHANGES.md)",
+    "precision": "fp32",
+    "_precision_note": "true float32: TF32 is switched OFF for cudnn and matmul in SparKMethod.build (flags recorded in run output and the export)"
+  },
+  "optim": {
+    "optimizer": "lamb",
+    "base_lr": 0.0002,
+    "_lr_note": "peak lr = base_lr x batch_size / 256 = 5e-5 at the shared batch 64 (the authors' rule, arg_util.py L132; paper Section 4.1)",
+    "beta2": 0.95,
+    "_beta2_note": "set explicitly: arg_util.py leaves beta2 = 0.0 for any model name without 'resnet'/'convnext'",
+    "weight_decay": 0.04,
+    "weight_decay_end": 0.2,
+    "max_grad_norm": 5.0,
+    "warmup_epochs": 12.5,
+    "_warmup_note": "12.5 of 500 epochs = 2.5 % of training (3,713 steps), as the SARDet-100K run's 2.5 of 100 epochs (3,673 steps)"
+  }
+}

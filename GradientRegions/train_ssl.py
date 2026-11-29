@@ -15,6 +15,25 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+
+
+def _regions_dir_from_config(argv):
+    """A config (or a resumed run's config.json) may name "regions_dir" (relative to the repository root), as the ATRNet-STAR
+    configs do (grid fill 2026-11-29); it then wins over the default folder. Read before rssl is imported (the pools read
+    REGIONSSL_REGIONS_DIR at import)."""
+    import argparse
+    import json
+    pre = argparse.ArgumentParser(add_help=False)
+    pre.add_argument("--config"); pre.add_argument("--resume")
+    a, _ = pre.parse_known_args(argv)
+    p = Path(a.config) if a.config else Path(a.resume) / "config.json" if a.resume else None
+    if p and p.exists():
+        rd = json.loads(p.read_text(encoding="utf-8")).get("regions_dir")
+        if rd:
+            os.environ["REGIONSSL_REGIONS_DIR"] = str((HERE.parent / rd).resolve())
+
+
+_regions_dir_from_config(sys.argv[1:])
 os.environ.setdefault("REGIONSSL_REGIONS_DIR", str(HERE / "outputs" / "regions_sardet"))
 sys.path.insert(0, str(HERE.parent / "RegionSSL"))
 from rssl import region_engine  # noqa: E402

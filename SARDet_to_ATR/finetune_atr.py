@@ -33,7 +33,10 @@ METHODS = ("dino", "lejepa", "spark", "regiondino_so", "regiondino_so_random", "
            # PoolComposition: plain DINO on SARDet subsets (run names XA_dino_<subset>_sardetssl_...), paired against XA DINO on the whole pool
            "dino_land", "dino_sea", "dino_dense", "dino_sparse", "dino_random",
            # arm F: the FAIR_chips 500-epoch backbones (SSL on FAIR-CSAR 1 m tiles), run names XF_<m>_fairssl_...
-           "fair_dino_tiles500", "fair_ro_tiles500", "fair_ror_tiles500", "fair_rot_tiles500", "fair_rotr_tiles500", "fair_rog_tiles500", "fair_rogr_tiles500")
+           "fair_dino_tiles500", "fair_ro_tiles500", "fair_ror_tiles500", "fair_rot_tiles500", "fair_rotr_tiles500", "fair_rog_tiles500", "fair_rogr_tiles500",
+           # grid fill (2026-11-29): LeJEPA / SparK on FAIR-CSAR (XF_...), the finders on the ATRNet pool (XI_...)
+           "fair_lejepa_tiles500", "fair_spark_tiles500",
+           "atr_regiondino_o_teacher", "atr_regiondino_o_teacher_random", "atr_regiondino_o_gradient", "atr_regiondino_o_gradient_random")
 
 
 def main():

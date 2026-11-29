@@ -95,6 +95,19 @@ CLASSIFICATION = {
                                                 note="Object-only views with SSL on the ATRNet chips themselves (XI rows, also called arm I)."),
     "XI RegionDINO object-only on ATRNet, random windows (control)": dict(id="xi_ror", label="object-only, random windows", family="region", ssl="atr", ref="xi_dino", control=True,
                                                                           note="Its random-window control."),
+    # grid fill (2026-11-29): LeJEPA / SparK on FAIR-CSAR, and the two finders on the ATRNet-STAR pool
+    "XF LeJEPA on FAIR-CSAR": dict(id="xf_lejepa", label="LeJEPA", family="lejepa", ssl="fair_tiles", ref="a0",
+                                   note="LeJEPA on the FAIR-CSAR 1 m tiles (500 epochs, same engine and views as the FAIR-CSAR DINO row), then ATRNet chips."),
+    "XF SparK on FAIR-CSAR": dict(id="xf_spark", label="SparK", family="spark", ssl="fair_tiles", ref="a0",
+                                  note="SparK on the FAIR-CSAR 1 m tiles (500 epochs, same engine and views as the FAIR-CSAR DINO row), then ATRNet chips."),
+    "XI RegionDINO object-only on ATRNet, teacher regions": dict(id="xi_rot", label="object-only, teacher regions", family="region", ssl="atr", ref="xi_ro",
+                                                                 note="Object-only views on regions proposed by frozen SARMAE on the ATRNet chips, then ATRNet chips; paired against the brightness-rule row."),
+    "XI RegionDINO object-only on ATRNet, teacher-size random windows (control)": dict(id="xi_rotr", label="teacher-size random windows", family="region", ssl="atr", ref="xi_rot", control=True,
+                                                                                       note="Random windows with the teacher regions' sizes on the ATRNet chips."),
+    "XI RegionDINO object-only on ATRNet, gradient regions": dict(id="xi_rog", label="object-only, gradient regions", family="region", ssl="atr", ref="xi_ro",
+                                                                  note="Object-only views on DINOSAR-style gradient-content regions of the ATRNet chips, then ATRNet chips."),
+    "XI RegionDINO object-only on ATRNet, gradient-size random windows (control)": dict(id="xi_rogr", label="gradient-size random windows", family="region", ssl="atr", ref="xi_rog", control=True,
+                                                                                        note="Random windows with the gradient regions' sizes on the ATRNet chips."),
 }
 
 # ---- detection on SARDet-100K (task: 6-class box detection, 1 / 3 / 10 % labels; SSL always on SARDet scenes) ----
@@ -145,6 +158,19 @@ CHIPS = {
     "fair_rotr_tiles500": dict(id="c_f_rotr", label="teacher-size random windows", family="region", ssl="fair_tiles", ref="c_f_rot", control=True, note="Random windows with the teacher regions' sizes, then SARDet chips."),
     "fair_rog_tiles500": dict(id="c_f_rog", label="object-only, gradient regions", family="region", ssl="fair_tiles", ref="c_f_ro", note="Windows on DINOSAR-style gradient-content regions of the FAIR-CSAR tiles, then SARDet chips."),
     "fair_rogr_tiles500": dict(id="c_f_rogr", label="gradient-size random windows", family="region", ssl="fair_tiles", ref="c_f_rog", control=True, note="Random windows with the gradient regions' sizes, then SARDet chips."),
+    # grid fill (2026-11-29): the ATRNet-STAR-pool backbones and LeJEPA / SparK on FAIR-CSAR, on the SARDet-100K chips
+    "atr_a_dino": dict(id="c_a_dino", label="DINO", family="dino", ssl="atr", ref="c_base", note="The ATRNet-STAR DINO backbone (A1, no new SSL), then SARDet-100K chips (grid fill 2026-11-29)."),
+    "atr_a_lejepa": dict(id="c_a_lejepa", label="LeJEPA", family="lejepa", ssl="atr", ref="c_base", note="The ATRNet-STAR LeJEPA backbone (A2), then SARDet-100K chips (grid fill 2026-11-29)."),
+    "atr_a_spark": dict(id="c_a_spark", label="SparK", family="spark", ssl="atr", ref="c_base", note="The ATRNet-STAR SparK backbone (A3), then SARDet-100K chips (grid fill 2026-11-29)."),
+    "atr_dino": dict(id="c_i_dino", label="DINO, RegionSSL engine", family="dino", ssl="atr", ref="c_base", note="Plain DINO of the RegionSSL engine on the ATRNet-STAR chips, then SARDet-100K chips (grid fill 2026-11-29)."),
+    "atr_regiondino_o": dict(id="c_i_ro", label="RegionDINO object-only", family="region", ssl="atr", ref="c_i_dino", note="Object-only views on brightness-rule regions of the ATRNet-STAR chips, then SARDet-100K chips (grid fill 2026-11-29)."),
+    "atr_regiondino_o_random": dict(id="c_i_ror", label="object-only, random windows", family="region", ssl="atr", ref="c_i_dino", control=True, note="Its random-window control on the ATRNet-STAR chips, then SARDet-100K chips (grid fill 2026-11-29)."),
+    "atr_regiondino_o_teacher": dict(id="c_i_rot", label="object-only, teacher regions", family="region", ssl="atr", ref="c_i_ro", note="Object-only views on SARMAE-proposed regions of the ATRNet-STAR chips, then SARDet-100K chips (grid fill 2026-11-29)."),
+    "atr_regiondino_o_teacher_random": dict(id="c_i_rotr", label="teacher-size random windows", family="region", ssl="atr", ref="c_i_rot", control=True, note="Random windows with the teacher regions' sizes on the ATRNet-STAR chips, then SARDet-100K chips (grid fill 2026-11-29)."),
+    "atr_regiondino_o_gradient": dict(id="c_i_rog", label="object-only, gradient regions", family="region", ssl="atr", ref="c_i_ro", note="Object-only views on gradient-content regions of the ATRNet-STAR chips, then SARDet-100K chips (grid fill 2026-11-29)."),
+    "atr_regiondino_o_gradient_random": dict(id="c_i_rogr", label="gradient-size random windows", family="region", ssl="atr", ref="c_i_rog", control=True, note="Random windows with the gradient regions' sizes on the ATRNet-STAR chips, then SARDet-100K chips (grid fill 2026-11-29)."),
+    "fair_lejepa_tiles500": dict(id="c_f_lejepa", label="LeJEPA", family="lejepa", ssl="fair_tiles", ref="c_base", note="LeJEPA on the FAIR-CSAR 1 m tiles (500 epochs), then SARDet-100K chips (grid fill 2026-11-29)."),
+    "fair_spark_tiles500": dict(id="c_f_spark", label="SparK", family="spark", ssl="fair_tiles", ref="c_base", note="SparK on the FAIR-CSAR 1 m tiles (500 epochs), then SARDet-100K chips (grid fill 2026-11-29)."),
 }
 
 # ---- FAIR-CSAR chip classification (FAIR_chips study: 22 classes; SSL on FAIR-CSAR itself or on SARDet-100K) ----
@@ -170,6 +196,25 @@ FAIR_CHIPS = {
     "sardet_dino": dict(id="f_sd_dino", label="DINO", family="dino", ssl="sardet", ref="f_base", note="The SARDet-100K DINO backbone (no new SSL), fine-tuned on FAIR-CSAR chips: cross-dataset transfer."),
     "sardet_regiondino_o": dict(id="f_sd_ro", label="RegionDINO object-only", family="region", ssl="sardet", ref="f_sd_dino", note="The SARDet-100K object-only backbone, fine-tuned on FAIR-CSAR chips."),
     "sardet_regiondino_o_random": dict(id="f_sd_ror", label="object-only, random windows", family="region", ssl="sardet", ref="f_sd_dino", control=True, note="The SARDet-100K random-window control, fine-tuned on FAIR-CSAR chips."),
+    # grid fill (2026-11-29): LeJEPA / SparK on FAIR-CSAR, the other SARDet-100K backbones and the ATRNet-STAR-pool backbones, on the FAIR-CSAR chips
+    "fair_lejepa_tiles500": dict(id="f_lejepa_t5", label="LeJEPA", family="lejepa", ssl="fair_tiles", ref="f_base", note="LeJEPA on the FAIR-CSAR 1 m tiles (500 epochs), then FAIR-CSAR chips (grid fill 2026-11-29)."),
+    "fair_spark_tiles500": dict(id="f_spark_t5", label="SparK", family="spark", ssl="fair_tiles", ref="f_base", note="SparK on the FAIR-CSAR 1 m tiles (500 epochs), then FAIR-CSAR chips (grid fill 2026-11-29)."),
+    "sardet_lejepa": dict(id="f_sd_lejepa", label="LeJEPA", family="lejepa", ssl="sardet", ref="f_base", note="The SARDet-100K LeJEPA backbone, then FAIR-CSAR chips (grid fill 2026-11-29)."),
+    "sardet_spark": dict(id="f_sd_spark", label="SparK", family="spark", ssl="sardet", ref="f_base", note="The SARDet-100K SparK backbone, then FAIR-CSAR chips (grid fill 2026-11-29)."),
+    "sardet_regiondino_o_teacher": dict(id="f_sd_rot", label="object-only, teacher regions", family="region", ssl="sardet", ref="f_sd_ro", note="The SARDet-100K teacher-region backbone, then FAIR-CSAR chips (grid fill 2026-11-29)."),
+    "sardet_regiondino_o_teacher_random": dict(id="f_sd_rotr", label="teacher-size random windows", family="region", ssl="sardet", ref="f_sd_rot", control=True, note="Its teacher-size random-window control, then FAIR-CSAR chips (grid fill 2026-11-29)."),
+    "sardet_regiondino_o_gradient": dict(id="f_sd_rog", label="object-only, gradient regions", family="region", ssl="sardet", ref="f_sd_ro", note="The SARDet-100K gradient-region backbone, then FAIR-CSAR chips (grid fill 2026-11-29)."),
+    "sardet_regiondino_o_gradient_random": dict(id="f_sd_rogr", label="gradient-size random windows", family="region", ssl="sardet", ref="f_sd_rog", control=True, note="Its gradient-size random-window control, then FAIR-CSAR chips (grid fill 2026-11-29)."),
+    "atr_a_dino": dict(id="f_a_dino", label="DINO", family="dino", ssl="atr", ref="f_base", note="The ATRNet-STAR DINO backbone (A1, no new SSL), then FAIR-CSAR chips (grid fill 2026-11-29)."),
+    "atr_a_lejepa": dict(id="f_a_lejepa", label="LeJEPA", family="lejepa", ssl="atr", ref="f_base", note="The ATRNet-STAR LeJEPA backbone (A2), then FAIR-CSAR chips (grid fill 2026-11-29)."),
+    "atr_a_spark": dict(id="f_a_spark", label="SparK", family="spark", ssl="atr", ref="f_base", note="The ATRNet-STAR SparK backbone (A3), then FAIR-CSAR chips (grid fill 2026-11-29)."),
+    "atr_dino": dict(id="f_i_dino", label="DINO, RegionSSL engine", family="dino", ssl="atr", ref="f_base", note="Plain DINO of the RegionSSL engine on the ATRNet-STAR chips, then FAIR-CSAR chips (grid fill 2026-11-29)."),
+    "atr_regiondino_o": dict(id="f_i_ro", label="RegionDINO object-only", family="region", ssl="atr", ref="f_i_dino", note="Object-only views on brightness-rule regions of the ATRNet-STAR chips, then FAIR-CSAR chips (grid fill 2026-11-29)."),
+    "atr_regiondino_o_random": dict(id="f_i_ror", label="object-only, random windows", family="region", ssl="atr", ref="f_i_dino", control=True, note="Its random-window control on the ATRNet-STAR chips, then FAIR-CSAR chips (grid fill 2026-11-29)."),
+    "atr_regiondino_o_teacher": dict(id="f_i_rot", label="object-only, teacher regions", family="region", ssl="atr", ref="f_i_ro", note="Object-only views on SARMAE-proposed regions of the ATRNet-STAR chips, then FAIR-CSAR chips (grid fill 2026-11-29)."),
+    "atr_regiondino_o_teacher_random": dict(id="f_i_rotr", label="teacher-size random windows", family="region", ssl="atr", ref="f_i_rot", control=True, note="Random windows with the teacher regions' sizes on the ATRNet-STAR chips, then FAIR-CSAR chips (grid fill 2026-11-29)."),
+    "atr_regiondino_o_gradient": dict(id="f_i_rog", label="object-only, gradient regions", family="region", ssl="atr", ref="f_i_ro", note="Object-only views on gradient-content regions of the ATRNet-STAR chips, then FAIR-CSAR chips (grid fill 2026-11-29)."),
+    "atr_regiondino_o_gradient_random": dict(id="f_i_rogr", label="gradient-size random windows", family="region", ssl="atr", ref="f_i_rog", control=True, note="Random windows with the gradient regions' sizes on the ATRNet-STAR chips, then FAIR-CSAR chips (grid fill 2026-11-29)."),
 }
 
 POOLS = {

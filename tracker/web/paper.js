@@ -1,7 +1,7 @@
 // Paper milestones: the study as the five points the paper will make, each with a 3 x 3 grid
 // (SSL on ATRNet-STAR / SARDet-100K / FAIR-CSAR, tested on each of the three), close-ups and what is missing.
 // Every number is a mean of 3 repetitions at 1 % labels unless a cell says otherwise; gains are "minus no SSL"
-// on that test (no SSL: ATRNet-STAR 20.7 %, SARDet-100K detection 15.7 mAP, FAIR-CSAR 24.9 % mean per-class).
+// on that test (no SSL: ATRNet-STAR 20.7 %, SARDet-100K chips 81.0 % mean per-class, FAIR-CSAR 24.9 % mean per-class; classification only, detection waits).
 // Source: tracker/data/*.json and story_data.js.
 
 const PILES = [
@@ -11,30 +11,30 @@ const PILES = [
 ];
 const TESTS = [
   {id: "atr", name: "ATRNet-STAR chip test", unit: "accuracy points", what: "40 vehicle types"},
-  {id: "sd", name: "SARDet-100K detection", unit: "mAP points", what: "find and box 6 kinds of object"},
+  {id: "sd", name: "SARDet-100K chip test", unit: "mean per-class points", what: "6 classes, objects cut from test scenes"},
   {id: "fair", name: "FAIR-CSAR chip test", unit: "mean per-class points", what: "22 classes, objects cut from test scenes"},
 ];
 
 // ---- grid data: cell[pile][test] = {bars: [{l, v, k, hatch}], gap: "what is missing", note} ----
 const G_PLAIN = {
   atr: {atr: {bars: [{l: "DINO", v: 14.4, k: "dino"}, {l: "LeJEPA", v: 15.5, k: "lejepa"}, {l: "SparK", v: 3.9, k: "spark"}]},
-        sd: {gap: "Not run. The ATRNet-STAR backbones exist; only detection fine-tunes are needed (about 1 GPU-hour each)."},
-        fair: {gap: "Not run. The backbones exist; only FAIR-CSAR chip fine-tunes are needed (minutes each)."}},
+        sd: {gap: "Queued on CRC (grid fill, 2026-11-29): the same DINO, LeJEPA and SparK backbones fine-tuned on SARDet-100K chips."},
+        fair: {gap: "Queued on CRC (grid fill, 2026-11-29): the same backbones fine-tuned on FAIR-CSAR chips."}},
   sd: {atr: {bars: [{l: "DINO", v: -3.0, k: "dino"}, {l: "LeJEPA", v: -8.5, k: "lejepa"}, {l: "SparK", v: 1.9, k: "spark"}]},
-       sd: {bars: [{l: "DINO", v: 0.3, k: "dino"}, {l: "LeJEPA", v: 1.1, k: "lejepa"}, {l: "SparK", v: 0.7, k: "spark"}], note: "mAP; all within about 1 point"},
-       fair: {bars: [{l: "DINO", v: -2.2, k: "dino"}], gap: "LeJEPA and SparK not run (backbones exist; fine-tunes only)."}},
-  fair: {atr: {bars: [{l: "DINO", v: 1.8, k: "dino"}], gap: "LeJEPA and SparK need SSL runs on FAIR-CSAR."},
-         sd: {gap: "Detection not run. The SARDet-100K chip test is too easy to tell (DINO +0.1)."},
-         fair: {bars: [{l: "DINO", v: 2.4, k: "dino"}], gap: "LeJEPA and SparK need SSL runs on FAIR-CSAR."}},
+       sd: {bars: [{l: "DINO", v: 1.3, k: "dino"}, {l: "LeJEPA", v: 0.3, k: "lejepa"}, {l: "SparK", v: 1.4, k: "spark"}], note: "test near its ceiling (no SSL 81 %); all within 1.5 points"},
+       fair: {bars: [{l: "DINO", v: -2.2, k: "dino"}], gap: "LeJEPA and SparK: queued on CRC (grid fill, 2026-11-29) (fine-tunes only)."}},
+  fair: {atr: {bars: [{l: "DINO", v: 1.8, k: "dino"}], gap: "LeJEPA and SparK on FAIR-CSAR: queued on CRC (grid fill, 2026-11-29) (SSL about a day, then fine-tunes)."},
+         sd: {bars: [{l: "DINO", v: 0.1, k: "dino"}], gap: "LeJEPA and SparK on FAIR-CSAR: queued on CRC (grid fill, 2026-11-29)."},
+         fair: {bars: [{l: "DINO", v: 2.4, k: "dino"}], gap: "LeJEPA and SparK on FAIR-CSAR: queued on CRC (grid fill, 2026-11-29)."}},
 };
 const G_OBJ = {
   atr: {atr: {bars: [{l: "DINO", v: 13.3, k: "dino"}, {l: "object windows", v: 11.3, k: "region"}, {l: "control", v: 9.4, k: "region", hatch: true}], note: "on chips, object windows are 2 points below DINO"},
-        sd: {gap: "Not run (backbones exist)."}, fair: {gap: "Not run (backbones exist)."}},
+        sd: {gap: "Queued on CRC (grid fill, 2026-11-29): fine-tunes of the existing backbones."}, fair: {gap: "Queued on CRC (grid fill, 2026-11-29): fine-tunes of the existing backbones."}},
   sd: {atr: {bars: [{l: "DINO", v: -3.0, k: "dino"}, {l: "object windows", v: 6.4, k: "region"}, {l: "control", v: 0.2, k: "region", hatch: true}]},
-       sd: {bars: [{l: "DINO", v: 0.3, k: "dino"}, {l: "object windows", v: 1.6, k: "region"}, {l: "control", v: 1.8, k: "region", hatch: true}], note: "mAP"},
+       sd: {bars: [{l: "DINO", v: 1.3, k: "dino"}, {l: "object windows", v: 1.5, k: "region"}, {l: "control", v: -0.5, k: "region", hatch: true}], note: "test near its ceiling (no SSL 81 %)"},
        fair: {bars: [{l: "DINO", v: -2.2, k: "dino"}, {l: "object windows", v: 1.7, k: "region"}, {l: "control", v: 0.9, k: "region", hatch: true}]}},
   fair: {atr: {bars: [{l: "DINO", v: 1.8, k: "dino"}, {l: "object windows", v: 6.1, k: "region"}, {l: "control", v: 3.2, k: "region", hatch: true}]},
-         sd: {gap: "Detection not run (chip test saturated: object windows +1.5, control +0.9)."},
+         sd: {bars: [{l: "DINO", v: 0.1, k: "dino"}, {l: "object windows", v: 1.5, k: "region"}, {l: "control", v: 1.0, k: "region", hatch: true}]},
          fair: {bars: [{l: "DINO", v: 2.4, k: "dino"}, {l: "object windows", v: 3.7, k: "region"}, {l: "control", v: 3.9, k: "region", hatch: true}]}},
 };
 const F = (rule, sarmae, map, cr, cs, cm) => [
@@ -42,13 +42,13 @@ const F = (rule, sarmae, map, cr, cs, cm) => [
   {l: "SARMAE", v: sarmae, k: "scale"}, {l: "its control", v: cs, k: "scale", hatch: true},
   {l: "DINOSAR map", v: map, k: "spark"}, {l: "its control", v: cm, k: "spark", hatch: true}].filter(b => b.v != null);
 const G_FIND = {
-  atr: {atr: {gap: "Not run: no finder was tried on the ATRNet-STAR chips (object windows already hurt there)."},
-        sd: {gap: "Not run."}, fair: {gap: "Not run."}},
+  atr: {atr: {gap: "Queued on CRC (grid fill, 2026-11-29): both finders and their controls on the ATRNet-STAR chips (12 SSL runs of about 6 GPU-hours), then fine-tunes."},
+        sd: {gap: "Queued on CRC (grid fill, 2026-11-29): same runs, then SARDet-100K chip fine-tunes."}, fair: {gap: "Queued on CRC (grid fill, 2026-11-29): same runs, then FAIR-CSAR chip fine-tunes."}},
   sd: {atr: {bars: F(6.5, 4.6, 5.9, 0.2, -2.3, -0.6)},
-       sd: {bars: F(1.8, 1.6, null, null, 0.9, null), note: "1 repetition only; DINOSAR map not run", gap: "Gradient-map finder on detection, and repetitions 2 and 3 for SARMAE, not run."},
-       fair: {gap: "Not run (backbones exist; fine-tunes only)."}},
+       sd: {bars: F(1.5, 1.1, 0.8, -0.5, -0.6, 0.9), note: "test near its ceiling (no SSL 81 %)"},
+       fair: {gap: "Queued on CRC (grid fill, 2026-11-29): fine-tunes of the existing backbones."}},
   fair: {atr: {bars: F(6.1, 5.7, 6.9, 3.2, 2.3, 2.8)},
-         sd: {gap: "Detection not run (chip test saturated: rule +1.5, SARMAE 0.0, DINOSAR map -0.4)."},
+         sd: {bars: F(1.5, 0.0, -0.4, 1.0, 0.5, -0.3)},
          fair: {bars: F(3.7, 3.6, 4.0, 3.9, 0.1, 1.4)}},
 };
 
@@ -60,10 +60,10 @@ function gridHTML(G, max, caption) {
   const head = `<div class="gh corner"><span>SSL practice on ↓</span><span>tested on →</span></div>` + TESTS.map(t => `<div class="gh"><b>${esc(t.name)}</b><small>${esc(t.what)}</small></div>`).join("");
   const rows = PILES.map(p => `<div class="gr"><img src="${esc(p.img)}" alt="${esc(p.name)}" data-zoom="${esc(p.img)}"><b>${esc(p.name)}</b><small>${esc(p.what)}</small></div>` +
     TESTS.map(t => { const c = G[p.id][t.id] || {}; const diag = p.id === t.id;
-      return `<div class="gc${diag ? " diag" : ""}${c.bars ? "" : " empty"}">${diag ? `<span class="tag">same dataset</span>` : ""}${c.bars ? divBars(c.bars, max) : ""}${c.note ? `<p class="cn">${esc(c.note)}</p>` : ""}${c.gap ? `<p class="gap"><b>Missing</b>${esc(c.gap)}</p>` : ""}</div>`; }).join("")).join("");
+      return `<div class="gc${diag ? " diag" : ""}${c.bars ? "" : " empty"}">${diag ? `<span class="tag">same dataset</span>` : ""}${c.bars ? divBars(c.bars, max) : ""}${c.note ? `<p class="cn">${esc(c.note)}</p>` : ""}${c.gap ? `<p class="gap${/queued on CRC/i.test(c.gap) ? " queued" : ""}"><b>${/queued on CRC/i.test(c.gap) ? "Queued" : "Missing"}</b>${esc(c.gap)}</p>` : ""}</div>`; }).join("")).join("");
   return `<div class="gridwrap"><div class="grid3" role="table" aria-label="${esc(caption)}">${head}${rows}</div></div>`;
 }
-const gridKey = (extra) => `<div class="pkey"><span><b>Each bar</b>gain over no SSL on that test, at 1 % labels, mean of 3 repetitions${extra ? "; " + esc(extra) : ""}</span><span><b>Units</b>accuracy points (ATRNet-STAR), mAP points (SARDet-100K detection), mean per-class points (FAIR-CSAR)</span><span><b>No SSL</b>20.7 % / 15.7 mAP / 24.9 %</span><span><b>Labels</b>1 % of each test dataset's labeled training set</span></div>`;
+const gridKey = (extra) => `<div class="pkey"><span><b>Each bar</b>gain over no SSL on that test, at 1 % labels, mean of 3 repetitions${extra ? "; " + esc(extra) : ""}</span><span><b>Units</b>accuracy points (ATRNet-STAR), mean per-class points (SARDet-100K chips, FAIR-CSAR chips)</span><span><b>No SSL</b>20.7 % / 81.0 % / 24.9 %</span><span><b>Tests</b>classification only; detection waits for the detection study</span><span><b>Labels</b>1 % of each test dataset's labeled training set</span></div>`;
 const ideaHTML = (t, kind) => `<div class="callout ${kind}"><b>${kind === "gap" ? "Missing" : kind === "idea" ? "Idea" : "Note"}</b><p>${t}</p></div>`;
 
 const MILESTONES = [
@@ -77,44 +77,44 @@ const MILESTONES = [
         {l: "no SSL", v: 20.7, k: "base"}, {l: "SparK", v: 24.7, k: "spark"}, {l: "DINO", v: 35.1, k: "dino"}, {l: "LeJEPA", v: 36.2, k: "lejepa"}]},
       {title: "FAIR-CSAR chip test, 1 % labels (mean per-class %), SSL on its own tiles (500 passes)", max: 40, ref: 24.9, refLabel: "no SSL (24.9)", rows: [
         {l: "no SSL", v: 24.9, k: "base"}, {l: "DINO", v: 27.3, k: "dino"}]},
-      {title: "SARDet-100K detection, 1 % labels (mAP), SSL on its own scenes", max: 40, ref: 15.7, refLabel: "no SSL (15.7)", rows: [
-        {l: "no SSL", v: 15.7, k: "base"}, {l: "DINO", v: 16.0, k: "dino"}, {l: "SparK", v: 16.4, k: "spark"}, {l: "LeJEPA", v: 16.8, k: "lejepa"}]},
+      {title: "SARDet-100K chip test, 1 % labels (mean per-class %), SSL on its own scenes", max: 90, ref: 81.0, refLabel: "no SSL (81.0)", rows: [
+        {l: "no SSL", v: 81.0, k: "base"}, {l: "LeJEPA", v: 81.3, k: "lejepa"}, {l: "DINO", v: 82.2, k: "dino"}, {l: "SparK", v: 82.4, k: "spark"}]},
     ],
     key: {ssl: "each dataset's own unlabeled pictures", ft: "1 % of that dataset's labels", test: "that dataset's official test", reps: "3 (mean shown)"},
     pics: [{src: "plain/img/q1_chip_looks.jpg", cap: "Why it helps on chips: after practice the network's strongest response sits on the vehicle (87 % of test chips, against 47 % for the ImageNet start)."}],
     bullets: [
-      "Big on ATRNet-STAR (+14 to +16 points), modest on FAIR-CSAR (+2.4, and only after 500 passes), tiny on SARDet-100K detection (under 1.1 mAP).",
+      "Big on ATRNet-STAR (+14 to +16 points), modest on FAIR-CSAR (+2.4, and only after 500 passes), tiny on the SARDet-100K chip test (+0.3 to +1.4, on a test where no SSL already gets 81 %).",
       "Other groups have shown this with larger networks, so on its own it is the baseline, not the contribution. What is new is the compact network with 1 / 3 / 10 % label curves on three radar datasets.",
     ],
     callouts: [["gap", "LeJEPA and SparK were never trained on FAIR-CSAR, so the FAIR-CSAR line has only DINO."]],
   },
   {
     id: "m2", n: 2, title: "Same dataset against another dataset: the 3 x 3 grid",
-    status: "partly", statusText: "6 of 9 cells",
+    status: "partly", statusText: "7 of 9 cells, rest queued",
     q: "Does practicing on one radar dataset help on another?",
     verdict: "partly", answer: "It depends on the source: SARDet-100K hurts both other tests, FAIR-CSAR helps ATRNet-STAR.",
     grid: G_PLAIN, gridMax: 16, gridExtra: "",
     surprise: "The biggest, most varied archive (SARDet-100K, 94,034 scenes) is the worst source: DINO and LeJEPA land below no SSL on both chip tests. The smaller, single-satellite FAIR-CSAR helps.",
     pics: [{src: "plain/img/q10_archives.jpg", cap: "The two scene archives. SARDet-100K mixes nine collections (0.1 to 25 m per pixel, much near-empty sea, three quarters of its pictures enlarged from 256 px); FAIR-CSAR is one satellite at 1 m."}],
     bullets: [
-      "Diagonal (same dataset): always positive, though small for SARDet-100K detection.",
+      "Diagonal (same dataset): always positive, though small on the SARDet-100K chip test (near its ceiling).",
       "SARDet-100K row: negative on both chip tests for DINO and LeJEPA; only SparK survives (+1.9 on ATRNet-STAR).",
       "FAIR-CSAR row: positive on ATRNet-STAR (+1.8), so scene archives are not bad sources in general.",
       "What about SARDet-100K causes the loss is open: picking its busier, emptier, land or sea halves changes nothing (all 15.6 to 17.4 against 20.7).",
     ],
     callouts: [
-      ["gap", "The ATRNet-STAR row has only its diagonal, and LeJEPA / SparK are missing for FAIR-CSAR. Most gaps need only fine-tunes of backbones we already have."],
-      ["gap", "The SARDet-100K column is weak evidence: its chip test is saturated (81 % with no SSL) and detection differences are about 1 mAP. The grid needs a harder SARDet-100K test, or more repetitions on detection."],
+      ["gap", "Queued on CRC (2026-11-29): the ATRNet-STAR row off the diagonal (fine-tunes only) and LeJEPA / SparK on FAIR-CSAR (SSL runs, about a day). After that every cell holds DINO, LeJEPA and SparK."],
+      ["gap", "The SARDet-100K column is weak evidence: its chip test is near its ceiling (81 % with no SSL), so every method lands within about 2 points. A harder SARDet-100K classification test (fewer labels, or only the hard classes) would separate methods better."],
       ["gap", "The piles differ in size and passes (94,034 scenes x 100 passes against 19,036 tiles x 500), so 'which archive' is not yet size-controlled."],
     ],
   },
   {
     id: "m3", n: 3, title: "The same grid with object windows",
-    status: "partly", statusText: "6 of 9 cells",
+    status: "partly", statusText: "7 of 9 cells, rest queued",
     q: "Does cutting the practice windows around bright things fix cross-dataset practice?",
-    verdict: "yes", answer: "Yes across datasets; on the same dataset it does not beat random windows of the same sizes.",
+    verdict: "yes", answer: "Yes across datasets; on the same dataset placement adds little over random windows of the same sizes.",
     grid: G_OBJ, gridMax: 16, gridExtra: "striped = control: windows of the same sizes at random spots",
-    surprise: "A clean pattern none of us predicted: placement beats random only when the practice pictures and the test differ (+6.3 SARDet-100K to ATRNet-STAR, +2.9 FAIR-CSAR to ATRNet-STAR). On the same dataset (SARDet-100K detection, FAIR-CSAR chips) random windows of the same sizes do just as well, and on chips the windows hurt.",
+    surprise: "A clean pattern none of us predicted: placement beats random only when the practice pictures and the test differ (+6.3 SARDet-100K to ATRNet-STAR, +2.9 FAIR-CSAR to ATRNet-STAR). On the same dataset placement adds little: on FAIR-CSAR chips random windows do just as well (+3.9 against +3.7); on the SARDet-100K chip test object windows lead their control by 2 points, but that test sits near its ceiling. On ATRNet-STAR chips the windows hurt.",
     pics: [{src: "plain/img/q4_windows.jpg", cap: "What changes: plain DINO cuts windows at random spots (left); object windows are cut around bright blobs found with no labels (right)."},
            {src: "plain/img/q4_fix_looks.jpg", cap: "Practiced on SARDet-100K scenes, then shown ATRNet-STAR chips: with object windows the strongest response is back on the vehicle (56 to 62 % of chips, against 18 % for DINO)."}],
     bullets: [
@@ -123,13 +123,13 @@ const MILESTONES = [
       "On a pile that is already chips (ATRNet-STAR) the windows only cut away context.",
     ],
     callouts: [
-      ["gap", "The ATRNet-STAR row off the diagonal and FAIR-CSAR to SARDet-100K detection are not run."],
+      ["gap", "Queued on CRC (2026-11-29): the ATRNet-STAR row off the diagonal (fine-tunes of the existing backbones)."],
       ["idea", "Write the paper's method claim as this pattern: placement on bright structure matters when transferring across datasets, window size matters everywhere. It is narrower than 'object windows help', and every cell supports it."],
     ],
   },
   {
     id: "m4", n: 4, title: "Better finders for the windows",
-    status: "partly", statusText: "5 of 9 cells",
+    status: "partly", statusText: "5 of 9 cells, rest queued",
     q: "Does a smarter object finder (SARMAE, DINOSAR's map) give better windows than the brightness rule?",
     verdict: "no", answer: "No. All three land within about 2 points (SARMAE slightly below); each beats its own random control where placement matters.",
     grid: G_FIND, gridMax: 8, gridExtra: "each finder next to its own size-matched random control (striped)",
@@ -140,10 +140,11 @@ const MILESTONES = [
       "SARDet-100K to ATRNet-STAR: rule +6.5, DINOSAR map +5.9, SARMAE +4.6, all far above their controls (+0.2, −0.6, −2.3).",
       "FAIR-CSAR to ATRNet-STAR: +6.1 / +6.9 / +5.7, again above controls (+2.3 to +3.2).",
       "FAIR-CSAR to FAIR-CSAR: all three tie each other and the rule's control (same-dataset, as in milestone 3).",
+      "SARDet-100K chip test: all within 1.5 points of each other and of no SSL from either pile (test near its ceiling).",
     ],
     callouts: [
       ["gap", "No oracle finder (windows on the true annotated boxes) and no 'bright but not object' finder were run. These two are the direct test of the puzzle below."],
-      ["gap", "The ATRNet-STAR row, SARDet-100K to FAIR-CSAR, the DINOSAR map on detection, and repetitions 2 and 3 of SARMAE on detection are not run."],
+      ["gap", "Queued on CRC (2026-11-29): both finders and their controls on the ATRNet-STAR chips (new SSL runs), and SARDet-100K finders on FAIR-CSAR chips (fine-tunes only)."],
     ],
   },
 ];
@@ -200,18 +201,18 @@ ${ideaHTML("Most important gap for novelty: no published SAR foundation model (S
 
 // ---- what the reviewer and ideas agents found (research_notes/milestones_2026-11-28/reviewer.md, ideas_experiments.md) ----
 const RISKS = [
-  ["ATRNet-STAR's test has near-copies in its own training pictures", "12,779 of 15,321 pose groups (same vehicle, band, angle) appear in both official training and test (our own SUBSETS.md). The unlabeled chip pile therefore holds near-copies of about 83 % of test pose groups, so the same-dataset ATRNet-STAR results are partly 'seen before'. Our old note said this affects all methods equally; for SSL on the chips it does not."],
-  ["The statistics are thinner than the wording", "Three repetitions that each reuse one SSL run, with a fixed fine-tune seed. Some FAIR-CSAR gains have 95 % intervals that include zero; SARMAE is slightly below the rule, not tied."],
-  ["The SARDet-100K column cannot separate methods", "Its chip test is saturated and detection differences are about 1 mAP; the random control matches object windows there."],
+  ["ATRNet-STAR's test has near-copies in its own training pictures (checked 2026-11-29: does not change any conclusion, see above)", "12,779 of 15,321 pose groups (same vehicle, band, angle) appear in both official training and test (our own SUBSETS.md). The unlabeled chip pile therefore holds near-copies of about 83 % of test pose groups, so the same-dataset ATRNet-STAR results are partly 'seen before'. Our old note said this affects all methods equally; for SSL on the chips it does not."],
+  ["The statistics are thinner than the wording (checked 2026-11-29, see above: large claims 9 / 9, small ones not shown)", "Three repetitions that each reuse one SSL run, with a fixed fine-tune seed. Some FAIR-CSAR gains have 95 % intervals that include zero; SARMAE is slightly below the rule, not tied."],
+  ["The SARDet-100K column cannot separate methods", "Its chip test is near its ceiling (81 % with no SSL); every method lands within about 2 points."],
   ["The archive comparison changes many things at once", "Sensor and resolution mix, upscaling (78 % of SARDet-100K pictures are 256 px stretched to 512), classes, pile size, passes. The subset test only varied content, and every subset was still 72 to 88 % upscaled."],
   ["The finder tie may come from the window recipe, not finder quality", "All finders reach 56 to 62 % of objects; no oracle, no bright-but-not-object control."],
 ];
 const RUN_NEXT = [
-  ["Free checks first", "Paired bootstrap from the per-chip predictions every fine-tune already saved; re-score ATRNet-STAR fine-tunes on test chips whose pose group never appears in training (evaluation only); count how often the random control's own windows are empty; frozen k-NN of every backbone.", "no GPU to 3 GPU-h"],
+  ["Free checks first (done 2026-11-29 except the frozen k-NN)", "Paired bootstrap from the per-chip predictions every fine-tune already saved; re-score ATRNet-STAR fine-tunes on test chips whose pose group never appears in training (evaluation only); count how often the random control's own windows are empty; frozen k-NN of every backbone.", "no GPU to 3 GPU-h"],
   ["Check the 1 % fine-tune recipe", "The 1 % fine-tune is only about 300 steps with one learning rate. Try linear-probe-then-fine-tune or a lower backbone learning rate, chosen on the validation set, before adding seeds.", "about 3 GPU-h"],
   ["The placement ladder", "Windows on the annotated boxes (oracle), bright-but-not-object windows, and random windows that are never empty, all from SARDet-100K and tested on ATRNet-STAR. Settles the finder puzzle.", "about 70 GPU-h"],
   ["A foundation model on our splits, with CPU cost", "SARMAE (and SARATR-X or DINOSAR if time) fine-tuned at 1 / 3 / 10 % on ATRNet-STAR and FAIR-CSAR, plus an ImageNet ResNet-50, with a CPU latency and size table against MobileNetV2.", "about 3 GPU-h + a day of code"],
-  ["Fill the grid cheaply", "Fine-tune existing backbones on the other tests: ATRNet-STAR chip backbones and SARDet-100K LeJEPA / SparK / finders on FAIR-CSAR chips (about 13 GPU-h); detection cells (30 to 90 GPU-h).", "13 to 100 GPU-h"],
+  ["Fill the classification grid (queued 2026-11-29)", "54 fine-tunes of existing backbones, LeJEPA and SparK SSL on FAIR-CSAR, both finders on the ATRNet-STAR chips, then 54 fine-tunes of the new backbones (crc/grid_fill_stage1.sh, stage2.sh). Detection cells wait.", "about 270 GPU-h"],
   ["Test the upscaling explanation", "Shrink FAIR-CSAR tiles to 256 px and stretch back to 512, then plain DINO; and plain DINO on SAR-AIRcraft alone (one satellite, native 512 px). Only 20,587 of SARDet-100K's 94,034 pool pictures are natively 512 px or larger.", "about 43 GPU-h"],
 ];
 const BETTER = [
@@ -220,7 +221,43 @@ const BETTER = [
   ["SparK plus object windows", "SparK is the only plain method that survives scenes; start object-window DINO from the SparK backbone, or run SparK on windows centered on bright regions.", "16 to 48 GPU-h"],
   ["LeJEPA plus object windows", "LeJEPA is best on chips (36.2) and worst from scenes (12.2); if object windows rescue it too, the fix is general.", "about 30 GPU-h + porting"],
 ];
+
+// ---- free checks, done 2026-11-29 on the PC from saved predictions (PaperChecks/clean_atr_test.py, paired_stats.py) ----
+const CLEAN_ROWS = [   // gain over no SSL at 1 % labels: all 29,284 test chips / the 663 with no near-copy in training
+  ["DINO on ATRNet-STAR chips", "+14.4", "+13.7"], ["LeJEPA on ATRNet-STAR chips", "+15.5", "+14.7"], ["SparK on ATRNet-STAR chips", "+3.9", "+4.1"],
+  ["DINO on SARDet-100K", "−3.0", "−4.0"], ["LeJEPA on SARDet-100K", "−8.5", "−10.4"], ["SparK on SARDet-100K", "+1.9", "+2.8"],
+  ["DINO on FAIR-CSAR", "+1.8", "+2.4"], ["object windows on SARDet-100K, over its DINO", "+9.4", "+10.5"], ["object windows on FAIR-CSAR, over its DINO", "+4.2", "+3.3"],
+];
+const STAT_ROWS = [   // [comparison, test, 1 % gain, wins over 9 repetition x budget pairs, reading]
+  ["SSL on ATRNet-STAR chips (DINO, LeJEPA, SparK) vs no SSL", "ATRNet-STAR", "+3.9 to +15.5", "9 / 9 each", "solid"],
+  ["LeJEPA on SARDet-100K vs no SSL", "ATRNet-STAR", "−8.5", "0 / 9", "solid (worse)"],
+  ["DINO on SARDet-100K vs no SSL", "ATRNet-STAR", "−3.0", "3 / 9", "solid at 1 and 3 %, gone at 10 %"],
+  ["Object windows vs DINO, SSL on SARDet-100K", "ATRNet-STAR", "+9.4", "9 / 9", "solid"],
+  ["Object windows vs DINO, SSL on FAIR-CSAR", "ATRNet-STAR", "+4.2", "9 / 9", "solid"],
+  ["Object windows vs DINO, SSL on ATRNet-STAR chips", "ATRNet-STAR", "−2.0", "0 / 9", "solid (worse)"],
+  ["SARMAE finder vs brightness rule", "ATRNet-STAR", "−1.9", "3 / 9", "below at 1 %, tied at 3 and 10 %"],
+  ["DINOSAR-map finder vs brightness rule", "ATRNet-STAR", "−0.6", "7 / 9", "tie"],
+  ["Each finder vs its own random control", "ATRNet-STAR and FAIR-CSAR", "+2.6 to +6.9", "0 or 1 / 9 for the control", "solid"],
+  ["DINO on FAIR-CSAR vs no SSL", "FAIR-CSAR", "+2.4", "8 / 9", "likely (repetitions 5.7, 1.5, 0.0)"],
+  ["Object windows vs DINO, both on FAIR-CSAR", "FAIR-CSAR", "+1.3", "6 / 9", "not shown"],
+  ["DINO, LeJEPA, SparK on SARDet-100K vs no SSL", "SARDet-100K chips", "+0.3 to +1.4", "4 to 7 / 9", "not shown (test near its ceiling)"],
+];
+const FREE_HTML = `<h3>Free checks, done 2026-11-29</h3>
+<p class="src">No GPU: every fine-tune had already saved its per-chip test predictions. Scripts and full tables: <code>PaperChecks/clean_atr_test.py</code>, <code>PaperChecks/paired_stats.py</code>, <code>PaperChecks/outputs/paired_stats.md</code>.</p>
+<div class="ans v-yes"><span class="chip">Reviewer worry 1 answered</span><span>The near-copies do not explain the ATRNet-STAR results.</span></div>
+${surpriseHTML("Worse than the reviewer thought: 28,621 of the 29,284 official test chips (98 %) have a training picture of the same vehicle at the same angle in the same scene, differing only in polarization or pass. Yet every conclusion holds on the 663 test chips that have none.")}
+<div class="tablewrap"><table class="ntable wtable"><thead><tr><th>Gain at 1 % labels</th><th>all test chips</th><th>no near-copy in training</th></tr></thead><tbody>
+${CLEAN_ROWS.map(([l, a, b]) => `<tr><td>${esc(l)}</td><td>${a}</td><td><b>${b}</b></td></tr>`).join("")}
+</tbody></table></div>
+<div class="pkey"><span><b>Test</b>ATRNet-STAR, overall accuracy</span><span><b>Labels</b>1 % of the ATRNet-STAR labeled set</span><span><b>Repetitions</b>3 (mean)</span><span><b>Near-copy</b>same vehicle, band, depression, azimuth and scene in the official train folder; even no SSL scores the same on both sets (20.8 against 20.3 %)</span><span><b>Caution</b>663 chips, about 4 to 30 per class: each number there is about ±2 points</span></div>
+<div class="ans v-partly"><span class="chip">Reviewer worry 2 answered</span><span>The large claims are solid; the 1 to 2 point ones are not shown yet.</span></div>
+<div class="tablewrap"><table class="ntable"><thead><tr><th>Comparison</th><th>Test</th><th>1 % gain</th><th>Wins</th><th>Reading</th></tr></thead><tbody>
+${STAT_ROWS.map(([c, t, g, w, r]) => `<tr><td>${esc(c)}</td><td>${esc(t)}</td><td>${g}</td><td>${esc(w)}</td><td>${esc(r)}</td></tr>`).join("")}
+</tbody></table></div>
+<div class="pkey"><span><b>Wins</b>out of 9 paired fine-tunes (3 budgets x 3 repetitions); 9 / 9 or 0 / 9 = sign test p = 0.004, 8 / 9 = 0.04</span><span><b>Also computed</b>95 % paired bootstrap over test chips per budget (in the full table); on ATRNet-STAR it is about ±0.3 points, so retraining noise, not test-set luck, is what limits us</span></div>
+${ideaHTML("Implication for the paper: lead with the 9 / 9 results. Report the finder comparison as 'no better than the rule' (SARMAE below it at 1 %), and drop or soften every claim built on the SARDet-100K chip test or on object windows within FAIR-CSAR.", "note")}`;
 const AGENTS_HTML = `<div class="agent">
+${FREE_HTML}
 <h3>What a skeptical reviewer would hit first</h3>
 <p class="src">From the reviewer agent: weak reject at a workshop as things stand, weak accept at IGARSS if reframed around the object-window result. Full review: <code>research_notes/milestones_2026-11-28/reviewer.md</code>.</p>
 ${RISKS.map(([t, d], i) => ideaHTML(`<span class="rt">${i + 1}. ${esc(t)}.</span> ${esc(d)}`, "gap")).join("")}

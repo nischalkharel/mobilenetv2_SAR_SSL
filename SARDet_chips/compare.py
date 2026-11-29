@@ -25,13 +25,25 @@ LABELS = {"imagenet": "ImageNet start (no SSL)", "dino": "DINO on scenes", "leje
           "fair_ror_tiles500": "SSL on FAIR-CSAR tiles: random windows (control)", "fair_rot_tiles500": "SSL on FAIR-CSAR tiles: teacher regions",
           "fair_rotr_tiles500": "SSL on FAIR-CSAR tiles: teacher-size random windows (control)",
           "regiondino_o_gradient": "RegionDINO object-only, gradient regions", "regiondino_o_gradient_random": "RegionDINO object-only, gradient-size random windows (control)",
-          "fair_rog_tiles500": "SSL on FAIR-CSAR tiles: gradient regions", "fair_rogr_tiles500": "SSL on FAIR-CSAR tiles: gradient-size random windows (control)"}
+          "fair_rog_tiles500": "SSL on FAIR-CSAR tiles: gradient regions", "fair_rogr_tiles500": "SSL on FAIR-CSAR tiles: gradient-size random windows (control)",
+          "atr_a_dino": "SSL on ATRNet-STAR chips: DINO",
+          "atr_a_lejepa": "SSL on ATRNet-STAR chips: LeJEPA",
+          "atr_a_spark": "SSL on ATRNet-STAR chips: SparK",
+          "atr_dino": "SSL on ATRNet-STAR chips: DINO, RegionSSL engine",
+          "atr_regiondino_o": "SSL on ATRNet-STAR chips: RegionDINO object-only",
+          "atr_regiondino_o_random": "SSL on ATRNet-STAR chips: random windows (control)",
+          "atr_regiondino_o_teacher": "SSL on ATRNet-STAR chips: RegionDINO object-only, teacher (SARMAE) regions",
+          "atr_regiondino_o_teacher_random": "SSL on ATRNet-STAR chips: teacher-size random windows (control)",
+          "atr_regiondino_o_gradient": "SSL on ATRNet-STAR chips: RegionDINO object-only, gradient (DINOSAR content map) regions",
+          "atr_regiondino_o_gradient_random": "SSL on ATRNet-STAR chips: gradient-size random windows (control)",
+          "fair_lejepa_tiles500": "SSL on FAIR-CSAR tiles: LeJEPA",
+          "fair_spark_tiles500": "SSL on FAIR-CSAR tiles: SparK"}
 REF = {"dino": "imagenet", "lejepa": "imagenet", "spark": "imagenet", "regiondino_so": "dino", "regiondino_so_random": "dino",
        "regiondino_o": "dino", "regiondino_o_random": "dino", "regiondino_o_teacher": "regiondino_o", "regiondino_o_teacher_random": "regiondino_o_teacher",
        "fair_dino_tiles500": "imagenet", "fair_ro_tiles500": "fair_dino_tiles500", "fair_ror_tiles500": "fair_dino_tiles500",
        "fair_rot_tiles500": "fair_ro_tiles500", "fair_rotr_tiles500": "fair_rot_tiles500",
        "regiondino_o_gradient": "regiondino_o", "regiondino_o_gradient_random": "regiondino_o_gradient",
-       "fair_rog_tiles500": "fair_ro_tiles500", "fair_rogr_tiles500": "fair_rog_tiles500"}
+       "fair_rog_tiles500": "fair_ro_tiles500", "fair_rogr_tiles500": "fair_rog_tiles500", "atr_a_dino": "imagenet", "atr_a_lejepa": "imagenet", "atr_a_spark": "imagenet", "atr_dino": "imagenet", "atr_regiondino_o": "atr_dino", "atr_regiondino_o_random": "atr_dino", "atr_regiondino_o_teacher": "atr_regiondino_o", "atr_regiondino_o_teacher_random": "atr_regiondino_o_teacher", "atr_regiondino_o_gradient": "atr_regiondino_o", "atr_regiondino_o_gradient_random": "atr_regiondino_o_gradient", "fair_lejepa_tiles500": "imagenet", "fair_spark_tiles500": "imagenet"}
 BUDGETS = ["1pct", "3pct", "10pct"]
 NAME_RE = re.compile(r"^\d{8}-\d{6}_S1_(?P<method>.+?)_mobilenetv2_(?P<budget>\d+pct)_split(?P<split>[123])_seed0$")
 

@@ -79,9 +79,16 @@ CHIP_SIZE, WINDOW_FLOOR, WINDOW_MARGIN = _cp.CHIP_SIZE, _cp.WINDOW_FLOOR, _cp.WI
 # ---- fine-tune method names (here, not in finetune_chips.py, so compare.py never imports a module that
 # SARDet_chips/finetune_chips.py would shadow on sys.path) ----
 FAIR_METHODS = ([f"fair_{m}_{arm}" for arm in ("tiles", "down") for m in ("dino", "ro", "ror")]
-                + [f"fair_{m}_tiles500" for m in ("dino", "ro", "ror", "rot", "rotr", "rog", "rogr")])   # 500-epoch runs; rot = teacher regions, rog = gradient-content regions, *r = their random controls
-SARDET_METHODS = {"sardet_dino": "dino", "sardet_regiondino_o": "regiondino_o", "sardet_regiondino_o_random": "regiondino_o_random"}
-METHODS = ["imagenet"] + FAIR_METHODS + list(SARDET_METHODS)
+                + [f"fair_{m}_tiles500" for m in ("dino", "ro", "ror", "rot", "rotr", "rog", "rogr", "lejepa", "spark")])   # 500-epoch runs; rot = teacher regions, rog = gradient-content regions, *r = their random controls
+SARDET_METHODS = {"sardet_dino": "dino", "sardet_regiondino_o": "regiondino_o", "sardet_regiondino_o_random": "regiondino_o_random",
+                  # grid fill (2026-11-29): the other SARDet-pool backbones that the ATRNet test already has
+                  "sardet_lejepa": "lejepa", "sardet_spark": "spark",
+                  "sardet_regiondino_o_teacher": "regiondino_o_teacher", "sardet_regiondino_o_teacher_random": "regiondino_o_teacher_random",
+                  "sardet_regiondino_o_gradient": "regiondino_o_gradient", "sardet_regiondino_o_gradient_random": "regiondino_o_gradient_random"}
+# grid fill (2026-11-29): ATRNet-STAR-pool backbones (find_backbone keys used as they are)
+ATR_METHODS = ["atr_a_dino", "atr_a_lejepa", "atr_a_spark", "atr_dino", "atr_regiondino_o", "atr_regiondino_o_random",
+               "atr_regiondino_o_teacher", "atr_regiondino_o_teacher_random", "atr_regiondino_o_gradient", "atr_regiondino_o_gradient_random"]
+METHODS = ["imagenet"] + FAIR_METHODS + list(SARDET_METHODS) + ATR_METHODS
 
 OUTPUT_ROOT = HERE / "outputs"
 FINETUNE_OUTPUT_DIR = OUTPUT_ROOT / "finetune"

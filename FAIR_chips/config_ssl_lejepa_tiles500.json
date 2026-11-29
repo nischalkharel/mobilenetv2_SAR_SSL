@@ -1,0 +1,34 @@
+{
+  "run_name": "fair_lejepa_tiles500_ssl_mobilenetv2",
+  "method": "lejepa_scene",
+  "_note": "LeJEPA on the FAIR-CSAR pool 'fair_tiles' (native 2 x 2 512-px tiles of the trainval slices, 1 m per pixel), in the RegionSSL engine like fair_dino_tiles500 (FAIR_chips/scene_ssl_methods.py). Every method key equals SARDet/LeJEPA_SARDet/config_ssl.json (the SARDet-100K run); only the pool, the epoch count (matched steps) and the warm-up (matched share) differ. Grid fill 2026-11-29.",
+  "pool": "fair_tiles",
+  "overrides": {
+    "epochs": 500,
+    "_note": "500 epochs x 297 steps = 148,500 optimizer steps, the SARDet-100K pool's count (146,900), as fair_dino_tiles500"
+  },
+  "lejepa_views": {
+    "n_global_views": 8,
+    "_views_note": "all views are global at the shared global_size (224): paper Section 5.1, for non-ViT backbones set global_views = all_views; no local views",
+    "blur_p": 0.5
+  },
+  "lejepa": {
+    "proj_hidden_dim": 2048,
+    "proj_dim": 512,
+    "lamb": 0.05,
+    "num_slices": 1024,
+    "t_max": 3.0,
+    "n_points": 17
+  },
+  "optim": {
+    "optimizer": "adamw",
+    "lr": 0.0005,
+    "_lr_note": "absolute value from the authors' README (5e-4); NOT scaled with the batch size, unlike DINO",
+    "weight_decay": 0.0005,
+    "warmup_epochs": 5,
+    "warmup_start_factor": 0.01,
+    "final_lr_ratio": 0.001,
+    "precision": "bf16",
+    "_warmup_note": "5 epochs x 297 steps = 1,485 warm-up steps, matching the SARDet-100K run's 1 epoch x 1,469 steps (same share of training)"
+  }
+}

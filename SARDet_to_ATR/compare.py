@@ -72,6 +72,13 @@ def row_key(folder: Path):
               "XF_rotr_tiles500_fairssl_mobilenetv2": "XF RegionDINO object-only on FAIR-CSAR, teacher-size random windows (control)",
               "XF_rog_tiles500_fairssl_mobilenetv2": "XF RegionDINO object-only on FAIR-CSAR, gradient regions",
               "XF_rogr_tiles500_fairssl_mobilenetv2": "XF RegionDINO object-only on FAIR-CSAR, gradient-size random windows (control)",
+              # grid fill (2026-11-29): LeJEPA / SparK on FAIR-CSAR, the finders on the ATRNet pool
+              "XF_lejepa_tiles500_fairssl_mobilenetv2": "XF LeJEPA on FAIR-CSAR",
+              "XF_spark_tiles500_fairssl_mobilenetv2": "XF SparK on FAIR-CSAR",
+              "XI_regiondino_o_teacher_atrssl_mobilenetv2": "XI RegionDINO object-only on ATRNet, teacher regions",
+              "XI_regiondino_o_teacher_random_atrssl_mobilenetv2": "XI RegionDINO object-only on ATRNet, teacher-size random windows (control)",
+              "XI_regiondino_o_gradient_atrssl_mobilenetv2": "XI RegionDINO object-only on ATRNet, gradient regions",
+              "XI_regiondino_o_gradient_random_atrssl_mobilenetv2": "XI RegionDINO object-only on ATRNet, gradient-size random windows (control)",
               "XC_dino_mixed_mobilenetv2": "XC DINO on mixed pool", "XC_lejepa_mixed_mobilenetv2": "XC LeJEPA on mixed pool",
               "XC_spark_mixed_mobilenetv2": "XC SparK on mixed pool"}.get(name)
     if method is None:

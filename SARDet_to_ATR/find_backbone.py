@@ -34,6 +34,13 @@ FOLDERS = {"dino": ("SARDet/DINO_SARDet", "dino_ssl_mobilenetv2"), "lejepa": ("S
            **{f"fair_{m}_{arm}": ("FAIR_chips", f"fair_{m}_{arm}_ssl_mobilenetv2") for arm in ("tiles", "down") for m in ("dino", "ro", "ror")},
            # the 500-epoch tiles runs (matched steps); fair_rot = teacher (SARMAE) regions, fair_rotr = teacher-size random control
            **{f"fair_{m}_tiles500": ("FAIR_chips", f"fair_{m}_tiles500_ssl_mobilenetv2") for m in ("dino", "ro", "ror", "rot", "rotr", "rog", "rogr")},
+           # grid fill (2026-11-29): LeJEPA and SparK on the same FAIR-CSAR tiles pool and engine as fair_dino_tiles500
+           **{f"fair_{m}_tiles500": ("FAIR_chips", f"fair_{m}_tiles500_ssl_mobilenetv2") for m in ("lejepa", "spark")},
+           # grid fill (2026-11-29): the two finders on the ATRNet-STAR pool (same recipe as atr_regiondino_o), and their size-matched controls
+           "atr_regiondino_o_teacher": ("TeacherRegions", "regiondino_o_teacher_atr_ssl_mobilenetv2"),
+           "atr_regiondino_o_teacher_random": ("TeacherRegions", "regiondino_o_teacher_atr_random_ssl_mobilenetv2"),
+           "atr_regiondino_o_gradient": ("GradientRegions", "regiondino_o_gradient_atr_ssl_mobilenetv2"),
+           "atr_regiondino_o_gradient_random": ("GradientRegions", "regiondino_o_gradient_atr_random_ssl_mobilenetv2"),
            # arm I: the same engine on the ATRNet-STAR SSL pool (in-domain); atr_dino = plain DINO of that engine, the paired reference
            "atr_dino": ("RegionSSL/DINO_reference", "dino_suite_atr_ssl_mobilenetv2"),
            "atr_regiondino_so": ("RegionSSL/RegionDINO_scene_object", "regiondino_so_atr_ssl_mobilenetv2"),
@@ -42,7 +49,27 @@ FOLDERS = {"dino": ("SARDet/DINO_SARDet", "dino_ssl_mobilenetv2"), "lejepa": ("S
            "atr_regiondino_o_random": ("RegionSSL/RegionDINO_object", "regiondino_o_atr_random_ssl_mobilenetv2")}
 
 
+# The original ATRNet-STAR SSL backbones (A1 DINO, A2 LeJEPA, A3 SparK): older run naming (no _split1 suffix, seed 0 for
+# every split), so they are pinned to the exact files the A1/A2/A3 ATRNet fine-tunes used (their run_info.json), not searched.
+PINNED = {
+    "atr_a_dino": {1: "Experiments/mobileNetv2_DINO/outputs/ssl/20261018-192425_A1_dino_ssl_mobilenetv2_seed0/backbone_teacher_epoch100.pth",
+                   2: "Experiments/mobileNetv2_DINO/outputs/ssl/20261028-170414_A1_dino_ssl_mobilenetv2_split2_seed0/backbone_teacher_epoch100.pth",
+                   3: "Experiments/mobileNetv2_DINO/outputs/ssl/20261028-190646_A1_dino_ssl_mobilenetv2_split3_seed0/backbone_teacher_epoch100.pth"},
+    "atr_a_lejepa": {1: "Experiments/mobileNetv2_LeJEPA/outputs/ssl/20261018-200757_A2_lejepa_ssl_mobilenetv2_seed0/backbone_epoch100.pth",
+                     2: "Experiments/mobileNetv2_LeJEPA/outputs/ssl/20261028-170313_A2_lejepa_ssl_mobilenetv2_split2_seed0/backbone_epoch100.pth",
+                     3: "Experiments/mobileNetv2_LeJEPA/outputs/ssl/20261028-195146_A2_lejepa_ssl_mobilenetv2_split3_seed0/backbone_epoch100.pth"},
+    "atr_a_spark": {1: "Experiments/mobileNetv2_SparK/outputs/ssl/20261027-153237_A3_spark_ssl_mobilenetv2_seed0/backbone_epoch100.pth",
+                    2: "Experiments/mobileNetv2_SparK/outputs/ssl/20261028-170302_A3_spark_ssl_mobilenetv2_split2_seed0/backbone_epoch100.pth",
+                    3: "Experiments/mobileNetv2_SparK/outputs/ssl/20261028-205550_A3_spark_ssl_mobilenetv2_split3_seed0/backbone_epoch100.pth"},
+}
+
+
 def find(method: str, split: int) -> Path:
+    if method in PINNED:
+        file = REPO / PINNED[method][split]
+        if not file.exists():
+            raise SystemExit(f"pinned backbone for {method} split {split} not found: {file}")
+        return file
     folder, run_name = FOLDERS[method]
     pattern = f"*_{run_name}_split{split}_seed{split - 1}"
     runs = sorted((REPO / folder / "outputs" / "ssl").glob(pattern), reverse=True)
@@ -55,6 +82,6 @@ def find(method: str, split: int) -> Path:
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3 or sys.argv[1] not in FOLDERS or sys.argv[2] not in ("1", "2", "3"):
-        raise SystemExit(f"usage: find_backbone.py {'|'.join(FOLDERS)} 1|2|3")
+    if len(sys.argv) != 3 or sys.argv[1] not in (*FOLDERS, *PINNED) or sys.argv[2] not in ("1", "2", "3"):
+        raise SystemExit(f"usage: find_backbone.py {'|'.join((*FOLDERS, *PINNED))} 1|2|3")
     print(find(sys.argv[1], int(sys.argv[2])))

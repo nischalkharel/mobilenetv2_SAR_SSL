@@ -57,14 +57,21 @@ class ObjectOnlyMethod(RegionDINOMethod):
 
 
 CLASSES = {"regiondino_scene": SceneOnlyMethod, "regiondino_object": ObjectOnlyMethod}
+# grid fill (2026-11-29): LeJEPA and SparK on the same pool and engine (scene_ssl_methods.py); imported only when asked for,
+# so the DINO configs never load the LeJEPA / SparK code
+LAZY = {"lejepa_scene": "PoolLeJEPA", "spark_scene": "PoolSparK"}
 
 
 def method_class(config_path=None, resume_dir=None):
     p = Path(config_path) if config_path else Path(resume_dir) / "config.json"
     cfg = json.loads(p.read_text(encoding="utf-8"))
     m = cfg.get("method") or cfg.get("method_config", {}).get("method")       # resume: the run's stored config
+    if m in LAZY:
+        sys.path.insert(0, str(HERE))
+        import scene_ssl_methods  # noqa: E402
+        return getattr(scene_ssl_methods, LAZY[m])
     if m not in CLASSES:
-        raise SystemExit(f"config 'method' must be one of {sorted(CLASSES)}, got {m!r}")
+        raise SystemExit(f"config 'method' must be one of {sorted(CLASSES) + sorted(LAZY)}, got {m!r}")
     return CLASSES[m]
 
 
