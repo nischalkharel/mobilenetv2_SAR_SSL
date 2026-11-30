@@ -35,6 +35,8 @@ UNFINISHED=""; NEWEST_STATUS=""
 for d in $(ls -td $DIR/outputs/ssl/*_${RUN_NAME}_split${SAR_SPLIT}_seed${SEED} 2>/dev/null); do
     status=$(python -c "import json; print(json.load(open('$d/run_info.json'))['status'])")
     [ -z "$NEWEST_STATUS" ] && NEWEST_STATUS=$status
+    # RESUME_FAILED=1: a run that crashed for an outside reason (e.g. a storage outage) continues from its last checkpoint
+    if [ "$status" = "failed" ] && [ -n "$RESUME_FAILED" ]; then echo "resuming the failed run $d (RESUME_FAILED=1)"; UNFINISHED=$d; break; fi
     if [ "$status" != "completed" ] && [ "$status" != "failed" ]; then UNFINISHED=$d; break; fi
     if [ "$status" = "completed" ] && [ -z "$FORCE_NEW" ]; then
         echo "run $d is complete; nothing to do (set FORCE_NEW=1 to start another)"; exit 0
@@ -46,7 +48,7 @@ if [ -z "$UNFINISHED" ] && [ "$NEWEST_STATUS" = failed ] && [ -z "$FORCE_NEW" ];
 fi
 if [ -n "$SLURM_JOB_ID" ] && [ -z "$NO_CHAIN" ]; then
     if [ -z "$(squeue -M gpu -h --name="$SLURM_JOB_NAME" -t PD 2>/dev/null | grep -v '^CLUSTER')" ]; then
-        sbatch --dependency=afterany:$SLURM_JOB_ID --job-name="$SLURM_JOB_NAME" $SELF "$DIR" "$SAR_SPLIT" "$CFG"
+        RESUME_FAILED= sbatch --dependency=afterany:$SLURM_JOB_ID --job-name="$SLURM_JOB_NAME" $SELF "$DIR" "$SAR_SPLIT" "$CFG"
     else
         echo "a continuation of $SLURM_JOB_NAME is already pending; not submitting another"
     fi
