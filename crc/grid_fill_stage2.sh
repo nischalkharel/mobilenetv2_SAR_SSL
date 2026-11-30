@@ -2,8 +2,8 @@
 # Grid fill (2026-11-29), stage 2: fine-tune the 18 new backbones from stage 1 (6 methods x 3 splits) on all three tests.
 # Run from the repository root on a login node once the stage-1 SSL chains have finished; safe to run again: a backbone
 # that is not finished yet is reported and skipped, and a method/split whose three label budgets are already scored is skipped.
-#   DRY=1 bash crc/grid_fill_stage2.sh     # show what would be submitted
-#   bash crc/grid_fill_stage2.sh
+#   cd /ihome/ageorge/nik96/mobilenetv2_SAR_SSL && DRY=1 bash crc/grid_fill_stage2.sh     # show what would be submitted
+#   cd /ihome/ageorge/nik96/mobilenetv2_SAR_SSL && bash crc/grid_fill_stage2.sh
 # Per ready backbone: ATRNet-STAR test (SARDet_to_ATR/crc.sbatch), SARDet-100K chips and FAIR-CSAR chips (finetune.sbatch).
 set -eo pipefail
 cd "$(dirname "$0")/.."

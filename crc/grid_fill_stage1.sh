@@ -2,8 +2,8 @@
 # Grid fill (2026-11-29), stage 1: every job that can start today, so that all nine cells of the three classification
 # grids (SSL on ATRNet-STAR / SARDet-100K / FAIR-CSAR x tested on ATRNet-STAR chips / SARDet-100K chips / FAIR-CSAR chips)
 # hold the same methods. Run once, from the repository root, on a login node, after git pull:
-#   DRY=1 bash crc/grid_fill_stage1.sh     # print the sbatch lines only
-#   bash crc/grid_fill_stage1.sh           # submit
+#   cd /ihome/ageorge/nik96/mobilenetv2_SAR_SSL && DRY=1 bash crc/grid_fill_stage1.sh     # print the sbatch lines only
+#   cd /ihome/ageorge/nik96/mobilenetv2_SAR_SSL && bash crc/grid_fill_stage1.sh           # submit
 # What it submits (about 235 GPU-hours in all; the fine-tunes finish within hours, the SSL chains take 1 to 2 days):
 #   A. 54 fine-tune jobs of backbones that already exist (each job = 1 %, 3 %, 10 % labels of one split):
 #      SARDet-100K chips <- the six ATRNet-STAR-pool backbones                                      18 jobs, ~0.6 GPU-h each
