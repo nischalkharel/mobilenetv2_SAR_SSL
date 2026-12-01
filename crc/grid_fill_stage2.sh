@@ -1,7 +1,8 @@
 #!/bin/bash
 # Grid fill (2026-11-29), stage 2: fine-tune the 18 new backbones from stage 1 (6 methods x 3 splits) on all three tests.
 # Run from the repository root on a login node once the stage-1 SSL chains have finished; safe to run again: a backbone
-# that is not finished yet is reported and skipped, and a method/split whose three label budgets are already scored is skipped.
+# that is not finished yet is reported and skipped, a method/split whose three label budgets are already scored is skipped,
+# and a fine-tune job that is still queued or running is not submitted again (so it can run once now and once later).
 #   cd /ihome/ageorge/nik96/mobilenetv2_SAR_SSL && DRY=1 bash crc/grid_fill_stage2.sh     # show what would be submitted
 #   cd /ihome/ageorge/nik96/mobilenetv2_SAR_SSL && bash crc/grid_fill_stage2.sh
 # Per ready backbone: ATRNet-STAR test (SARDet_to_ATR/crc.sbatch), SARDet-100K chips and FAIR-CSAR chips (finetune.sbatch).
@@ -9,7 +10,11 @@ set -eo pipefail
 cd "$(dirname "$0")/.."
 source crc/env.sh >/dev/null       # the project python (find_backbone.py)
 
-sub() { if [ -n "$DRY" ]; then echo "  would submit: sbatch $*"; else sbatch "$@"; fi; }
+sub() {   # sub --job-name=<name> <script> <args>; skips a job whose name is already queued or running (no duplicates on a rerun)
+    local name=${1#--job-name=}
+    if squeue -M gpu -h -u "$USER" -o '%j' 2>/dev/null | grep -qxF "$name"; then echo "  already queued or running: $name"; return; fi
+    if [ -n "$DRY" ]; then echo "  would submit: sbatch $*"; else sbatch "$@"; fi
+}
 n_done() { ls -d $1 2>/dev/null | while read -r d; do [ -f "$d/eval_test/metrics.json" ] && echo "$d"; done | wc -l; }
 
 NEW="fair_lejepa_tiles500 fair_spark_tiles500 atr_regiondino_o_teacher atr_regiondino_o_teacher_random atr_regiondino_o_gradient atr_regiondino_o_gradient_random"
