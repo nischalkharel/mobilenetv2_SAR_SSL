@@ -8,14 +8,16 @@
 # Per ready backbone: ATRNet-STAR test (SARDet_to_ATR/crc.sbatch), SARDet-100K chips and FAIR-CSAR chips (finetune.sbatch).
 set -eo pipefail
 cd "$(dirname "$0")/.."
-source crc/env.sh >/dev/null       # the project python (find_backbone.py)
+source crc/env.sh >/dev/null 2>&1  # the project python (find_backbone.py); quiet (nvidia-smi is missing on login nodes)
 
 sub() {   # sub --job-name=<name> <script> <args>; skips a job whose name is already queued or running (no duplicates on a rerun)
     local name=${1#--job-name=}
     if squeue -M gpu -h -u "$USER" -o '%j' 2>/dev/null | grep -qxF "$name"; then echo "  already queued or running: $name"; return; fi
     if [ -n "$DRY" ]; then echo "  would submit: sbatch $*"; else sbatch "$@"; fi
 }
-n_done() { ls -d $1 2>/dev/null | while read -r d; do [ -f "$d/eval_test/metrics.json" ] && echo "$d"; done | wc -l; }
+# n_done <glob>: how many matching run folders have test metrics. A plain loop, not ls | while | wc: under set -eo pipefail
+# that pipeline failed when nothing matched yet and stopped the whole script silently (2026-11-30).
+n_done() { local c=0 d; for d in $1; do [ -f "$d/eval_test/metrics.json" ] && c=$((c + 1)); done; echo "$c"; }
 
 NEW="fair_lejepa_tiles500 fair_spark_tiles500 atr_regiondino_o_teacher atr_regiondino_o_teacher_random atr_regiondino_o_gradient atr_regiondino_o_gradient_random"
 for s in 1 2 3; do
