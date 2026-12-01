@@ -76,6 +76,36 @@ Grouped:
 about 233 px, while the median object is 58 px long in the frame. So the object fills only a small corner. The
 rule's wide windows (median 104 px) are cut around the spot and centered on it.
 
+## Why 18 crops per image for the rule but 10 for plain DINO
+
+The two recipes are structured differently.
+
+**Plain DINO:** 1 image = 1 training example with 10 crops: 2 large crops (224 px) for the teacher, and all 10 for
+the student.
+
+**Rule windows** (and the random control): 1 image = 3 training examples, one per chosen spot, each with 6 crops:
+2 wide crops (96 px) for the teacher, and all 6 for the student.
+
+| per image per epoch | plain DINO | rule windows / random control |
+|---|---|---|
+| training examples | 1 | 3 (one per spot) |
+| crops per example | 10 (2 large + 8 small) | 6 (2 wide + 4 close-up) |
+| crops per image | 10 | 18 |
+| crop sizes the network sees | 224 and 96 px | 96 and 64 px |
+| pixels through the network | 2 x 224² + 8 x 96² = 174,080 | 3 x (2 x 96² + 4 x 64²) = 104,448 (60 %) |
+| crop pairs the loss compares | 2 x 10 - 2 = 18 | 3 x (2 x 6 - 2) = 30 |
+| examples per batch of 64 images | 64 | 192 |
+
+The numbers 3 spots and 4 close-ups were set when the method was built (DESIGN.md section 7, 2026-11-17). They were
+not tuned, and no reason is recorded beyond the design table.
+
+**Consequence for comparisons:**
+- **Rule vs random windows:** one-variable. Only the placement differs; counts, sizes and loss structure are
+  identical.
+- **Rule vs plain DINO:** changes several things at once: placement, crop sizes, crops per example, examples per
+  batch and compute. The window-size sweep (ViewScale, fixed windows 32 to 512 px) covers crop size.
+- **Not yet covered:** the effect of the view count and examples-per-batch structure on its own. Verification item.
+
 ## Sea vs land
 
 | crops | object in the middle | whole object, off-center | part | bright, no labeled object | plain background |
