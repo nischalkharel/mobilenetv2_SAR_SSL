@@ -1,0 +1,53 @@
+host gpu-n44.crc.pitt.edu  job 4833990  start Mon Nov 30 06:24:34 AM EST 2026
+repo /ihome/ageorge/nik96/mobilenetv2_SAR_SSL/SARDet  commit a5b35f1e  branch SmokeTest_Mobilenet_with_DINO  split 3
+NVIDIA A100-PCIE-40GB, 40960 MiB, 595.91.07
+python /ix/ageorge/nik96/envs/sarssl/bin/python 3.13.16 | torch 2.10.0+cu128 | torchvision 0.25.0+cu128 | cuda True
+split 3; output root (inside each experiment folder)
+  ok       SARDET100K_ROOT                /ix/ageorge/nik96/data/SARDet_100K
+  ok       IMAGES_DIR                     /ix/ageorge/nik96/data/SARDet_100K/JPEGImages
+  ok       train.json                     /ix/ageorge/nik96/data/SARDet_100K/Annotations/train.json
+  ok       val.json                       /ix/ageorge/nik96/data/SARDet_100K/Annotations/val.json
+  ok       test.json                      /ix/ageorge/nik96/data/SARDet_100K/test.json
+  ok       mapping.json                   /ix/ageorge/nik96/data/SARDet_100K/mapping.json
+  ok       MOBILENETV2_IMAGENET_WEIGHTS   /ix/ageorge/nik96/data/mobilenet_v2_imagenet1k_v2.pth
+  ok       METADATA_CSV                   /ihome/ageorge/nik96/mobilenetv2_SAR_SSL/SARDet/data/image_metadata.csv
+  ok       SPLIT_DIR                      /ihome/ageorge/nik96/mobilenetv2_SAR_SSL/SARDet/data/split3
+  ok       VAL_SELECT_CSV                 /ihome/ageorge/nik96/mobilenetv2_SAR_SSL/SARDet/data/val_select.csv
+host gpu-n44.crc.pitt.edu  job 4833990  start Mon Nov 30 06:24:53 AM EST 2026
+repo /ihome/ageorge/nik96/mobilenetv2_SAR_SSL/SARDet  commit a5b35f1e  branch SmokeTest_Mobilenet_with_DINO
+NVIDIA A100-PCIE-40GB, 40960 MiB, 595.91.07
+python /ix/ageorge/nik96/envs/sarssl/bin/python 3.13.16 | torch 2.10.0+cu128 | torchvision 0.25.0+cu128 | cuda available True
+Submitted batch job 4841919 on cluster gpu
+staging ATRNet SOC-40 from /ix/ageorge/nik96/data/ATRNet-STAR/Ground_Range/../Ground_Range_SOC40.tar -> /scratch/slurm-4833990/ATRNet-STAR/Ground_Range ...
+staged in 6 s: 97375 chips
+ATRNET_GROUND_RANGE=/scratch/slurm-4833990/ATRNet-STAR/Ground_Range
+region file folder: /ihome/ageorge/nik96/mobilenetv2_SAR_SSL/TeacherRegions/outputs/regions_cls_atrnet
+
+REGIONDINO_OBJECT SSL run: regiondino_o_teacher_atr_random_ssl_mobilenetv2
+  output folder : /ihome/ageorge/nik96/mobilenetv2_SAR_SSL/TeacherRegions/outputs/ssl/20261130-062606_regiondino_o_teacher_atr_random_ssl_mobilenetv2_split3_seed2
+  device        : cuda
+  SSL images    : 65400 (no labels)
+  batch         : 64 images x 18 views ({'pool': 'atrnet', 'input_size': 224, 'scene': [], 'object': [('obj_global', 3, 1.0), ('obj_global', 3, 0.1), ('obj_local', 12, 0.5)], 'objects_per_image': 3, 'obj_global_size': 96, 'obj_local_size': 64})
+  steps         : 1021 per epoch, 100 epochs
+  seed          : 2 (split 3)
+  RegionDINO    : mode object; pool atrnet; 3 objects per image, each 2 object-global (96px, zoom [1.4, 2.2]) + 4 object-local (64px, zoom [0.5, 1.0]); regions: random, min 12px, sampling sqrt_area; object loss weight only term
+  DINO          : out_dim 4096, teacher momentum 0.9995 -> 1, teacher temp 0.04, student temp 0.1, center momentum 0.9
+  optimizer     : AdamW peak lr 0.000125 (= 0.0005 x 64/256), warm-up 10 epochs, cosine to 1e-06, wd 0.04, clip 3.0, fp16 on
+
+SSL epoch 1/100
+  measured speed: 0.132 s/step -> 2.2 min per epoch, about 3.75 h until epoch 100
+    step   100/1021  loss 8.4444 (scene 0.0000, object 8.4444)  lr 1.21e-06  teacher entropy 7.357  41s
+    step   200/1021  loss 8.4481 (scene 0.0000, object 8.4481)  lr 2.44e-06  teacher entropy 7.363  54s
+    step   300/1021  loss 8.4428 (scene 0.0000, object 8.4428)  lr 3.66e-06  teacher entropy 7.363  67s
+    step   400/1021  loss 8.4342 (scene 0.0000, object 8.4342)  lr 4.89e-06  teacher entropy 7.362  80s
+    step   500/1021  loss 8.4239 (scene 0.0000, object 8.4239)  lr 6.11e-06  teacher entropy 7.360  92s
+    step   600/1021  loss 8.4125 (scene 0.0000, object 8.4125)  lr 7.33e-06  teacher entropy 7.358  105s
+    step   700/1021  loss 8.4002 (scene 0.0000, object 8.4002)  lr 8.56e-06  teacher entropy 7.355  118s
+    step   800/1021  loss 8.3868 (scene 0.0000, object 8.3868)  lr 9.78e-06  teacher entropy 7.351  130s
+    step   900/1021  loss 8.3729 (scene 0.0000, object 8.3729)  lr 1.10e-05  teacher entropy 7.347  143s
+    step  1000/1021  loss 8.3581 (scene 0.0000, object 8.3581)  lr 1.22e-05  teacher entropy 7.343  156s
+    step  1021/1021  loss 8.3549 (scene 0.0000, object 8.3549)  lr 1.25e-05  teacher entropy 7.342  158s
+  epoch   1/100  loss 8.355  scene_loss 0  object_loss 8.355  teacher_entropy 7.342  2.6 min, checkpoint saved
+
+SSL epoch 2/100
+    step   100/1021  loss 8.1781 (scene 0.0000, object 8.1781)  lr 1.37e-05  teacher entropy 7.285  13s

@@ -1,0 +1,2352 @@
+host gpu-n41.crc.pitt.edu  job 4802606  start Thu Nov 26 08:20:19 PM EST 2026
+repo /ihome/ageorge/nik96/mobilenetv2_SAR_SSL/SARDet  commit f0df415  branch SmokeTest_Mobilenet_with_DINO  split 2
+NVIDIA A100-PCIE-40GB, 40960 MiB, 595.91.07
+python /ix/ageorge/nik96/envs/sarssl/bin/python 3.13.16 | torch 2.10.0+cu128 | torchvision 0.25.0+cu128 | cuda True
+split 2; output root (inside each experiment folder)
+  ok       SARDET100K_ROOT                /ix/ageorge/nik96/data/SARDet_100K
+  ok       IMAGES_DIR                     /ix/ageorge/nik96/data/SARDet_100K/JPEGImages
+  ok       train.json                     /ix/ageorge/nik96/data/SARDet_100K/Annotations/train.json
+  ok       val.json                       /ix/ageorge/nik96/data/SARDet_100K/Annotations/val.json
+  ok       test.json                      /ix/ageorge/nik96/data/SARDet_100K/test.json
+  ok       mapping.json                   /ix/ageorge/nik96/data/SARDet_100K/mapping.json
+  ok       MOBILENETV2_IMAGENET_WEIGHTS   /ix/ageorge/nik96/data/mobilenet_v2_imagenet1k_v2.pth
+  ok       METADATA_CSV                   /ihome/ageorge/nik96/mobilenetv2_SAR_SSL/SARDet/data/image_metadata.csv
+  ok       SPLIT_DIR                      /ihome/ageorge/nik96/mobilenetv2_SAR_SSL/SARDet/data/split2
+  ok       VAL_SELECT_CSV                 /ihome/ageorge/nik96/mobilenetv2_SAR_SSL/SARDet/data/val_select.csv
+Submitted batch job 4802726 on cluster gpu
+staging dataset from /ix/ageorge/nik96/data/SARDet_100K.tar -> /scratch/slurm-4802606/SARDet_100K ...
+staged in 8 s: 116598 images
+split 2; output root (inside each experiment folder)
+  ok       SARDET100K_ROOT                /scratch/slurm-4802606/SARDet_100K
+  ok       IMAGES_DIR                     /scratch/slurm-4802606/SARDet_100K/JPEGImages
+  ok       train.json                     /scratch/slurm-4802606/SARDet_100K/Annotations/train.json
+  ok       val.json                       /scratch/slurm-4802606/SARDet_100K/Annotations/val.json
+  ok       test.json                      /scratch/slurm-4802606/SARDet_100K/test.json
+  ok       mapping.json                   /scratch/slurm-4802606/SARDet_100K/mapping.json
+  ok       MOBILENETV2_IMAGENET_WEIGHTS   /ix/ageorge/nik96/data/mobilenet_v2_imagenet1k_v2.pth
+  ok       METADATA_CSV                   /ihome/ageorge/nik96/mobilenetv2_SAR_SSL/SARDet/data/image_metadata.csv
+  ok       SPLIT_DIR                      /ihome/ageorge/nik96/mobilenetv2_SAR_SSL/SARDet/data/split2
+  ok       VAL_SELECT_CSV                 /ihome/ageorge/nik96/mobilenetv2_SAR_SSL/SARDet/data/val_select.csv
+matched steps: 254 epochs x 578 = 146,812 (full pool 146,900); warmup 25 epochs = 14,450 steps (full pool 14,690)
+shared SSL keys overridden by this config: {'epochs': 254}
+
+REGIONDINO_SCENE SSL run: dino_sea_ssl_mobilenetv2
+  output folder : /ihome/ageorge/nik96/mobilenetv2_SAR_SSL/PoolComposition/outputs/ssl/20261126-202056_dino_sea_ssl_mobilenetv2_split2_seed1
+  device        : cuda
+  SSL images    : 36998 (no labels)
+  batch         : 64 images x 10 views ({'pool': 'sardet_sea', 'input_size': 512, 'scene': [('global', 1, 1.0), ('global', 1, 0.1), ('local', 8, 0.5)], 'object': [], 'objects_per_image': 0, 'obj_global_size': None, 'obj_local_size': None})
+  steps         : 578 per epoch, 254 epochs
+  seed          : 1 (split 2)
+  RegionDINO    : mode scene (plain DINO of this engine, no object views); pool sardet_sea
+  DINO          : out_dim 4096, teacher momentum 0.9995 -> 1, teacher temp 0.04, student temp 0.1, center momentum 0.9
+  optimizer     : AdamW peak lr 0.000125 (= 0.0005 x 64/256), warm-up 25 epochs, cosine to 1e-06, wd 0.04, clip 3.0, fp16 on
+
+SSL epoch 1/254
+  measured speed: 0.174 s/step -> 1.7 min per epoch, about 7.10 h until epoch 254
+    step   100/578  loss 8.3682 (scene 8.3682, object 0.0000)  lr 8.56e-07  teacher entropy 7.446  52s
+    step   200/578  loss 8.3607 (scene 8.3607, object 0.0000)  lr 1.72e-06  teacher entropy 7.453  70s
+    step   300/578  loss 8.3416 (scene 8.3416, object 0.0000)  lr 2.59e-06  teacher entropy 7.451  87s
+    step   400/578  loss 8.3191 (scene 8.3191, object 0.0000)  lr 3.45e-06  teacher entropy 7.445  105s
+    step   500/578  loss 8.2953 (scene 8.2953, object 0.0000)  lr 4.32e-06  teacher entropy 7.435  122s
+    step   578/578  loss 8.2760 (scene 8.2760, object 0.0000)  lr 4.99e-06  teacher entropy 7.426  135s
+  epoch   1/254  loss 8.276  scene_loss 8.276  object_loss 0  teacher_entropy 7.426  2.3 min, checkpoint saved
+
+SSL epoch 2/254
+    step   100/578  loss 8.1103 (scene 8.1103, object 0.0000)  lr 5.86e-06  teacher entropy 7.342  18s
+    step   200/578  loss 8.0798 (scene 8.0798, object 0.0000)  lr 6.72e-06  teacher entropy 7.323  35s
+    step   300/578  loss 8.0440 (scene 8.0440, object 0.0000)  lr 7.59e-06  teacher entropy 7.298  53s
+    step   400/578  loss 8.0033 (scene 8.0033, object 0.0000)  lr 8.45e-06  teacher entropy 7.269  70s
+    step   500/578  loss 7.9527 (scene 7.9527, object 0.0000)  lr 9.32e-06  teacher entropy 7.230  88s
+    step   578/578  loss 7.9122 (scene 7.9122, object 0.0000)  lr 9.99e-06  teacher entropy 7.200  101s
+  epoch   2/254  loss 7.912  scene_loss 7.912  object_loss 0  teacher_entropy 7.2  1.7 min, checkpoint saved
+
+SSL epoch 3/254
+    step   100/578  loss 7.5296 (scene 7.5296, object 0.0000)  lr 1.09e-05  teacher entropy 6.903  18s
+    step   200/578  loss 7.4095 (scene 7.4095, object 0.0000)  lr 1.17e-05  teacher entropy 6.796  36s
+    step   300/578  loss 7.2948 (scene 7.2948, object 0.0000)  lr 1.26e-05  teacher entropy 6.697  53s
+    step   400/578  loss 7.1668 (scene 7.1668, object 0.0000)  lr 1.35e-05  teacher entropy 6.585  71s
+    step   500/578  loss 7.0348 (scene 7.0348, object 0.0000)  lr 1.43e-05  teacher entropy 6.468  88s
+    step   578/578  loss 6.9283 (scene 6.9283, object 0.0000)  lr 1.50e-05  teacher entropy 6.372  102s
+  epoch   3/254  loss 6.928  scene_loss 6.928  object_loss 0  teacher_entropy 6.372  1.7 min, checkpoint saved
+
+SSL epoch 4/254
+    step   100/578  loss 5.9580 (scene 5.9580, object 0.0000)  lr 1.59e-05  teacher entropy 5.489  18s
+    step   200/578  loss 5.7893 (scene 5.7893, object 0.0000)  lr 1.67e-05  teacher entropy 5.331  36s
+    step   300/578  loss 5.6130 (scene 5.6130, object 0.0000)  lr 1.76e-05  teacher entropy 5.163  53s
+    step   400/578  loss 5.4682 (scene 5.4682, object 0.0000)  lr 1.85e-05  teacher entropy 5.027  71s
+    step   500/578  loss 5.3256 (scene 5.3256, object 0.0000)  lr 1.93e-05  teacher entropy 4.890  88s
+    step   578/578  loss 5.2177 (scene 5.2177, object 0.0000)  lr 2.00e-05  teacher entropy 4.786  102s
+  epoch   4/254  loss 5.218  scene_loss 5.218  object_loss 0  teacher_entropy 4.786  1.7 min, checkpoint saved
+
+SSL epoch 5/254
+    step   100/578  loss 4.2766 (scene 4.2766, object 0.0000)  lr 2.09e-05  teacher entropy 3.880  18s
+    step   200/578  loss 4.1724 (scene 4.1724, object 0.0000)  lr 2.17e-05  teacher entropy 3.777  36s
+    step   300/578  loss 4.0715 (scene 4.0715, object 0.0000)  lr 2.26e-05  teacher entropy 3.677  53s
+    step   400/578  loss 3.9973 (scene 3.9973, object 0.0000)  lr 2.35e-05  teacher entropy 3.600  71s
+    step   500/578  loss 3.9117 (scene 3.9117, object 0.0000)  lr 2.43e-05  teacher entropy 3.514  88s
+    step   578/578  loss 3.8479 (scene 3.8479, object 0.0000)  lr 2.50e-05  teacher entropy 3.449  102s
+  epoch   5/254  loss 3.848  scene_loss 3.848  object_loss 0  teacher_entropy 3.449  1.7 min, checkpoint saved
+
+SSL epoch 6/254
+    step   100/578  loss 3.2477 (scene 3.2477, object 0.0000)  lr 2.59e-05  teacher entropy 2.848  18s
+    step   200/578  loss 3.1794 (scene 3.1794, object 0.0000)  lr 2.67e-05  teacher entropy 2.783  36s
+    step   300/578  loss 3.1380 (scene 3.1380, object 0.0000)  lr 2.76e-05  teacher entropy 2.738  53s
+    step   400/578  loss 3.0919 (scene 3.0919, object 0.0000)  lr 2.85e-05  teacher entropy 2.691  71s
+    step   500/578  loss 3.0504 (scene 3.0504, object 0.0000)  lr 2.93e-05  teacher entropy 2.648  89s
+    step   578/578  loss 3.0293 (scene 3.0293, object 0.0000)  lr 3.00e-05  teacher entropy 2.623  102s
+  epoch   6/254  loss 3.029  scene_loss 3.029  object_loss 0  teacher_entropy 2.623  1.7 min, checkpoint saved
+
+SSL epoch 7/254
+    step   100/578  loss 2.7511 (scene 2.7511, object 0.0000)  lr 3.09e-05  teacher entropy 2.340  18s
+    step   200/578  loss 2.7504 (scene 2.7504, object 0.0000)  lr 3.17e-05  teacher entropy 2.333  36s
+    step   300/578  loss 2.7164 (scene 2.7164, object 0.0000)  lr 3.26e-05  teacher entropy 2.299  53s
+    step   400/578  loss 2.6920 (scene 2.6920, object 0.0000)  lr 3.35e-05  teacher entropy 2.276  71s
+    step   500/578  loss 2.6637 (scene 2.6637, object 0.0000)  lr 3.43e-05  teacher entropy 2.248  89s
+    step   578/578  loss 2.6433 (scene 2.6433, object 0.0000)  lr 3.50e-05  teacher entropy 2.229  102s
+  epoch   7/254  loss 2.643  scene_loss 2.643  object_loss 0  teacher_entropy 2.229  1.7 min, checkpoint saved
+
+SSL epoch 8/254
+    step   100/578  loss 2.5489 (scene 2.5489, object 0.0000)  lr 3.59e-05  teacher entropy 2.124  18s
+    step   200/578  loss 2.5150 (scene 2.5150, object 0.0000)  lr 3.67e-05  teacher entropy 2.089  36s
+    step   300/578  loss 2.5073 (scene 2.5073, object 0.0000)  lr 3.76e-05  teacher entropy 2.079  53s
+    step   400/578  loss 2.4910 (scene 2.4910, object 0.0000)  lr 3.85e-05  teacher entropy 2.064  71s
+    step   500/578  loss 2.4838 (scene 2.4838, object 0.0000)  lr 3.93e-05  teacher entropy 2.054  88s
+    step   578/578  loss 2.4759 (scene 2.4759, object 0.0000)  lr 4.00e-05  teacher entropy 2.046  102s
+  epoch   8/254  loss 2.476  scene_loss 2.476  object_loss 0  teacher_entropy 2.046  1.7 min, checkpoint saved
+
+SSL epoch 9/254
+    step   100/578  loss 2.4214 (scene 2.4214, object 0.0000)  lr 4.09e-05  teacher entropy 1.992  18s
+    step   200/578  loss 2.3949 (scene 2.3949, object 0.0000)  lr 4.17e-05  teacher entropy 1.963  36s
+    step   300/578  loss 2.3957 (scene 2.3957, object 0.0000)  lr 4.26e-05  teacher entropy 1.960  53s
+    step   400/578  loss 2.3846 (scene 2.3846, object 0.0000)  lr 4.35e-05  teacher entropy 1.950  71s
+    step   500/578  loss 2.3910 (scene 2.3910, object 0.0000)  lr 4.43e-05  teacher entropy 1.953  88s
+    step   578/578  loss 2.3899 (scene 2.3899, object 0.0000)  lr 4.50e-05  teacher entropy 1.951  102s
+  epoch   9/254  loss 2.39  scene_loss 2.39  object_loss 0  teacher_entropy 1.951  1.7 min, checkpoint saved
+
+SSL epoch 10/254
+    step   100/578  loss 2.3895 (scene 2.3895, object 0.0000)  lr 4.59e-05  teacher entropy 1.946  18s
+    step   200/578  loss 2.3812 (scene 2.3812, object 0.0000)  lr 4.67e-05  teacher entropy 1.937  36s
+    step   300/578  loss 2.3677 (scene 2.3677, object 0.0000)  lr 4.76e-05  teacher entropy 1.921  53s
+    step   400/578  loss 2.3620 (scene 2.3620, object 0.0000)  lr 4.85e-05  teacher entropy 1.915  71s
+    step   500/578  loss 2.3529 (scene 2.3529, object 0.0000)  lr 4.93e-05  teacher entropy 1.905  89s
+    step   578/578  loss 2.3483 (scene 2.3483, object 0.0000)  lr 5.00e-05  teacher entropy 1.901  102s
+  epoch  10/254  loss 2.348  scene_loss 2.348  object_loss 0  teacher_entropy 1.901  1.7 min, checkpoint saved
+
+SSL epoch 11/254
+    step   100/578  loss 2.2985 (scene 2.2985, object 0.0000)  lr 5.09e-05  teacher entropy 1.849  18s
+    step   200/578  loss 2.3289 (scene 2.3289, object 0.0000)  lr 5.17e-05  teacher entropy 1.870  36s
+    step   300/578  loss 2.3214 (scene 2.3214, object 0.0000)  lr 5.26e-05  teacher entropy 1.860  53s
+    step   400/578  loss 2.3248 (scene 2.3248, object 0.0000)  lr 5.35e-05  teacher entropy 1.861  71s
+    step   500/578  loss 2.3253 (scene 2.3253, object 0.0000)  lr 5.43e-05  teacher entropy 1.860  88s
+    step   578/578  loss 2.3271 (scene 2.3271, object 0.0000)  lr 5.50e-05  teacher entropy 1.862  102s
+  epoch  11/254  loss 2.327  scene_loss 2.327  object_loss 0  teacher_entropy 1.862  1.7 min, checkpoint saved
+
+SSL epoch 12/254
+    step   100/578  loss 2.3568 (scene 2.3568, object 0.0000)  lr 5.59e-05  teacher entropy 1.861  18s
+    step   200/578  loss 2.3398 (scene 2.3398, object 0.0000)  lr 5.67e-05  teacher entropy 1.852  36s
+    step   300/578  loss 2.3172 (scene 2.3172, object 0.0000)  lr 5.76e-05  teacher entropy 1.836  53s
+    step   400/578  loss 2.3117 (scene 2.3117, object 0.0000)  lr 5.85e-05  teacher entropy 1.835  71s
+    step   500/578  loss 2.3069 (scene 2.3069, object 0.0000)  lr 5.93e-05  teacher entropy 1.830  89s
+    step   578/578  loss 2.3112 (scene 2.3112, object 0.0000)  lr 6.00e-05  teacher entropy 1.830  102s
+  epoch  12/254  loss 2.311  scene_loss 2.311  object_loss 0  teacher_entropy 1.83  1.7 min, checkpoint saved
+
+SSL epoch 13/254
+    step   100/578  loss 2.2664 (scene 2.2664, object 0.0000)  lr 6.09e-05  teacher entropy 1.786  18s
+    step   200/578  loss 2.2735 (scene 2.2735, object 0.0000)  lr 6.17e-05  teacher entropy 1.792  36s
+    step   300/578  loss 2.2866 (scene 2.2866, object 0.0000)  lr 6.26e-05  teacher entropy 1.800  53s
+    step   400/578  loss 2.2960 (scene 2.2960, object 0.0000)  lr 6.35e-05  teacher entropy 1.807  71s
+    step   500/578  loss 2.2938 (scene 2.2938, object 0.0000)  lr 6.43e-05  teacher entropy 1.802  89s
+    step   578/578  loss 2.2955 (scene 2.2955, object 0.0000)  lr 6.50e-05  teacher entropy 1.804  102s
+  epoch  13/254  loss 2.295  scene_loss 2.295  object_loss 0  teacher_entropy 1.804  1.7 min, checkpoint saved
+
+SSL epoch 14/254
+    step   100/578  loss 2.2889 (scene 2.2889, object 0.0000)  lr 6.59e-05  teacher entropy 1.796  18s
+    step   200/578  loss 2.3036 (scene 2.3036, object 0.0000)  lr 6.67e-05  teacher entropy 1.805  36s
+    step   300/578  loss 2.2944 (scene 2.2944, object 0.0000)  lr 6.76e-05  teacher entropy 1.790  53s
+    step   400/578  loss 2.2953 (scene 2.2953, object 0.0000)  lr 6.85e-05  teacher entropy 1.788  71s
+    step   500/578  loss 2.3009 (scene 2.3009, object 0.0000)  lr 6.93e-05  teacher entropy 1.793  89s
+    step   578/578  loss 2.2986 (scene 2.2986, object 0.0000)  lr 7.00e-05  teacher entropy 1.788  102s
+  epoch  14/254  loss 2.299  scene_loss 2.299  object_loss 0  teacher_entropy 1.788  1.7 min, checkpoint saved
+
+SSL epoch 15/254
+    step   100/578  loss 2.2760 (scene 2.2760, object 0.0000)  lr 7.09e-05  teacher entropy 1.762  18s
+    step   200/578  loss 2.2857 (scene 2.2857, object 0.0000)  lr 7.17e-05  teacher entropy 1.770  36s
+    step   300/578  loss 2.2811 (scene 2.2811, object 0.0000)  lr 7.26e-05  teacher entropy 1.763  54s
+    step   400/578  loss 2.2737 (scene 2.2737, object 0.0000)  lr 7.35e-05  teacher entropy 1.753  71s
+    step   500/578  loss 2.2770 (scene 2.2770, object 0.0000)  lr 7.43e-05  teacher entropy 1.757  89s
+    step   578/578  loss 2.2815 (scene 2.2815, object 0.0000)  lr 7.50e-05  teacher entropy 1.762  103s
+  epoch  15/254  loss 2.281  scene_loss 2.281  object_loss 0  teacher_entropy 1.762  1.7 min, checkpoint saved
+
+SSL epoch 16/254
+    step   100/578  loss 2.2676 (scene 2.2676, object 0.0000)  lr 7.59e-05  teacher entropy 1.738  18s
+    step   200/578  loss 2.2653 (scene 2.2653, object 0.0000)  lr 7.67e-05  teacher entropy 1.731  36s
+    step   300/578  loss 2.2744 (scene 2.2744, object 0.0000)  lr 7.76e-05  teacher entropy 1.735  53s
+    step   400/578  loss 2.2837 (scene 2.2837, object 0.0000)  lr 7.85e-05  teacher entropy 1.745  71s
+    step   500/578  loss 2.2727 (scene 2.2727, object 0.0000)  lr 7.93e-05  teacher entropy 1.737  88s
+    step   578/578  loss 2.2677 (scene 2.2677, object 0.0000)  lr 8.00e-05  teacher entropy 1.735  102s
+  epoch  16/254  loss 2.268  scene_loss 2.268  object_loss 0  teacher_entropy 1.735  1.7 min, checkpoint saved
+
+SSL epoch 17/254
+    step   100/578  loss 2.2866 (scene 2.2866, object 0.0000)  lr 8.09e-05  teacher entropy 1.712  18s
+    step   200/578  loss 2.2877 (scene 2.2877, object 0.0000)  lr 8.17e-05  teacher entropy 1.725  36s
+    step   300/578  loss 2.2848 (scene 2.2848, object 0.0000)  lr 8.26e-05  teacher entropy 1.732  53s
+    step   400/578  loss 2.2710 (scene 2.2710, object 0.0000)  lr 8.35e-05  teacher entropy 1.720  71s
+    step   500/578  loss 2.2678 (scene 2.2678, object 0.0000)  lr 8.43e-05  teacher entropy 1.715  89s
+    step   578/578  loss 2.2648 (scene 2.2648, object 0.0000)  lr 8.50e-05  teacher entropy 1.713  102s
+  epoch  17/254  loss 2.265  scene_loss 2.265  object_loss 0  teacher_entropy 1.713  1.7 min, checkpoint saved
+
+SSL epoch 18/254
+    step   100/578  loss 2.2220 (scene 2.2220, object 0.0000)  lr 8.59e-05  teacher entropy 1.661  18s
+    step   200/578  loss 2.2446 (scene 2.2446, object 0.0000)  lr 8.67e-05  teacher entropy 1.684  36s
+    step   300/578  loss 2.2380 (scene 2.2380, object 0.0000)  lr 8.76e-05  teacher entropy 1.680  54s
+    step   400/578  loss 2.2420 (scene 2.2420, object 0.0000)  lr 8.85e-05  teacher entropy 1.681  71s
+    step   500/578  loss 2.2414 (scene 2.2414, object 0.0000)  lr 8.93e-05  teacher entropy 1.681  89s
+    step   578/578  loss 2.2393 (scene 2.2393, object 0.0000)  lr 9.00e-05  teacher entropy 1.677  103s
+  epoch  18/254  loss 2.239  scene_loss 2.239  object_loss 0  teacher_entropy 1.677  1.7 min, checkpoint saved
+
+SSL epoch 19/254
+    step   100/578  loss 2.2385 (scene 2.2385, object 0.0000)  lr 9.09e-05  teacher entropy 1.669  18s
+    step   200/578  loss 2.2243 (scene 2.2243, object 0.0000)  lr 9.17e-05  teacher entropy 1.655  36s
+    step   300/578  loss 2.2248 (scene 2.2248, object 0.0000)  lr 9.26e-05  teacher entropy 1.652  53s
+    step   400/578  loss 2.2138 (scene 2.2138, object 0.0000)  lr 9.35e-05  teacher entropy 1.641  71s
+    step   500/578  loss 2.2110 (scene 2.2110, object 0.0000)  lr 9.43e-05  teacher entropy 1.639  89s
+    step   578/578  loss 2.2148 (scene 2.2148, object 0.0000)  lr 9.50e-05  teacher entropy 1.640  102s
+  epoch  19/254  loss 2.215  scene_loss 2.215  object_loss 0  teacher_entropy 1.64  1.7 min, checkpoint saved
+
+SSL epoch 20/254
+    step   100/578  loss 2.1919 (scene 2.1919, object 0.0000)  lr 9.59e-05  teacher entropy 1.605  18s
+    step   200/578  loss 2.2032 (scene 2.2032, object 0.0000)  lr 9.67e-05  teacher entropy 1.615  36s
+    step   300/578  loss 2.1906 (scene 2.1906, object 0.0000)  lr 9.76e-05  teacher entropy 1.604  53s
+    step   400/578  loss 2.1994 (scene 2.1994, object 0.0000)  lr 9.85e-05  teacher entropy 1.613  71s
+    step   500/578  loss 2.1969 (scene 2.1969, object 0.0000)  lr 9.93e-05  teacher entropy 1.608  89s
+    step   578/578  loss 2.1952 (scene 2.1952, object 0.0000)  lr 1.00e-04  teacher entropy 1.605  102s
+  epoch  20/254  loss 2.195  scene_loss 2.195  object_loss 0  teacher_entropy 1.605  1.7 min, checkpoint saved
+
+SSL epoch 21/254
+    step   100/578  loss 2.2180 (scene 2.2180, object 0.0000)  lr 1.01e-04  teacher entropy 1.606  18s
+    step   200/578  loss 2.1963 (scene 2.1963, object 0.0000)  lr 1.02e-04  teacher entropy 1.595  36s
+    step   300/578  loss 2.1790 (scene 2.1790, object 0.0000)  lr 1.03e-04  teacher entropy 1.584  53s
+    step   400/578  loss 2.1742 (scene 2.1742, object 0.0000)  lr 1.03e-04  teacher entropy 1.580  71s
+    step   500/578  loss 2.1709 (scene 2.1709, object 0.0000)  lr 1.04e-04  teacher entropy 1.579  89s
+    step   578/578  loss 2.1694 (scene 2.1694, object 0.0000)  lr 1.05e-04  teacher entropy 1.576  102s
+  epoch  21/254  loss 2.169  scene_loss 2.169  object_loss 0  teacher_entropy 1.576  1.7 min, checkpoint saved
+
+SSL epoch 22/254
+    step   100/578  loss 2.1276 (scene 2.1276, object 0.0000)  lr 1.06e-04  teacher entropy 1.528  18s
+    step   200/578  loss 2.1270 (scene 2.1270, object 0.0000)  lr 1.07e-04  teacher entropy 1.532  36s
+    step   300/578  loss 2.1229 (scene 2.1229, object 0.0000)  lr 1.08e-04  teacher entropy 1.526  54s
+    step   400/578  loss 2.1202 (scene 2.1202, object 0.0000)  lr 1.08e-04  teacher entropy 1.520  71s
+    step   500/578  loss 2.1175 (scene 2.1175, object 0.0000)  lr 1.09e-04  teacher entropy 1.519  89s
+    step   578/578  loss 2.1200 (scene 2.1200, object 0.0000)  lr 1.10e-04  teacher entropy 1.520  103s
+  epoch  22/254  loss 2.12  scene_loss 2.12  object_loss 0  teacher_entropy 1.52  1.7 min, checkpoint saved
+
+SSL epoch 23/254
+    step   100/578  loss 2.1216 (scene 2.1216, object 0.0000)  lr 1.11e-04  teacher entropy 1.511  18s
+    step   200/578  loss 2.0917 (scene 2.0917, object 0.0000)  lr 1.12e-04  teacher entropy 1.493  36s
+    step   300/578  loss 2.0863 (scene 2.0863, object 0.0000)  lr 1.13e-04  teacher entropy 1.487  53s
+    step   400/578  loss 2.0850 (scene 2.0850, object 0.0000)  lr 1.13e-04  teacher entropy 1.482  71s
+    step   500/578  loss 2.0853 (scene 2.0853, object 0.0000)  lr 1.14e-04  teacher entropy 1.478  89s
+    step   578/578  loss 2.0890 (scene 2.0890, object 0.0000)  lr 1.15e-04  teacher entropy 1.476  102s
+  epoch  23/254  loss 2.089  scene_loss 2.089  object_loss 0  teacher_entropy 1.476  1.7 min, checkpoint saved
+
+SSL epoch 24/254
+    step   100/578  loss 2.1209 (scene 2.1209, object 0.0000)  lr 1.16e-04  teacher entropy 1.488  18s
+    step   200/578  loss 2.0951 (scene 2.0951, object 0.0000)  lr 1.17e-04  teacher entropy 1.462  36s
+    step   300/578  loss 2.0858 (scene 2.0858, object 0.0000)  lr 1.18e-04  teacher entropy 1.447  53s
+    step   400/578  loss 2.0861 (scene 2.0861, object 0.0000)  lr 1.18e-04  teacher entropy 1.444  71s
+    step   500/578  loss 2.0873 (scene 2.0873, object 0.0000)  lr 1.19e-04  teacher entropy 1.444  89s
+    step   578/578  loss 2.0796 (scene 2.0796, object 0.0000)  lr 1.20e-04  teacher entropy 1.439  102s
+  epoch  24/254  loss 2.08  scene_loss 2.08  object_loss 0  teacher_entropy 1.439  1.7 min, checkpoint saved
+
+SSL epoch 25/254
+    step   100/578  loss 2.0837 (scene 2.0837, object 0.0000)  lr 1.21e-04  teacher entropy 1.430  18s
+    step   200/578  loss 2.0468 (scene 2.0468, object 0.0000)  lr 1.22e-04  teacher entropy 1.411  36s
+    step   300/578  loss 2.0438 (scene 2.0438, object 0.0000)  lr 1.23e-04  teacher entropy 1.407  53s
+    step   400/578  loss 2.0328 (scene 2.0328, object 0.0000)  lr 1.23e-04  teacher entropy 1.396  71s
+    step   500/578  loss 2.0236 (scene 2.0236, object 0.0000)  lr 1.24e-04  teacher entropy 1.387  89s
+    step   578/578  loss 2.0198 (scene 2.0198, object 0.0000)  lr 1.25e-04  teacher entropy 1.382  103s
+  epoch  25/254  loss 2.02  scene_loss 2.02  object_loss 0  teacher_entropy 1.382  1.7 min, checkpoint saved
+
+SSL epoch 26/254
+    step   100/578  loss 1.9837 (scene 1.9837, object 0.0000)  lr 1.25e-04  teacher entropy 1.342  18s
+    step   200/578  loss 1.9914 (scene 1.9914, object 0.0000)  lr 1.25e-04  teacher entropy 1.344  36s
+    step   300/578  loss 1.9807 (scene 1.9807, object 0.0000)  lr 1.25e-04  teacher entropy 1.341  54s
+    step   400/578  loss 1.9782 (scene 1.9782, object 0.0000)  lr 1.25e-04  teacher entropy 1.335  71s
+    step   500/578  loss 1.9815 (scene 1.9815, object 0.0000)  lr 1.25e-04  teacher entropy 1.340  89s
+    step   578/578  loss 1.9841 (scene 1.9841, object 0.0000)  lr 1.25e-04  teacher entropy 1.336  103s
+  epoch  26/254  loss 1.984  scene_loss 1.984  object_loss 0  teacher_entropy 1.336  1.7 min, checkpoint saved
+
+SSL epoch 27/254
+    step   100/578  loss 1.9860 (scene 1.9860, object 0.0000)  lr 1.25e-04  teacher entropy 1.318  18s
+    step   200/578  loss 1.9886 (scene 1.9886, object 0.0000)  lr 1.25e-04  teacher entropy 1.322  36s
+    step   300/578  loss 1.9808 (scene 1.9808, object 0.0000)  lr 1.25e-04  teacher entropy 1.303  54s
+    step   400/578  loss 1.9881 (scene 1.9881, object 0.0000)  lr 1.25e-04  teacher entropy 1.296  71s
+    step   500/578  loss 1.9752 (scene 1.9752, object 0.0000)  lr 1.25e-04  teacher entropy 1.289  89s
+    step   578/578  loss 1.9638 (scene 1.9638, object 0.0000)  lr 1.25e-04  teacher entropy 1.285  103s
+  epoch  27/254  loss 1.964  scene_loss 1.964  object_loss 0  teacher_entropy 1.285  1.7 min, checkpoint saved
+
+SSL epoch 28/254
+    step   100/578  loss 1.9925 (scene 1.9925, object 0.0000)  lr 1.25e-04  teacher entropy 1.265  18s
+    step   200/578  loss 1.9541 (scene 1.9541, object 0.0000)  lr 1.25e-04  teacher entropy 1.258  36s
+    step   300/578  loss 1.9565 (scene 1.9565, object 0.0000)  lr 1.25e-04  teacher entropy 1.253  53s
+    step   400/578  loss 1.9460 (scene 1.9460, object 0.0000)  lr 1.25e-04  teacher entropy 1.252  71s
+    step   500/578  loss 1.9359 (scene 1.9359, object 0.0000)  lr 1.25e-04  teacher entropy 1.242  89s
+    step   578/578  loss 1.9328 (scene 1.9328, object 0.0000)  lr 1.25e-04  teacher entropy 1.242  102s
+  epoch  28/254  loss 1.933  scene_loss 1.933  object_loss 0  teacher_entropy 1.242  1.7 min, checkpoint saved
+
+SSL epoch 29/254
+    step   100/578  loss 1.9324 (scene 1.9324, object 0.0000)  lr 1.25e-04  teacher entropy 1.216  18s
+    step   200/578  loss 1.8995 (scene 1.8995, object 0.0000)  lr 1.25e-04  teacher entropy 1.210  36s
+    step   300/578  loss 1.8925 (scene 1.8925, object 0.0000)  lr 1.25e-04  teacher entropy 1.212  53s
+    step   400/578  loss 1.8908 (scene 1.8908, object 0.0000)  lr 1.25e-04  teacher entropy 1.202  71s
+    step   500/578  loss 1.8941 (scene 1.8941, object 0.0000)  lr 1.25e-04  teacher entropy 1.204  89s
+    step   578/578  loss 1.8891 (scene 1.8891, object 0.0000)  lr 1.25e-04  teacher entropy 1.196  102s
+  epoch  29/254  loss 1.889  scene_loss 1.889  object_loss 0  teacher_entropy 1.196  1.7 min, checkpoint saved
+
+SSL epoch 30/254
+    step   100/578  loss 1.8531 (scene 1.8531, object 0.0000)  lr 1.25e-04  teacher entropy 1.176  18s
+    step   200/578  loss 1.8544 (scene 1.8544, object 0.0000)  lr 1.25e-04  teacher entropy 1.172  36s
+    step   300/578  loss 1.8493 (scene 1.8493, object 0.0000)  lr 1.25e-04  teacher entropy 1.158  53s
+    step   400/578  loss 1.8482 (scene 1.8482, object 0.0000)  lr 1.25e-04  teacher entropy 1.152  71s
+    step   500/578  loss 1.8551 (scene 1.8551, object 0.0000)  lr 1.25e-04  teacher entropy 1.152  89s
+    step   578/578  loss 1.8515 (scene 1.8515, object 0.0000)  lr 1.25e-04  teacher entropy 1.150  102s
+  epoch  30/254  loss 1.852  scene_loss 1.852  object_loss 0  teacher_entropy 1.15  1.7 min, checkpoint saved
+
+SSL epoch 31/254
+    step   100/578  loss 1.8368 (scene 1.8368, object 0.0000)  lr 1.25e-04  teacher entropy 1.141  18s
+    step   200/578  loss 1.8773 (scene 1.8773, object 0.0000)  lr 1.25e-04  teacher entropy 1.160  36s
+    step   300/578  loss 1.8669 (scene 1.8669, object 0.0000)  lr 1.25e-04  teacher entropy 1.151  53s
+    step   400/578  loss 1.8560 (scene 1.8560, object 0.0000)  lr 1.25e-04  teacher entropy 1.144  71s
+    step   500/578  loss 1.8517 (scene 1.8517, object 0.0000)  lr 1.25e-04  teacher entropy 1.135  89s
+    step   578/578  loss 1.8481 (scene 1.8481, object 0.0000)  lr 1.25e-04  teacher entropy 1.131  102s
+  epoch  31/254  loss 1.848  scene_loss 1.848  object_loss 0  teacher_entropy 1.131  1.7 min, checkpoint saved
+
+SSL epoch 32/254
+    step   100/578  loss 1.8102 (scene 1.8102, object 0.0000)  lr 1.25e-04  teacher entropy 1.068  18s
+    step   200/578  loss 1.8136 (scene 1.8136, object 0.0000)  lr 1.25e-04  teacher entropy 1.084  36s
+    step   300/578  loss 1.8176 (scene 1.8176, object 0.0000)  lr 1.25e-04  teacher entropy 1.095  54s
+    step   400/578  loss 1.7887 (scene 1.7887, object 0.0000)  lr 1.25e-04  teacher entropy 1.079  71s
+    step   500/578  loss 1.7939 (scene 1.7939, object 0.0000)  lr 1.25e-04  teacher entropy 1.083  89s
+    step   578/578  loss 1.7946 (scene 1.7946, object 0.0000)  lr 1.25e-04  teacher entropy 1.084  103s
+  epoch  32/254  loss 1.795  scene_loss 1.795  object_loss 0  teacher_entropy 1.084  1.7 min, checkpoint saved
+
+SSL epoch 33/254
+    step   100/578  loss 1.8169 (scene 1.8169, object 0.0000)  lr 1.25e-04  teacher entropy 1.077  18s
+    step   200/578  loss 1.8161 (scene 1.8161, object 0.0000)  lr 1.25e-04  teacher entropy 1.067  36s
+    step   300/578  loss 1.8113 (scene 1.8113, object 0.0000)  lr 1.25e-04  teacher entropy 1.067  54s
+    step   400/578  loss 1.7987 (scene 1.7987, object 0.0000)  lr 1.25e-04  teacher entropy 1.062  71s
+    step   500/578  loss 1.7850 (scene 1.7850, object 0.0000)  lr 1.25e-04  teacher entropy 1.054  89s
+    step   578/578  loss 1.7799 (scene 1.7799, object 0.0000)  lr 1.25e-04  teacher entropy 1.050  103s
+  epoch  33/254  loss 1.78  scene_loss 1.78  object_loss 0  teacher_entropy 1.05  1.7 min, checkpoint saved
+
+SSL epoch 34/254
+    step   100/578  loss 1.8179 (scene 1.8179, object 0.0000)  lr 1.25e-04  teacher entropy 1.048  18s
+    step   200/578  loss 1.7689 (scene 1.7689, object 0.0000)  lr 1.25e-04  teacher entropy 1.036  36s
+    step   300/578  loss 1.7680 (scene 1.7680, object 0.0000)  lr 1.25e-04  teacher entropy 1.030  54s
+    step   400/578  loss 1.7645 (scene 1.7645, object 0.0000)  lr 1.25e-04  teacher entropy 1.030  71s
+    step   500/578  loss 1.7565 (scene 1.7565, object 0.0000)  lr 1.25e-04  teacher entropy 1.023  89s
+    step   578/578  loss 1.7509 (scene 1.7509, object 0.0000)  lr 1.25e-04  teacher entropy 1.019  103s
+  epoch  34/254  loss 1.751  scene_loss 1.751  object_loss 0  teacher_entropy 1.019  1.7 min, checkpoint saved
+
+SSL epoch 35/254
+    step   100/578  loss 1.7702 (scene 1.7702, object 0.0000)  lr 1.25e-04  teacher entropy 1.017  18s
+    step   200/578  loss 1.7673 (scene 1.7673, object 0.0000)  lr 1.24e-04  teacher entropy 1.011  36s
+    step   300/578  loss 1.7707 (scene 1.7707, object 0.0000)  lr 1.24e-04  teacher entropy 1.012  54s
+    step   400/578  loss 1.7775 (scene 1.7775, object 0.0000)  lr 1.24e-04  teacher entropy 1.008  71s
+    step   500/578  loss 1.7632 (scene 1.7632, object 0.0000)  lr 1.24e-04  teacher entropy 0.999  89s
+    step   578/578  loss 1.7563 (scene 1.7563, object 0.0000)  lr 1.24e-04  teacher entropy 0.996  103s
+  epoch  35/254  loss 1.756  scene_loss 1.756  object_loss 0  teacher_entropy 0.996  1.7 min, checkpoint saved
+
+SSL epoch 36/254
+    step   100/578  loss 1.7207 (scene 1.7207, object 0.0000)  lr 1.24e-04  teacher entropy 0.970  18s
+    step   200/578  loss 1.7350 (scene 1.7350, object 0.0000)  lr 1.24e-04  teacher entropy 0.972  36s
+    step   300/578  loss 1.7275 (scene 1.7275, object 0.0000)  lr 1.24e-04  teacher entropy 0.968  53s
+    step   400/578  loss 1.7240 (scene 1.7240, object 0.0000)  lr 1.24e-04  teacher entropy 0.967  71s
+    step   500/578  loss 1.7165 (scene 1.7165, object 0.0000)  lr 1.24e-04  teacher entropy 0.964  88s
+    step   578/578  loss 1.7188 (scene 1.7188, object 0.0000)  lr 1.24e-04  teacher entropy 0.963  102s
+  epoch  36/254  loss 1.719  scene_loss 1.719  object_loss 0  teacher_entropy 0.9631  1.7 min, checkpoint saved
+
+SSL epoch 37/254
+    step   100/578  loss 1.6999 (scene 1.6999, object 0.0000)  lr 1.24e-04  teacher entropy 0.948  18s
+    step   200/578  loss 1.7042 (scene 1.7042, object 0.0000)  lr 1.24e-04  teacher entropy 0.956  36s
+    step   300/578  loss 1.7062 (scene 1.7062, object 0.0000)  lr 1.24e-04  teacher entropy 0.954  53s
+    step   400/578  loss 1.7157 (scene 1.7157, object 0.0000)  lr 1.24e-04  teacher entropy 0.952  71s
+    step   500/578  loss 1.7037 (scene 1.7037, object 0.0000)  lr 1.24e-04  teacher entropy 0.947  89s
+    step   578/578  loss 1.7002 (scene 1.7002, object 0.0000)  lr 1.24e-04  teacher entropy 0.943  102s
+  epoch  37/254  loss 1.7  scene_loss 1.7  object_loss 0  teacher_entropy 0.9425  1.7 min, checkpoint saved
+
+SSL epoch 38/254
+    step   100/578  loss 1.6683 (scene 1.6683, object 0.0000)  lr 1.24e-04  teacher entropy 0.910  18s
+    step   200/578  loss 1.6534 (scene 1.6534, object 0.0000)  lr 1.24e-04  teacher entropy 0.899  36s
+    step   300/578  loss 1.6641 (scene 1.6641, object 0.0000)  lr 1.24e-04  teacher entropy 0.904  54s
+    step   400/578  loss 1.6774 (scene 1.6774, object 0.0000)  lr 1.24e-04  teacher entropy 0.911  71s
+    step   500/578  loss 1.6785 (scene 1.6785, object 0.0000)  lr 1.24e-04  teacher entropy 0.908  89s
+    step   578/578  loss 1.6806 (scene 1.6806, object 0.0000)  lr 1.24e-04  teacher entropy 0.909  103s
+  epoch  38/254  loss 1.681  scene_loss 1.681  object_loss 0  teacher_entropy 0.9094  1.7 min, checkpoint saved
+
+SSL epoch 39/254
+    step   100/578  loss 1.6809 (scene 1.6809, object 0.0000)  lr 1.24e-04  teacher entropy 0.906  18s
+    step   200/578  loss 1.6796 (scene 1.6796, object 0.0000)  lr 1.24e-04  teacher entropy 0.906  36s
+    step   300/578  loss 1.6793 (scene 1.6793, object 0.0000)  lr 1.24e-04  teacher entropy 0.901  54s
+    step   400/578  loss 1.6894 (scene 1.6894, object 0.0000)  lr 1.24e-04  teacher entropy 0.904  71s
+    step   500/578  loss 1.6779 (scene 1.6779, object 0.0000)  lr 1.24e-04  teacher entropy 0.895  89s
+    step   578/578  loss 1.6765 (scene 1.6765, object 0.0000)  lr 1.24e-04  teacher entropy 0.895  103s
+  epoch  39/254  loss 1.677  scene_loss 1.677  object_loss 0  teacher_entropy 0.8955  1.7 min, checkpoint saved
+
+SSL epoch 40/254
+    step   100/578  loss 1.6274 (scene 1.6274, object 0.0000)  lr 1.24e-04  teacher entropy 0.872  18s
+    step   200/578  loss 1.6264 (scene 1.6264, object 0.0000)  lr 1.24e-04  teacher entropy 0.849  36s
+    step   300/578  loss 1.6304 (scene 1.6304, object 0.0000)  lr 1.24e-04  teacher entropy 0.849  54s
+    step   400/578  loss 1.6578 (scene 1.6578, object 0.0000)  lr 1.24e-04  teacher entropy 0.859  71s
+    step   500/578  loss 1.6580 (scene 1.6580, object 0.0000)  lr 1.24e-04  teacher entropy 0.864  89s
+    step   578/578  loss 1.6648 (scene 1.6648, object 0.0000)  lr 1.24e-04  teacher entropy 0.863  103s
+  epoch  40/254  loss 1.665  scene_loss 1.665  object_loss 0  teacher_entropy 0.863  1.7 min, checkpoint saved
+
+SSL epoch 41/254
+    step   100/578  loss 1.6018 (scene 1.6018, object 0.0000)  lr 1.24e-04  teacher entropy 0.847  18s
+    step   200/578  loss 1.6130 (scene 1.6130, object 0.0000)  lr 1.24e-04  teacher entropy 0.840  36s
+    step   300/578  loss 1.6264 (scene 1.6264, object 0.0000)  lr 1.24e-04  teacher entropy 0.848  54s
+    step   400/578  loss 1.6209 (scene 1.6209, object 0.0000)  lr 1.24e-04  teacher entropy 0.847  71s
+    step   500/578  loss 1.6248 (scene 1.6248, object 0.0000)  lr 1.24e-04  teacher entropy 0.848  89s
+    step   578/578  loss 1.6264 (scene 1.6264, object 0.0000)  lr 1.24e-04  teacher entropy 0.849  103s
+  epoch  41/254  loss 1.626  scene_loss 1.626  object_loss 0  teacher_entropy 0.8487  1.7 min, checkpoint saved
+
+SSL epoch 42/254
+    step   100/578  loss 1.6101 (scene 1.6101, object 0.0000)  lr 1.23e-04  teacher entropy 0.829  18s
+    step   200/578  loss 1.5984 (scene 1.5984, object 0.0000)  lr 1.23e-04  teacher entropy 0.827  36s
+    step   300/578  loss 1.6059 (scene 1.6059, object 0.0000)  lr 1.23e-04  teacher entropy 0.832  53s
+    step   400/578  loss 1.6153 (scene 1.6153, object 0.0000)  lr 1.23e-04  teacher entropy 0.836  71s
+    step   500/578  loss 1.6081 (scene 1.6081, object 0.0000)  lr 1.23e-04  teacher entropy 0.832  88s
+    step   578/578  loss 1.6066 (scene 1.6066, object 0.0000)  lr 1.23e-04  teacher entropy 0.832  102s
+  epoch  42/254  loss 1.607  scene_loss 1.607  object_loss 0  teacher_entropy 0.8318  1.7 min, checkpoint saved
+
+SSL epoch 43/254
+    step   100/578  loss 1.5999 (scene 1.5999, object 0.0000)  lr 1.23e-04  teacher entropy 0.801  18s
+    step   200/578  loss 1.6343 (scene 1.6343, object 0.0000)  lr 1.23e-04  teacher entropy 0.812  36s
+    step   300/578  loss 1.6396 (scene 1.6396, object 0.0000)  lr 1.23e-04  teacher entropy 0.822  53s
+    step   400/578  loss 1.6388 (scene 1.6388, object 0.0000)  lr 1.23e-04  teacher entropy 0.821  71s
+    step   500/578  loss 1.6234 (scene 1.6234, object 0.0000)  lr 1.23e-04  teacher entropy 0.817  89s
+    step   578/578  loss 1.6191 (scene 1.6191, object 0.0000)  lr 1.23e-04  teacher entropy 0.816  102s
+  epoch  43/254  loss 1.619  scene_loss 1.619  object_loss 0  teacher_entropy 0.8159  1.7 min, checkpoint saved
+
+SSL epoch 44/254
+    step   100/578  loss 1.6297 (scene 1.6297, object 0.0000)  lr 1.23e-04  teacher entropy 0.801  18s
+    step   200/578  loss 1.6364 (scene 1.6364, object 0.0000)  lr 1.23e-04  teacher entropy 0.798  36s
+    step   300/578  loss 1.6297 (scene 1.6297, object 0.0000)  lr 1.23e-04  teacher entropy 0.798  54s
+    step   400/578  loss 1.6399 (scene 1.6399, object 0.0000)  lr 1.23e-04  teacher entropy 0.805  72s
+    step   500/578  loss 1.6393 (scene 1.6393, object 0.0000)  lr 1.23e-04  teacher entropy 0.807  89s
+    step   578/578  loss 1.6353 (scene 1.6353, object 0.0000)  lr 1.23e-04  teacher entropy 0.808  103s
+  epoch  44/254  loss 1.635  scene_loss 1.635  object_loss 0  teacher_entropy 0.8076  1.7 min, checkpoint saved
+
+SSL epoch 45/254
+    step   100/578  loss 1.5889 (scene 1.5889, object 0.0000)  lr 1.23e-04  teacher entropy 0.797  18s
+    step   200/578  loss 1.6145 (scene 1.6145, object 0.0000)  lr 1.23e-04  teacher entropy 0.796  36s
+    step   300/578  loss 1.6037 (scene 1.6037, object 0.0000)  lr 1.23e-04  teacher entropy 0.787  54s
+    step   400/578  loss 1.5856 (scene 1.5856, object 0.0000)  lr 1.23e-04  teacher entropy 0.784  71s
+    step   500/578  loss 1.5833 (scene 1.5833, object 0.0000)  lr 1.23e-04  teacher entropy 0.785  89s
+    step   578/578  loss 1.5796 (scene 1.5796, object 0.0000)  lr 1.23e-04  teacher entropy 0.779  103s
+  epoch  45/254  loss 1.58  scene_loss 1.58  object_loss 0  teacher_entropy 0.7792  1.7 min, checkpoint saved
+
+SSL epoch 46/254
+    step   100/578  loss 1.5316 (scene 1.5316, object 0.0000)  lr 1.23e-04  teacher entropy 0.748  18s
+    step   200/578  loss 1.5711 (scene 1.5711, object 0.0000)  lr 1.23e-04  teacher entropy 0.771  36s
+    step   300/578  loss 1.5582 (scene 1.5582, object 0.0000)  lr 1.23e-04  teacher entropy 0.764  53s
+    step   400/578  loss 1.5671 (scene 1.5671, object 0.0000)  lr 1.23e-04  teacher entropy 0.763  71s
+    step   500/578  loss 1.5784 (scene 1.5784, object 0.0000)  lr 1.22e-04  teacher entropy 0.760  89s
+    step   578/578  loss 1.5723 (scene 1.5723, object 0.0000)  lr 1.22e-04  teacher entropy 0.758  102s
+  epoch  46/254  loss 1.572  scene_loss 1.572  object_loss 0  teacher_entropy 0.7578  1.7 min, checkpoint saved
+
+SSL epoch 47/254
+    step   100/578  loss 1.5590 (scene 1.5590, object 0.0000)  lr 1.22e-04  teacher entropy 0.767  18s
+    step   200/578  loss 1.5518 (scene 1.5518, object 0.0000)  lr 1.22e-04  teacher entropy 0.767  36s
+    step   300/578  loss 1.5584 (scene 1.5584, object 0.0000)  lr 1.22e-04  teacher entropy 0.765  53s
+    step   400/578  loss 1.5517 (scene 1.5517, object 0.0000)  lr 1.22e-04  teacher entropy 0.763  71s
+    step   500/578  loss 1.5434 (scene 1.5434, object 0.0000)  lr 1.22e-04  teacher entropy 0.755  89s
+    step   578/578  loss 1.5422 (scene 1.5422, object 0.0000)  lr 1.22e-04  teacher entropy 0.753  103s
+  epoch  47/254  loss 1.542  scene_loss 1.542  object_loss 0  teacher_entropy 0.7528  1.7 min, checkpoint saved
+
+SSL epoch 48/254
+    step   100/578  loss 1.5327 (scene 1.5327, object 0.0000)  lr 1.22e-04  teacher entropy 0.743  18s
+    step   200/578  loss 1.5334 (scene 1.5334, object 0.0000)  lr 1.22e-04  teacher entropy 0.739  36s
+    step   300/578  loss 1.5323 (scene 1.5323, object 0.0000)  lr 1.22e-04  teacher entropy 0.735  53s
+    step   400/578  loss 1.5398 (scene 1.5398, object 0.0000)  lr 1.22e-04  teacher entropy 0.736  71s
+    step   500/578  loss 1.5432 (scene 1.5432, object 0.0000)  lr 1.22e-04  teacher entropy 0.735  89s
+    step   578/578  loss 1.5427 (scene 1.5427, object 0.0000)  lr 1.22e-04  teacher entropy 0.736  102s
+  epoch  48/254  loss 1.543  scene_loss 1.543  object_loss 0  teacher_entropy 0.7355  1.7 min, checkpoint saved
+
+SSL epoch 49/254
+    step   100/578  loss 1.5651 (scene 1.5651, object 0.0000)  lr 1.22e-04  teacher entropy 0.732  18s
+    step   200/578  loss 1.5571 (scene 1.5571, object 0.0000)  lr 1.22e-04  teacher entropy 0.725  36s
+    step   300/578  loss 1.5373 (scene 1.5373, object 0.0000)  lr 1.22e-04  teacher entropy 0.723  53s
+    step   400/578  loss 1.5436 (scene 1.5436, object 0.0000)  lr 1.22e-04  teacher entropy 0.721  71s
+    step   500/578  loss 1.5403 (scene 1.5403, object 0.0000)  lr 1.22e-04  teacher entropy 0.722  89s
+    step   578/578  loss 1.5370 (scene 1.5370, object 0.0000)  lr 1.22e-04  teacher entropy 0.719  102s
+  epoch  49/254  loss 1.537  scene_loss 1.537  object_loss 0  teacher_entropy 0.7195  1.7 min, checkpoint saved
+
+SSL epoch 50/254
+    step   100/578  loss 1.5517 (scene 1.5517, object 0.0000)  lr 1.22e-04  teacher entropy 0.719  18s
+    step   200/578  loss 1.5322 (scene 1.5322, object 0.0000)  lr 1.22e-04  teacher entropy 0.717  36s
+    step   300/578  loss 1.5300 (scene 1.5300, object 0.0000)  lr 1.22e-04  teacher entropy 0.719  54s
+    step   400/578  loss 1.5149 (scene 1.5149, object 0.0000)  lr 1.21e-04  teacher entropy 0.713  71s
+    step   500/578  loss 1.5039 (scene 1.5039, object 0.0000)  lr 1.21e-04  teacher entropy 0.708  89s
+    step   578/578  loss 1.4978 (scene 1.4978, object 0.0000)  lr 1.21e-04  teacher entropy 0.706  103s
+  epoch  50/254  loss 1.498  scene_loss 1.498  object_loss 0  teacher_entropy 0.7057  1.7 min, checkpoint saved
+
+SSL epoch 51/254
+    step   100/578  loss 1.4680 (scene 1.4680, object 0.0000)  lr 1.21e-04  teacher entropy 0.700  18s
+    step   200/578  loss 1.5035 (scene 1.5035, object 0.0000)  lr 1.21e-04  teacher entropy 0.705  36s
+    step   300/578  loss 1.5042 (scene 1.5042, object 0.0000)  lr 1.21e-04  teacher entropy 0.697  54s
+    step   400/578  loss 1.4870 (scene 1.4870, object 0.0000)  lr 1.21e-04  teacher entropy 0.688  71s
+    step   500/578  loss 1.4990 (scene 1.4990, object 0.0000)  lr 1.21e-04  teacher entropy 0.690  89s
+    step   578/578  loss 1.5067 (scene 1.5067, object 0.0000)  lr 1.21e-04  teacher entropy 0.690  103s
+  epoch  51/254  loss 1.507  scene_loss 1.507  object_loss 0  teacher_entropy 0.6896  1.7 min, checkpoint saved
+
+SSL epoch 52/254
+    step   100/578  loss 1.4903 (scene 1.4903, object 0.0000)  lr 1.21e-04  teacher entropy 0.685  18s
+    step   200/578  loss 1.4915 (scene 1.4915, object 0.0000)  lr 1.21e-04  teacher entropy 0.683  36s
+    step   300/578  loss 1.4819 (scene 1.4819, object 0.0000)  lr 1.21e-04  teacher entropy 0.678  54s
+    step   400/578  loss 1.4863 (scene 1.4863, object 0.0000)  lr 1.21e-04  teacher entropy 0.677  71s
+    step   500/578  loss 1.4874 (scene 1.4874, object 0.0000)  lr 1.21e-04  teacher entropy 0.671  89s
+    step   578/578  loss 1.4896 (scene 1.4896, object 0.0000)  lr 1.21e-04  teacher entropy 0.673  103s
+  epoch  52/254  loss 1.49  scene_loss 1.49  object_loss 0  teacher_entropy 0.6733  1.7 min, checkpoint saved
+
+SSL epoch 53/254
+    step   100/578  loss 1.5124 (scene 1.5124, object 0.0000)  lr 1.21e-04  teacher entropy 0.682  18s
+    step   200/578  loss 1.5136 (scene 1.5136, object 0.0000)  lr 1.21e-04  teacher entropy 0.675  36s
+    step   300/578  loss 1.4909 (scene 1.4909, object 0.0000)  lr 1.21e-04  teacher entropy 0.674  54s
+    step   400/578  loss 1.4831 (scene 1.4831, object 0.0000)  lr 1.21e-04  teacher entropy 0.672  71s
+    step   500/578  loss 1.4845 (scene 1.4845, object 0.0000)  lr 1.21e-04  teacher entropy 0.674  89s
+    step   578/578  loss 1.4786 (scene 1.4786, object 0.0000)  lr 1.20e-04  teacher entropy 0.673  103s
+  epoch  53/254  loss 1.479  scene_loss 1.479  object_loss 0  teacher_entropy 0.6729  1.7 min, checkpoint saved
+
+SSL epoch 54/254
+    step   100/578  loss 1.4655 (scene 1.4655, object 0.0000)  lr 1.20e-04  teacher entropy 0.674  18s
+    step   200/578  loss 1.4752 (scene 1.4752, object 0.0000)  lr 1.20e-04  teacher entropy 0.672  36s
+    step   300/578  loss 1.4739 (scene 1.4739, object 0.0000)  lr 1.20e-04  teacher entropy 0.661  54s
+    step   400/578  loss 1.4749 (scene 1.4749, object 0.0000)  lr 1.20e-04  teacher entropy 0.662  71s
+    step   500/578  loss 1.4721 (scene 1.4721, object 0.0000)  lr 1.20e-04  teacher entropy 0.660  89s
+    step   578/578  loss 1.4625 (scene 1.4625, object 0.0000)  lr 1.20e-04  teacher entropy 0.658  102s
+  epoch  54/254  loss 1.463  scene_loss 1.463  object_loss 0  teacher_entropy 0.6582  1.7 min, checkpoint saved
+
+SSL epoch 55/254
+    step   100/578  loss 1.4893 (scene 1.4893, object 0.0000)  lr 1.20e-04  teacher entropy 0.673  18s
+    step   200/578  loss 1.4732 (scene 1.4732, object 0.0000)  lr 1.20e-04  teacher entropy 0.663  36s
+    step   300/578  loss 1.4777 (scene 1.4777, object 0.0000)  lr 1.20e-04  teacher entropy 0.662  53s
+    step   400/578  loss 1.4581 (scene 1.4581, object 0.0000)  lr 1.20e-04  teacher entropy 0.652  71s
+    step   500/578  loss 1.4558 (scene 1.4558, object 0.0000)  lr 1.20e-04  teacher entropy 0.648  89s
+    step   578/578  loss 1.4583 (scene 1.4583, object 0.0000)  lr 1.20e-04  teacher entropy 0.647  102s
+  epoch  55/254  loss 1.458  scene_loss 1.458  object_loss 0  teacher_entropy 0.6473  1.7 min, checkpoint saved
+
+SSL epoch 56/254
+    step   100/578  loss 1.5062 (scene 1.5062, object 0.0000)  lr 1.20e-04  teacher entropy 0.669  18s
+    step   200/578  loss 1.4691 (scene 1.4691, object 0.0000)  lr 1.20e-04  teacher entropy 0.646  36s
+    step   300/578  loss 1.4558 (scene 1.4558, object 0.0000)  lr 1.20e-04  teacher entropy 0.644  53s
+    step   400/578  loss 1.4387 (scene 1.4387, object 0.0000)  lr 1.20e-04  teacher entropy 0.637  71s
+    step   500/578  loss 1.4404 (scene 1.4404, object 0.0000)  lr 1.20e-04  teacher entropy 0.634  89s
+    step   578/578  loss 1.4402 (scene 1.4402, object 0.0000)  lr 1.19e-04  teacher entropy 0.635  102s
+  epoch  56/254  loss 1.44  scene_loss 1.44  object_loss 0  teacher_entropy 0.6352  1.7 min, checkpoint saved
+
+SSL epoch 57/254
+    step   100/578  loss 1.4524 (scene 1.4524, object 0.0000)  lr 1.19e-04  teacher entropy 0.621  18s
+    step   200/578  loss 1.4097 (scene 1.4097, object 0.0000)  lr 1.19e-04  teacher entropy 0.611  36s
+    step   300/578  loss 1.4172 (scene 1.4172, object 0.0000)  lr 1.19e-04  teacher entropy 0.620  54s
+    step   400/578  loss 1.4339 (scene 1.4339, object 0.0000)  lr 1.19e-04  teacher entropy 0.623  71s
+    step   500/578  loss 1.4432 (scene 1.4432, object 0.0000)  lr 1.19e-04  teacher entropy 0.628  89s
+    step   578/578  loss 1.4262 (scene 1.4262, object 0.0000)  lr 1.19e-04  teacher entropy 0.622  103s
+  epoch  57/254  loss 1.426  scene_loss 1.426  object_loss 0  teacher_entropy 0.6221  1.7 min, checkpoint saved
+
+SSL epoch 58/254
+    step   100/578  loss 1.4044 (scene 1.4044, object 0.0000)  lr 1.19e-04  teacher entropy 0.623  18s
+    step   200/578  loss 1.4333 (scene 1.4333, object 0.0000)  lr 1.19e-04  teacher entropy 0.621  36s
+    step   300/578  loss 1.4394 (scene 1.4394, object 0.0000)  lr 1.19e-04  teacher entropy 0.622  53s
+    step   400/578  loss 1.4370 (scene 1.4370, object 0.0000)  lr 1.19e-04  teacher entropy 0.623  71s
+    step   500/578  loss 1.4199 (scene 1.4199, object 0.0000)  lr 1.19e-04  teacher entropy 0.616  89s
+    step   578/578  loss 1.4155 (scene 1.4155, object 0.0000)  lr 1.19e-04  teacher entropy 0.617  102s
+  epoch  58/254  loss 1.416  scene_loss 1.416  object_loss 0  teacher_entropy 0.6173  1.7 min, checkpoint saved
+
+SSL epoch 59/254
+    step   100/578  loss 1.3174 (scene 1.3174, object 0.0000)  lr 1.19e-04  teacher entropy 0.590  18s
+    step   200/578  loss 1.3420 (scene 1.3420, object 0.0000)  lr 1.19e-04  teacher entropy 0.586  36s
+    step   300/578  loss 1.3647 (scene 1.3647, object 0.0000)  lr 1.19e-04  teacher entropy 0.597  54s
+    step   400/578  loss 1.3679 (scene 1.3679, object 0.0000)  lr 1.18e-04  teacher entropy 0.598  71s
+    step   500/578  loss 1.3903 (scene 1.3903, object 0.0000)  lr 1.18e-04  teacher entropy 0.602  89s
+    step   578/578  loss 1.3955 (scene 1.3955, object 0.0000)  lr 1.18e-04  teacher entropy 0.605  103s
+  epoch  59/254  loss 1.396  scene_loss 1.396  object_loss 0  teacher_entropy 0.6045  1.7 min, checkpoint saved
+
+SSL epoch 60/254
+    step   100/578  loss 1.4666 (scene 1.4666, object 0.0000)  lr 1.18e-04  teacher entropy 0.624  18s
+    step   200/578  loss 1.4382 (scene 1.4382, object 0.0000)  lr 1.18e-04  teacher entropy 0.616  36s
+    step   300/578  loss 1.4628 (scene 1.4628, object 0.0000)  lr 1.18e-04  teacher entropy 0.613  53s
+    step   400/578  loss 1.4774 (scene 1.4774, object 0.0000)  lr 1.18e-04  teacher entropy 0.609  71s
+    step   500/578  loss 1.4662 (scene 1.4662, object 0.0000)  lr 1.18e-04  teacher entropy 0.609  89s
+    step   578/578  loss 1.4520 (scene 1.4520, object 0.0000)  lr 1.18e-04  teacher entropy 0.604  102s
+  epoch  60/254  loss 1.452  scene_loss 1.452  object_loss 0  teacher_entropy 0.6042  1.7 min, checkpoint saved
+
+SSL epoch 61/254
+    step   100/578  loss 1.4024 (scene 1.4024, object 0.0000)  lr 1.18e-04  teacher entropy 0.605  18s
+    step   200/578  loss 1.4144 (scene 1.4144, object 0.0000)  lr 1.18e-04  teacher entropy 0.612  36s
+    step   300/578  loss 1.4109 (scene 1.4109, object 0.0000)  lr 1.18e-04  teacher entropy 0.610  53s
+    step   400/578  loss 1.4007 (scene 1.4007, object 0.0000)  lr 1.18e-04  teacher entropy 0.603  71s
+    step   500/578  loss 1.4099 (scene 1.4099, object 0.0000)  lr 1.18e-04  teacher entropy 0.602  89s
+    step   578/578  loss 1.4051 (scene 1.4051, object 0.0000)  lr 1.18e-04  teacher entropy 0.601  102s
+  epoch  61/254  loss 1.405  scene_loss 1.405  object_loss 0  teacher_entropy 0.6005  1.7 min, checkpoint saved
+
+SSL epoch 62/254
+    step   100/578  loss 1.3768 (scene 1.3768, object 0.0000)  lr 1.18e-04  teacher entropy 0.577  18s
+    step   200/578  loss 1.3876 (scene 1.3876, object 0.0000)  lr 1.17e-04  teacher entropy 0.594  36s
+    step   300/578  loss 1.3850 (scene 1.3850, object 0.0000)  lr 1.17e-04  teacher entropy 0.592  53s
+    step   400/578  loss 1.3752 (scene 1.3752, object 0.0000)  lr 1.17e-04  teacher entropy 0.586  71s
+    step   500/578  loss 1.3723 (scene 1.3723, object 0.0000)  lr 1.17e-04  teacher entropy 0.586  89s
+    step   578/578  loss 1.3735 (scene 1.3735, object 0.0000)  lr 1.17e-04  teacher entropy 0.588  103s
+  epoch  62/254  loss 1.373  scene_loss 1.373  object_loss 0  teacher_entropy 0.5878  1.7 min, checkpoint saved
+
+SSL epoch 63/254
+    step   100/578  loss 1.3921 (scene 1.3921, object 0.0000)  lr 1.17e-04  teacher entropy 0.601  18s
+    step   200/578  loss 1.3777 (scene 1.3777, object 0.0000)  lr 1.17e-04  teacher entropy 0.600  36s
+    step   300/578  loss 1.3731 (scene 1.3731, object 0.0000)  lr 1.17e-04  teacher entropy 0.596  53s
+    step   400/578  loss 1.3778 (scene 1.3778, object 0.0000)  lr 1.17e-04  teacher entropy 0.594  71s
+    step   500/578  loss 1.3811 (scene 1.3811, object 0.0000)  lr 1.17e-04  teacher entropy 0.592  89s
+    step   578/578  loss 1.3861 (scene 1.3861, object 0.0000)  lr 1.17e-04  teacher entropy 0.590  102s
+  epoch  63/254  loss 1.386  scene_loss 1.386  object_loss 0  teacher_entropy 0.5899  1.7 min, checkpoint saved
+
+SSL epoch 64/254
+    step   100/578  loss 1.3936 (scene 1.3936, object 0.0000)  lr 1.17e-04  teacher entropy 0.580  18s
+    step   200/578  loss 1.3805 (scene 1.3805, object 0.0000)  lr 1.17e-04  teacher entropy 0.571  36s
+    step   300/578  loss 1.3886 (scene 1.3886, object 0.0000)  lr 1.17e-04  teacher entropy 0.576  54s
+    step   400/578  loss 1.3989 (scene 1.3989, object 0.0000)  lr 1.16e-04  teacher entropy 0.576  71s
+    step   500/578  loss 1.3900 (scene 1.3900, object 0.0000)  lr 1.16e-04  teacher entropy 0.575  89s
+    step   578/578  loss 1.3878 (scene 1.3878, object 0.0000)  lr 1.16e-04  teacher entropy 0.573  103s
+  epoch  64/254  loss 1.388  scene_loss 1.388  object_loss 0  teacher_entropy 0.5731  1.7 min, checkpoint saved
+
+SSL epoch 65/254
+    step   100/578  loss 1.3601 (scene 1.3601, object 0.0000)  lr 1.16e-04  teacher entropy 0.556  18s
+    step   200/578  loss 1.3631 (scene 1.3631, object 0.0000)  lr 1.16e-04  teacher entropy 0.562  36s
+    step   300/578  loss 1.3777 (scene 1.3777, object 0.0000)  lr 1.16e-04  teacher entropy 0.569  54s
+    step   400/578  loss 1.3694 (scene 1.3694, object 0.0000)  lr 1.16e-04  teacher entropy 0.570  71s
+    step   500/578  loss 1.3715 (scene 1.3715, object 0.0000)  lr 1.16e-04  teacher entropy 0.570  89s
+    step   578/578  loss 1.3847 (scene 1.3847, object 0.0000)  lr 1.16e-04  teacher entropy 0.573  102s
+  epoch  65/254  loss 1.385  scene_loss 1.385  object_loss 0  teacher_entropy 0.5734  1.7 min, checkpoint saved
+
+SSL epoch 66/254
+    step   100/578  loss 1.3693 (scene 1.3693, object 0.0000)  lr 1.16e-04  teacher entropy 0.558  18s
+    step   200/578  loss 1.3678 (scene 1.3678, object 0.0000)  lr 1.16e-04  teacher entropy 0.570  36s
+    step   300/578  loss 1.3852 (scene 1.3852, object 0.0000)  lr 1.16e-04  teacher entropy 0.569  53s
+    step   400/578  loss 1.3826 (scene 1.3826, object 0.0000)  lr 1.16e-04  teacher entropy 0.569  71s
+    step   500/578  loss 1.3907 (scene 1.3907, object 0.0000)  lr 1.16e-04  teacher entropy 0.569  88s
+    step   578/578  loss 1.3822 (scene 1.3822, object 0.0000)  lr 1.15e-04  teacher entropy 0.566  102s
+  epoch  66/254  loss 1.382  scene_loss 1.382  object_loss 0  teacher_entropy 0.5656  1.7 min, checkpoint saved
+
+SSL epoch 67/254
+    step   100/578  loss 1.4298 (scene 1.4298, object 0.0000)  lr 1.15e-04  teacher entropy 0.563  18s
+    step   200/578  loss 1.3945 (scene 1.3945, object 0.0000)  lr 1.15e-04  teacher entropy 0.560  36s
+    step   300/578  loss 1.3878 (scene 1.3878, object 0.0000)  lr 1.15e-04  teacher entropy 0.563  53s
+    step   400/578  loss 1.3747 (scene 1.3747, object 0.0000)  lr 1.15e-04  teacher entropy 0.560  71s
+    step   500/578  loss 1.3768 (scene 1.3768, object 0.0000)  lr 1.15e-04  teacher entropy 0.559  89s
+    step   578/578  loss 1.3804 (scene 1.3804, object 0.0000)  lr 1.15e-04  teacher entropy 0.560  102s
+  epoch  67/254  loss 1.38  scene_loss 1.38  object_loss 0  teacher_entropy 0.5601  1.7 min, checkpoint saved
+
+SSL epoch 68/254
+    step   100/578  loss 1.4077 (scene 1.4077, object 0.0000)  lr 1.15e-04  teacher entropy 0.560  18s
+    step   200/578  loss 1.3728 (scene 1.3728, object 0.0000)  lr 1.15e-04  teacher entropy 0.556  36s
+    step   300/578  loss 1.3786 (scene 1.3786, object 0.0000)  lr 1.15e-04  teacher entropy 0.558  53s
+    step   400/578  loss 1.3748 (scene 1.3748, object 0.0000)  lr 1.15e-04  teacher entropy 0.559  71s
+    step   500/578  loss 1.3824 (scene 1.3824, object 0.0000)  lr 1.15e-04  teacher entropy 0.562  89s
+    step   578/578  loss 1.3812 (scene 1.3812, object 0.0000)  lr 1.15e-04  teacher entropy 0.563  102s
+  epoch  68/254  loss 1.381  scene_loss 1.381  object_loss 0  teacher_entropy 0.5627  1.7 min, checkpoint saved
+
+SSL epoch 69/254
+    step   100/578  loss 1.3538 (scene 1.3538, object 0.0000)  lr 1.14e-04  teacher entropy 0.547  18s
+    step   200/578  loss 1.3641 (scene 1.3641, object 0.0000)  lr 1.14e-04  teacher entropy 0.547  36s
+    step   300/578  loss 1.3543 (scene 1.3543, object 0.0000)  lr 1.14e-04  teacher entropy 0.543  54s
+    step   400/578  loss 1.3557 (scene 1.3557, object 0.0000)  lr 1.14e-04  teacher entropy 0.540  72s
+    step   500/578  loss 1.3668 (scene 1.3668, object 0.0000)  lr 1.14e-04  teacher entropy 0.545  89s
+    step   578/578  loss 1.3750 (scene 1.3750, object 0.0000)  lr 1.14e-04  teacher entropy 0.549  103s
+  epoch  69/254  loss 1.375  scene_loss 1.375  object_loss 0  teacher_entropy 0.549  1.7 min, checkpoint saved
+
+SSL epoch 70/254
+    step   100/578  loss 1.3667 (scene 1.3667, object 0.0000)  lr 1.14e-04  teacher entropy 0.546  18s
+    step   200/578  loss 1.3504 (scene 1.3504, object 0.0000)  lr 1.14e-04  teacher entropy 0.543  36s
+    step   300/578  loss 1.3564 (scene 1.3564, object 0.0000)  lr 1.14e-04  teacher entropy 0.547  54s
+    step   400/578  loss 1.3608 (scene 1.3608, object 0.0000)  lr 1.14e-04  teacher entropy 0.544  71s
+    step   500/578  loss 1.3686 (scene 1.3686, object 0.0000)  lr 1.14e-04  teacher entropy 0.547  89s
+    step   578/578  loss 1.3772 (scene 1.3772, object 0.0000)  lr 1.14e-04  teacher entropy 0.547  103s
+  epoch  70/254  loss 1.377  scene_loss 1.377  object_loss 0  teacher_entropy 0.5469  1.7 min, checkpoint saved
+
+SSL epoch 71/254
+    step   100/578  loss 1.2965 (scene 1.2965, object 0.0000)  lr 1.13e-04  teacher entropy 0.529  18s
+    step   200/578  loss 1.3480 (scene 1.3480, object 0.0000)  lr 1.13e-04  teacher entropy 0.540  36s
+    step   300/578  loss 1.3595 (scene 1.3595, object 0.0000)  lr 1.13e-04  teacher entropy 0.540  53s
+    step   400/578  loss 1.3566 (scene 1.3566, object 0.0000)  lr 1.13e-04  teacher entropy 0.537  71s
+    step   500/578  loss 1.3453 (scene 1.3453, object 0.0000)  lr 1.13e-04  teacher entropy 0.535  89s
+    step   578/578  loss 1.3434 (scene 1.3434, object 0.0000)  lr 1.13e-04  teacher entropy 0.535  102s
+  epoch  71/254  loss 1.343  scene_loss 1.343  object_loss 0  teacher_entropy 0.535  1.7 min, checkpoint saved
+
+SSL epoch 72/254
+    step   100/578  loss 1.3874 (scene 1.3874, object 0.0000)  lr 1.13e-04  teacher entropy 0.539  18s
+    step   200/578  loss 1.3716 (scene 1.3716, object 0.0000)  lr 1.13e-04  teacher entropy 0.543  36s
+    step   300/578  loss 1.3510 (scene 1.3510, object 0.0000)  lr 1.13e-04  teacher entropy 0.535  53s
+    step   400/578  loss 1.3418 (scene 1.3418, object 0.0000)  lr 1.13e-04  teacher entropy 0.534  71s
+    step   500/578  loss 1.3321 (scene 1.3321, object 0.0000)  lr 1.13e-04  teacher entropy 0.530  89s
+    step   578/578  loss 1.3285 (scene 1.3285, object 0.0000)  lr 1.13e-04  teacher entropy 0.530  102s
+  epoch  72/254  loss 1.329  scene_loss 1.329  object_loss 0  teacher_entropy 0.5302  1.7 min, checkpoint saved
+
+SSL epoch 73/254
+    step   100/578  loss 1.3671 (scene 1.3671, object 0.0000)  lr 1.12e-04  teacher entropy 0.540  18s
+    step   200/578  loss 1.3559 (scene 1.3559, object 0.0000)  lr 1.12e-04  teacher entropy 0.540  36s
+    step   300/578  loss 1.3519 (scene 1.3519, object 0.0000)  lr 1.12e-04  teacher entropy 0.538  54s
+    step   400/578  loss 1.3495 (scene 1.3495, object 0.0000)  lr 1.12e-04  teacher entropy 0.537  71s
+    step   500/578  loss 1.3566 (scene 1.3566, object 0.0000)  lr 1.12e-04  teacher entropy 0.538  89s
+    step   578/578  loss 1.3473 (scene 1.3473, object 0.0000)  lr 1.12e-04  teacher entropy 0.535  103s
+  epoch  73/254  loss 1.347  scene_loss 1.347  object_loss 0  teacher_entropy 0.5355  1.7 min, checkpoint saved
+
+SSL epoch 74/254
+    step   100/578  loss 1.3531 (scene 1.3531, object 0.0000)  lr 1.12e-04  teacher entropy 0.533  18s
+    step   200/578  loss 1.3940 (scene 1.3940, object 0.0000)  lr 1.12e-04  teacher entropy 0.529  36s
+    step   300/578  loss 1.3778 (scene 1.3778, object 0.0000)  lr 1.12e-04  teacher entropy 0.527  53s
+    step   400/578  loss 1.3618 (scene 1.3618, object 0.0000)  lr 1.12e-04  teacher entropy 0.529  71s
+    step   500/578  loss 1.3608 (scene 1.3608, object 0.0000)  lr 1.12e-04  teacher entropy 0.529  89s
+    step   578/578  loss 1.3452 (scene 1.3452, object 0.0000)  lr 1.12e-04  teacher entropy 0.525  102s
+  epoch  74/254  loss 1.345  scene_loss 1.345  object_loss 0  teacher_entropy 0.5246  1.7 min, checkpoint saved
+
+SSL epoch 75/254
+    step   100/578  loss 1.3176 (scene 1.3176, object 0.0000)  lr 1.11e-04  teacher entropy 0.513  18s
+    step   200/578  loss 1.3013 (scene 1.3013, object 0.0000)  lr 1.11e-04  teacher entropy 0.503  36s
+    step   300/578  loss 1.3240 (scene 1.3240, object 0.0000)  lr 1.11e-04  teacher entropy 0.517  54s
+    step   400/578  loss 1.3240 (scene 1.3240, object 0.0000)  lr 1.11e-04  teacher entropy 0.518  71s
+    step   500/578  loss 1.3257 (scene 1.3257, object 0.0000)  lr 1.11e-04  teacher entropy 0.523  89s
+    step   578/578  loss 1.3302 (scene 1.3302, object 0.0000)  lr 1.11e-04  teacher entropy 0.522  103s
+  epoch  75/254  loss 1.33  scene_loss 1.33  object_loss 0  teacher_entropy 0.5224  1.7 min, checkpoint saved
+
+SSL epoch 76/254
+    step   100/578  loss 1.3413 (scene 1.3413, object 0.0000)  lr 1.11e-04  teacher entropy 0.516  18s
+    step   200/578  loss 1.3452 (scene 1.3452, object 0.0000)  lr 1.11e-04  teacher entropy 0.527  36s
+    step   300/578  loss 1.3309 (scene 1.3309, object 0.0000)  lr 1.11e-04  teacher entropy 0.520  53s
+    step   400/578  loss 1.3308 (scene 1.3308, object 0.0000)  lr 1.11e-04  teacher entropy 0.520  71s
+    step   500/578  loss 1.3305 (scene 1.3305, object 0.0000)  lr 1.11e-04  teacher entropy 0.520  89s
+    step   578/578  loss 1.3185 (scene 1.3185, object 0.0000)  lr 1.10e-04  teacher entropy 0.514  103s
+  epoch  76/254  loss 1.318  scene_loss 1.318  object_loss 0  teacher_entropy 0.5138  1.7 min, checkpoint saved
+
+SSL epoch 77/254
+    step   100/578  loss 1.2851 (scene 1.2851, object 0.0000)  lr 1.10e-04  teacher entropy 0.501  18s
+    step   200/578  loss 1.2759 (scene 1.2759, object 0.0000)  lr 1.10e-04  teacher entropy 0.502  36s
+    step   300/578  loss 1.3085 (scene 1.3085, object 0.0000)  lr 1.10e-04  teacher entropy 0.505  54s
+    step   400/578  loss 1.3018 (scene 1.3018, object 0.0000)  lr 1.10e-04  teacher entropy 0.504  71s
+    step   500/578  loss 1.3040 (scene 1.3040, object 0.0000)  lr 1.10e-04  teacher entropy 0.507  89s
+    step   578/578  loss 1.3144 (scene 1.3144, object 0.0000)  lr 1.10e-04  teacher entropy 0.511  103s
+  epoch  77/254  loss 1.314  scene_loss 1.314  object_loss 0  teacher_entropy 0.5106  1.7 min, checkpoint saved
+
+SSL epoch 78/254
+    step   100/578  loss 1.3305 (scene 1.3305, object 0.0000)  lr 1.10e-04  teacher entropy 0.541  18s
+    step   200/578  loss 1.3165 (scene 1.3165, object 0.0000)  lr 1.10e-04  teacher entropy 0.526  36s
+    step   300/578  loss 1.3279 (scene 1.3279, object 0.0000)  lr 1.10e-04  teacher entropy 0.520  53s
+    step   400/578  loss 1.3348 (scene 1.3348, object 0.0000)  lr 1.09e-04  teacher entropy 0.519  71s
+    step   500/578  loss 1.3366 (scene 1.3366, object 0.0000)  lr 1.09e-04  teacher entropy 0.515  89s
+    step   578/578  loss 1.3346 (scene 1.3346, object 0.0000)  lr 1.09e-04  teacher entropy 0.513  102s
+  epoch  78/254  loss 1.335  scene_loss 1.335  object_loss 0  teacher_entropy 0.5134  1.7 min, checkpoint saved
+
+SSL epoch 79/254
+    step   100/578  loss 1.3395 (scene 1.3395, object 0.0000)  lr 1.09e-04  teacher entropy 0.504  18s
+    step   200/578  loss 1.3233 (scene 1.3233, object 0.0000)  lr 1.09e-04  teacher entropy 0.501  36s
+    step   300/578  loss 1.3099 (scene 1.3099, object 0.0000)  lr 1.09e-04  teacher entropy 0.498  53s
+    step   400/578  loss 1.3322 (scene 1.3322, object 0.0000)  lr 1.09e-04  teacher entropy 0.504  71s
+    step   500/578  loss 1.3218 (scene 1.3218, object 0.0000)  lr 1.09e-04  teacher entropy 0.502  89s
+    step   578/578  loss 1.3150 (scene 1.3150, object 0.0000)  lr 1.09e-04  teacher entropy 0.500  102s
+  epoch  79/254  loss 1.315  scene_loss 1.315  object_loss 0  teacher_entropy 0.4997  1.7 min, checkpoint saved
+
+SSL epoch 80/254
+    step   100/578  loss 1.2795 (scene 1.2795, object 0.0000)  lr 1.09e-04  teacher entropy 0.499  18s
+    step   200/578  loss 1.2939 (scene 1.2939, object 0.0000)  lr 1.09e-04  teacher entropy 0.499  36s
+    step   300/578  loss 1.2979 (scene 1.2979, object 0.0000)  lr 1.08e-04  teacher entropy 0.499  54s
+    step   400/578  loss 1.2892 (scene 1.2892, object 0.0000)  lr 1.08e-04  teacher entropy 0.495  71s
+    step   500/578  loss 1.2951 (scene 1.2951, object 0.0000)  lr 1.08e-04  teacher entropy 0.495  89s
+    step   578/578  loss 1.3004 (scene 1.3004, object 0.0000)  lr 1.08e-04  teacher entropy 0.494  103s
+  epoch  80/254  loss 1.3  scene_loss 1.3  object_loss 0  teacher_entropy 0.4936  1.7 min, checkpoint saved
+
+SSL epoch 81/254
+    step   100/578  loss 1.2771 (scene 1.2771, object 0.0000)  lr 1.08e-04  teacher entropy 0.486  18s
+    step   200/578  loss 1.2889 (scene 1.2889, object 0.0000)  lr 1.08e-04  teacher entropy 0.490  36s
+    step   300/578  loss 1.2996 (scene 1.2996, object 0.0000)  lr 1.08e-04  teacher entropy 0.491  54s
+    step   400/578  loss 1.3152 (scene 1.3152, object 0.0000)  lr 1.08e-04  teacher entropy 0.495  71s
+    step   500/578  loss 1.3073 (scene 1.3073, object 0.0000)  lr 1.08e-04  teacher entropy 0.493  89s
+    step   578/578  loss 1.3132 (scene 1.3132, object 0.0000)  lr 1.08e-04  teacher entropy 0.498  103s
+  epoch  81/254  loss 1.313  scene_loss 1.313  object_loss 0  teacher_entropy 0.498  1.7 min, checkpoint saved
+
+SSL epoch 82/254
+    step   100/578  loss 1.2512 (scene 1.2512, object 0.0000)  lr 1.07e-04  teacher entropy 0.469  18s
+    step   200/578  loss 1.2769 (scene 1.2769, object 0.0000)  lr 1.07e-04  teacher entropy 0.488  36s
+    step   300/578  loss 1.2882 (scene 1.2882, object 0.0000)  lr 1.07e-04  teacher entropy 0.481  54s
+    step   400/578  loss 1.3040 (scene 1.3040, object 0.0000)  lr 1.07e-04  teacher entropy 0.486  71s
+    step   500/578  loss 1.2941 (scene 1.2941, object 0.0000)  lr 1.07e-04  teacher entropy 0.484  89s
+    step   578/578  loss 1.2874 (scene 1.2874, object 0.0000)  lr 1.07e-04  teacher entropy 0.484  103s
+  epoch  82/254  loss 1.287  scene_loss 1.287  object_loss 0  teacher_entropy 0.4835  1.7 min, checkpoint saved
+
+SSL epoch 83/254
+    step   100/578  loss 1.2883 (scene 1.2883, object 0.0000)  lr 1.07e-04  teacher entropy 0.499  18s
+    step   200/578  loss 1.2553 (scene 1.2553, object 0.0000)  lr 1.07e-04  teacher entropy 0.491  36s
+    step   300/578  loss 1.2706 (scene 1.2706, object 0.0000)  lr 1.07e-04  teacher entropy 0.491  53s
+    step   400/578  loss 1.2715 (scene 1.2715, object 0.0000)  lr 1.07e-04  teacher entropy 0.491  71s
+    step   500/578  loss 1.2823 (scene 1.2823, object 0.0000)  lr 1.06e-04  teacher entropy 0.493  89s
+    step   578/578  loss 1.2803 (scene 1.2803, object 0.0000)  lr 1.06e-04  teacher entropy 0.492  102s
+  epoch  83/254  loss 1.28  scene_loss 1.28  object_loss 0  teacher_entropy 0.4922  1.7 min, checkpoint saved
+
+SSL epoch 84/254
+    step   100/578  loss 1.2604 (scene 1.2604, object 0.0000)  lr 1.06e-04  teacher entropy 0.473  18s
+    step   200/578  loss 1.2632 (scene 1.2632, object 0.0000)  lr 1.06e-04  teacher entropy 0.466  36s
+    step   300/578  loss 1.2814 (scene 1.2814, object 0.0000)  lr 1.06e-04  teacher entropy 0.476  53s
+    step   400/578  loss 1.3079 (scene 1.3079, object 0.0000)  lr 1.06e-04  teacher entropy 0.483  71s
+    step   500/578  loss 1.3169 (scene 1.3169, object 0.0000)  lr 1.06e-04  teacher entropy 0.483  88s
+    step   578/578  loss 1.3144 (scene 1.3144, object 0.0000)  lr 1.06e-04  teacher entropy 0.484  102s
+  epoch  84/254  loss 1.314  scene_loss 1.314  object_loss 0  teacher_entropy 0.4841  1.7 min, checkpoint saved
+
+SSL epoch 85/254
+    step   100/578  loss 1.2954 (scene 1.2954, object 0.0000)  lr 1.06e-04  teacher entropy 0.482  18s
+    step   200/578  loss 1.2879 (scene 1.2879, object 0.0000)  lr 1.06e-04  teacher entropy 0.472  36s
+    step   300/578  loss 1.2876 (scene 1.2876, object 0.0000)  lr 1.05e-04  teacher entropy 0.473  54s
+    step   400/578  loss 1.2866 (scene 1.2866, object 0.0000)  lr 1.05e-04  teacher entropy 0.476  71s
+    step   500/578  loss 1.2872 (scene 1.2872, object 0.0000)  lr 1.05e-04  teacher entropy 0.478  89s
+    step   578/578  loss 1.2854 (scene 1.2854, object 0.0000)  lr 1.05e-04  teacher entropy 0.480  103s
+  epoch  85/254  loss 1.285  scene_loss 1.285  object_loss 0  teacher_entropy 0.4798  1.7 min, checkpoint saved
+
+SSL epoch 86/254
+    step   100/578  loss 1.2564 (scene 1.2564, object 0.0000)  lr 1.05e-04  teacher entropy 0.461  18s
+    step   200/578  loss 1.2560 (scene 1.2560, object 0.0000)  lr 1.05e-04  teacher entropy 0.468  36s
+    step   300/578  loss 1.2693 (scene 1.2693, object 0.0000)  lr 1.05e-04  teacher entropy 0.476  53s
+    step   400/578  loss 1.2617 (scene 1.2617, object 0.0000)  lr 1.05e-04  teacher entropy 0.472  71s
+    step   500/578  loss 1.2587 (scene 1.2587, object 0.0000)  lr 1.05e-04  teacher entropy 0.473  88s
+    step   578/578  loss 1.2638 (scene 1.2638, object 0.0000)  lr 1.05e-04  teacher entropy 0.473  102s
+  epoch  86/254  loss 1.264  scene_loss 1.264  object_loss 0  teacher_entropy 0.4729  1.7 min, checkpoint saved
+
+SSL epoch 87/254
+    step   100/578  loss 1.3843 (scene 1.3843, object 0.0000)  lr 1.04e-04  teacher entropy 0.489  18s
+    step   200/578  loss 1.3345 (scene 1.3345, object 0.0000)  lr 1.04e-04  teacher entropy 0.482  36s
+    step   300/578  loss 1.3390 (scene 1.3390, object 0.0000)  lr 1.04e-04  teacher entropy 0.494  54s
+    step   400/578  loss 1.3266 (scene 1.3266, object 0.0000)  lr 1.04e-04  teacher entropy 0.489  71s
+    step   500/578  loss 1.3147 (scene 1.3147, object 0.0000)  lr 1.04e-04  teacher entropy 0.485  89s
+    step   578/578  loss 1.3109 (scene 1.3109, object 0.0000)  lr 1.04e-04  teacher entropy 0.485  103s
+  epoch  87/254  loss 1.311  scene_loss 1.311  object_loss 0  teacher_entropy 0.485  1.7 min, checkpoint saved
+
+SSL epoch 88/254
+    step   100/578  loss 1.2156 (scene 1.2156, object 0.0000)  lr 1.04e-04  teacher entropy 0.453  18s
+    step   200/578  loss 1.2753 (scene 1.2753, object 0.0000)  lr 1.04e-04  teacher entropy 0.478  36s
+    step   300/578  loss 1.2716 (scene 1.2716, object 0.0000)  lr 1.04e-04  teacher entropy 0.474  54s
+    step   400/578  loss 1.2642 (scene 1.2642, object 0.0000)  lr 1.03e-04  teacher entropy 0.469  71s
+    step   500/578  loss 1.2577 (scene 1.2577, object 0.0000)  lr 1.03e-04  teacher entropy 0.467  89s
+    step   578/578  loss 1.2664 (scene 1.2664, object 0.0000)  lr 1.03e-04  teacher entropy 0.467  103s
+  epoch  88/254  loss 1.266  scene_loss 1.266  object_loss 0  teacher_entropy 0.4666  1.7 min, checkpoint saved
+
+SSL epoch 89/254
+    step   100/578  loss 1.2556 (scene 1.2556, object 0.0000)  lr 1.03e-04  teacher entropy 0.476  18s
+    step   200/578  loss 1.2628 (scene 1.2628, object 0.0000)  lr 1.03e-04  teacher entropy 0.466  36s
+    step   300/578  loss 1.2584 (scene 1.2584, object 0.0000)  lr 1.03e-04  teacher entropy 0.465  53s
+    step   400/578  loss 1.2537 (scene 1.2537, object 0.0000)  lr 1.03e-04  teacher entropy 0.467  71s
+    step   500/578  loss 1.2650 (scene 1.2650, object 0.0000)  lr 1.03e-04  teacher entropy 0.472  88s
+    step   578/578  loss 1.2741 (scene 1.2741, object 0.0000)  lr 1.03e-04  teacher entropy 0.473  102s
+  epoch  89/254  loss 1.274  scene_loss 1.274  object_loss 0  teacher_entropy 0.473  1.7 min, checkpoint saved
+
+SSL epoch 90/254
+    step   100/578  loss 1.2603 (scene 1.2603, object 0.0000)  lr 1.02e-04  teacher entropy 0.473  18s
+    step   200/578  loss 1.2351 (scene 1.2351, object 0.0000)  lr 1.02e-04  teacher entropy 0.462  36s
+    step   300/578  loss 1.2302 (scene 1.2302, object 0.0000)  lr 1.02e-04  teacher entropy 0.453  53s
+    step   400/578  loss 1.2432 (scene 1.2432, object 0.0000)  lr 1.02e-04  teacher entropy 0.459  71s
+    step   500/578  loss 1.2626 (scene 1.2626, object 0.0000)  lr 1.02e-04  teacher entropy 0.463  89s
+    step   578/578  loss 1.2573 (scene 1.2573, object 0.0000)  lr 1.02e-04  teacher entropy 0.461  102s
+  epoch  90/254  loss 1.257  scene_loss 1.257  object_loss 0  teacher_entropy 0.4606  1.7 min, checkpoint saved
+
+SSL epoch 91/254
+    step   100/578  loss 1.2871 (scene 1.2871, object 0.0000)  lr 1.02e-04  teacher entropy 0.463  18s
+    step   200/578  loss 1.2876 (scene 1.2876, object 0.0000)  lr 1.02e-04  teacher entropy 0.464  36s
+    step   300/578  loss 1.3120 (scene 1.3120, object 0.0000)  lr 1.02e-04  teacher entropy 0.471  54s
+    step   400/578  loss 1.2909 (scene 1.2909, object 0.0000)  lr 1.01e-04  teacher entropy 0.467  71s
+    step   500/578  loss 1.2820 (scene 1.2820, object 0.0000)  lr 1.01e-04  teacher entropy 0.465  89s
+    step   578/578  loss 1.2813 (scene 1.2813, object 0.0000)  lr 1.01e-04  teacher entropy 0.467  103s
+  epoch  91/254  loss 1.281  scene_loss 1.281  object_loss 0  teacher_entropy 0.4674  1.7 min, checkpoint saved
+
+SSL epoch 92/254
+    step   100/578  loss 1.2049 (scene 1.2049, object 0.0000)  lr 1.01e-04  teacher entropy 0.457  18s
+    step   200/578  loss 1.2430 (scene 1.2430, object 0.0000)  lr 1.01e-04  teacher entropy 0.457  36s
+    step   300/578  loss 1.2336 (scene 1.2336, object 0.0000)  lr 1.01e-04  teacher entropy 0.450  53s
+    step   400/578  loss 1.2466 (scene 1.2466, object 0.0000)  lr 1.01e-04  teacher entropy 0.457  71s
+    step   500/578  loss 1.2517 (scene 1.2517, object 0.0000)  lr 1.01e-04  teacher entropy 0.459  89s
+    step   578/578  loss 1.2572 (scene 1.2572, object 0.0000)  lr 1.01e-04  teacher entropy 0.460  102s
+  epoch  92/254  loss 1.257  scene_loss 1.257  object_loss 0  teacher_entropy 0.4601  1.7 min, checkpoint saved
+
+SSL epoch 93/254
+    step   100/578  loss 1.2876 (scene 1.2876, object 0.0000)  lr 1.00e-04  teacher entropy 0.483  18s
+    step   200/578  loss 1.2646 (scene 1.2646, object 0.0000)  lr 1.00e-04  teacher entropy 0.475  36s
+    step   300/578  loss 1.2515 (scene 1.2515, object 0.0000)  lr 1.00e-04  teacher entropy 0.467  54s
+    step   400/578  loss 1.2579 (scene 1.2579, object 0.0000)  lr 1.00e-04  teacher entropy 0.464  71s
+    step   500/578  loss 1.2617 (scene 1.2617, object 0.0000)  lr 1.00e-04  teacher entropy 0.466  89s
+    step   578/578  loss 1.2590 (scene 1.2590, object 0.0000)  lr 9.99e-05  teacher entropy 0.462  103s
+  epoch  93/254  loss 1.259  scene_loss 1.259  object_loss 0  teacher_entropy 0.4623  1.7 min, checkpoint saved
+
+SSL epoch 94/254
+    step   100/578  loss 1.2460 (scene 1.2460, object 0.0000)  lr 9.98e-05  teacher entropy 0.456  18s
+    step   200/578  loss 1.2290 (scene 1.2290, object 0.0000)  lr 9.97e-05  teacher entropy 0.446  36s
+    step   300/578  loss 1.2240 (scene 1.2240, object 0.0000)  lr 9.96e-05  teacher entropy 0.447  54s
+    step   400/578  loss 1.2236 (scene 1.2236, object 0.0000)  lr 9.94e-05  teacher entropy 0.448  71s
+    step   500/578  loss 1.2352 (scene 1.2352, object 0.0000)  lr 9.93e-05  teacher entropy 0.456  89s
+    step   578/578  loss 1.2401 (scene 1.2401, object 0.0000)  lr 9.92e-05  teacher entropy 0.456  103s
+  epoch  94/254  loss 1.24  scene_loss 1.24  object_loss 0  teacher_entropy 0.4558  1.7 min, checkpoint saved
+
+SSL epoch 95/254
+    step   100/578  loss 1.2516 (scene 1.2516, object 0.0000)  lr 9.91e-05  teacher entropy 0.453  18s
+    step   200/578  loss 1.2417 (scene 1.2417, object 0.0000)  lr 9.90e-05  teacher entropy 0.442  36s
+    step   300/578  loss 1.2239 (scene 1.2239, object 0.0000)  lr 9.89e-05  teacher entropy 0.440  54s
+    step   400/578  loss 1.2370 (scene 1.2370, object 0.0000)  lr 9.88e-05  teacher entropy 0.442  72s
+    step   500/578  loss 1.2460 (scene 1.2460, object 0.0000)  lr 9.86e-05  teacher entropy 0.446  89s
+    step   578/578  loss 1.2460 (scene 1.2460, object 0.0000)  lr 9.85e-05  teacher entropy 0.448  103s
+  epoch  95/254  loss 1.246  scene_loss 1.246  object_loss 0  teacher_entropy 0.448  1.7 min, checkpoint saved
+
+SSL epoch 96/254
+    step   100/578  loss 1.2070 (scene 1.2070, object 0.0000)  lr 9.84e-05  teacher entropy 0.441  18s
+    step   200/578  loss 1.2115 (scene 1.2115, object 0.0000)  lr 9.83e-05  teacher entropy 0.438  36s
+    step   300/578  loss 1.2142 (scene 1.2142, object 0.0000)  lr 9.82e-05  teacher entropy 0.440  54s
+    step   400/578  loss 1.2324 (scene 1.2324, object 0.0000)  lr 9.81e-05  teacher entropy 0.446  71s
+    step   500/578  loss 1.2420 (scene 1.2420, object 0.0000)  lr 9.79e-05  teacher entropy 0.453  89s
+    step   578/578  loss 1.2489 (scene 1.2489, object 0.0000)  lr 9.78e-05  teacher entropy 0.454  103s
+  epoch  96/254  loss 1.249  scene_loss 1.249  object_loss 0  teacher_entropy 0.4539  1.7 min, checkpoint saved
+
+SSL epoch 97/254
+    step   100/578  loss 1.2829 (scene 1.2829, object 0.0000)  lr 9.77e-05  teacher entropy 0.467  18s
+    step   200/578  loss 1.2579 (scene 1.2579, object 0.0000)  lr 9.76e-05  teacher entropy 0.456  36s
+    step   300/578  loss 1.2559 (scene 1.2559, object 0.0000)  lr 9.75e-05  teacher entropy 0.459  54s
+    step   400/578  loss 1.2454 (scene 1.2454, object 0.0000)  lr 9.74e-05  teacher entropy 0.455  71s
+    step   500/578  loss 1.2379 (scene 1.2379, object 0.0000)  lr 9.72e-05  teacher entropy 0.451  89s
+    step   578/578  loss 1.2435 (scene 1.2435, object 0.0000)  lr 9.71e-05  teacher entropy 0.452  103s
+  epoch  97/254  loss 1.244  scene_loss 1.244  object_loss 0  teacher_entropy 0.4523  1.7 min, checkpoint saved
+
+SSL epoch 98/254
+    step   100/578  loss 1.2038 (scene 1.2038, object 0.0000)  lr 9.70e-05  teacher entropy 0.426  18s
+    step   200/578  loss 1.2108 (scene 1.2108, object 0.0000)  lr 9.69e-05  teacher entropy 0.429  36s
+    step   300/578  loss 1.2073 (scene 1.2073, object 0.0000)  lr 9.68e-05  teacher entropy 0.430  54s
+    step   400/578  loss 1.2290 (scene 1.2290, object 0.0000)  lr 9.66e-05  teacher entropy 0.439  71s
+    step   500/578  loss 1.2165 (scene 1.2165, object 0.0000)  lr 9.65e-05  teacher entropy 0.435  89s
+    step   578/578  loss 1.2183 (scene 1.2183, object 0.0000)  lr 9.64e-05  teacher entropy 0.438  103s
+  epoch  98/254  loss 1.218  scene_loss 1.218  object_loss 0  teacher_entropy 0.4381  1.7 min, checkpoint saved
+
+SSL epoch 99/254
+    step   100/578  loss 1.2551 (scene 1.2551, object 0.0000)  lr 9.63e-05  teacher entropy 0.454  18s
+    step   200/578  loss 1.2286 (scene 1.2286, object 0.0000)  lr 9.62e-05  teacher entropy 0.447  36s
+    step   300/578  loss 1.2252 (scene 1.2252, object 0.0000)  lr 9.61e-05  teacher entropy 0.444  53s
+    step   400/578  loss 1.2306 (scene 1.2306, object 0.0000)  lr 9.59e-05  teacher entropy 0.443  71s
+    step   500/578  loss 1.2177 (scene 1.2177, object 0.0000)  lr 9.58e-05  teacher entropy 0.438  89s
+    step   578/578  loss 1.2233 (scene 1.2233, object 0.0000)  lr 9.57e-05  teacher entropy 0.440  102s
+  epoch  99/254  loss 1.223  scene_loss 1.223  object_loss 0  teacher_entropy 0.4401  1.7 min, checkpoint saved
+
+SSL epoch 100/254
+    step   100/578  loss 1.2719 (scene 1.2719, object 0.0000)  lr 9.56e-05  teacher entropy 0.439  18s
+    step   200/578  loss 1.2461 (scene 1.2461, object 0.0000)  lr 9.55e-05  teacher entropy 0.437  36s
+    step   300/578  loss 1.2378 (scene 1.2378, object 0.0000)  lr 9.53e-05  teacher entropy 0.435  53s
+    step   400/578  loss 1.2256 (scene 1.2256, object 0.0000)  lr 9.52e-05  teacher entropy 0.429  71s
+    step   500/578  loss 1.2295 (scene 1.2295, object 0.0000)  lr 9.51e-05  teacher entropy 0.433  89s
+    step   578/578  loss 1.2279 (scene 1.2279, object 0.0000)  lr 9.50e-05  teacher entropy 0.433  103s
+  epoch 100/254  loss 1.228  scene_loss 1.228  object_loss 0  teacher_entropy 0.4325  1.7 min, checkpoint saved
+
+SSL epoch 101/254
+    step   100/578  loss 1.2557 (scene 1.2557, object 0.0000)  lr 9.49e-05  teacher entropy 0.442  18s
+    step   200/578  loss 1.2701 (scene 1.2701, object 0.0000)  lr 9.47e-05  teacher entropy 0.441  36s
+    step   300/578  loss 1.2513 (scene 1.2513, object 0.0000)  lr 9.46e-05  teacher entropy 0.435  53s
+    step   400/578  loss 1.2296 (scene 1.2296, object 0.0000)  lr 9.45e-05  teacher entropy 0.428  71s
+    step   500/578  loss 1.2383 (scene 1.2383, object 0.0000)  lr 9.43e-05  teacher entropy 0.434  89s
+    step   578/578  loss 1.2378 (scene 1.2378, object 0.0000)  lr 9.42e-05  teacher entropy 0.435  102s
+  epoch 101/254  loss 1.238  scene_loss 1.238  object_loss 0  teacher_entropy 0.4354  1.7 min, checkpoint saved
+
+SSL epoch 102/254
+    step   100/578  loss 1.2689 (scene 1.2689, object 0.0000)  lr 9.41e-05  teacher entropy 0.440  18s
+    step   200/578  loss 1.2346 (scene 1.2346, object 0.0000)  lr 9.40e-05  teacher entropy 0.436  36s
+    step   300/578  loss 1.2289 (scene 1.2289, object 0.0000)  lr 9.39e-05  teacher entropy 0.437  54s
+    step   400/578  loss 1.2318 (scene 1.2318, object 0.0000)  lr 9.37e-05  teacher entropy 0.439  71s
+    step   500/578  loss 1.2255 (scene 1.2255, object 0.0000)  lr 9.36e-05  teacher entropy 0.437  89s
+    step   578/578  loss 1.2150 (scene 1.2150, object 0.0000)  lr 9.35e-05  teacher entropy 0.434  103s
+  epoch 102/254  loss 1.215  scene_loss 1.215  object_loss 0  teacher_entropy 0.4338  1.7 min, checkpoint saved
+
+SSL epoch 103/254
+    step   100/578  loss 1.1944 (scene 1.1944, object 0.0000)  lr 9.34e-05  teacher entropy 0.444  18s
+    step   200/578  loss 1.2167 (scene 1.2167, object 0.0000)  lr 9.33e-05  teacher entropy 0.445  36s
+    step   300/578  loss 1.2156 (scene 1.2156, object 0.0000)  lr 9.31e-05  teacher entropy 0.434  53s
+    step   400/578  loss 1.2175 (scene 1.2175, object 0.0000)  lr 9.30e-05  teacher entropy 0.433  71s
+    step   500/578  loss 1.2284 (scene 1.2284, object 0.0000)  lr 9.29e-05  teacher entropy 0.436  89s
+    step   578/578  loss 1.2266 (scene 1.2266, object 0.0000)  lr 9.28e-05  teacher entropy 0.436  103s
+  epoch 103/254  loss 1.227  scene_loss 1.227  object_loss 0  teacher_entropy 0.4361  1.7 min, checkpoint saved
+
+SSL epoch 104/254
+    step   100/578  loss 1.2468 (scene 1.2468, object 0.0000)  lr 9.26e-05  teacher entropy 0.437  18s
+    step   200/578  loss 1.2326 (scene 1.2326, object 0.0000)  lr 9.25e-05  teacher entropy 0.428  36s
+    step   300/578  loss 1.2533 (scene 1.2533, object 0.0000)  lr 9.24e-05  teacher entropy 0.424  54s
+    step   400/578  loss 1.2357 (scene 1.2357, object 0.0000)  lr 9.22e-05  teacher entropy 0.423  71s
+    step   500/578  loss 1.2291 (scene 1.2291, object 0.0000)  lr 9.21e-05  teacher entropy 0.424  89s
+    step   578/578  loss 1.2218 (scene 1.2218, object 0.0000)  lr 9.20e-05  teacher entropy 0.423  103s
+  epoch 104/254  loss 1.222  scene_loss 1.222  object_loss 0  teacher_entropy 0.4235  1.7 min, checkpoint saved
+
+SSL epoch 105/254
+    step   100/578  loss 1.1642 (scene 1.1642, object 0.0000)  lr 9.19e-05  teacher entropy 0.422  18s
+    step   200/578  loss 1.2161 (scene 1.2161, object 0.0000)  lr 9.18e-05  teacher entropy 0.436  36s
+    step   300/578  loss 1.2193 (scene 1.2193, object 0.0000)  lr 9.16e-05  teacher entropy 0.428  53s
+    step   400/578  loss 1.2144 (scene 1.2144, object 0.0000)  lr 9.15e-05  teacher entropy 0.428  71s
+    step   500/578  loss 1.2244 (scene 1.2244, object 0.0000)  lr 9.14e-05  teacher entropy 0.426  89s
+    step   578/578  loss 1.2218 (scene 1.2218, object 0.0000)  lr 9.13e-05  teacher entropy 0.427  102s
+  epoch 105/254  loss 1.222  scene_loss 1.222  object_loss 0  teacher_entropy 0.4266  1.7 min, checkpoint saved
+
+SSL epoch 106/254
+    step   100/578  loss 1.1979 (scene 1.1979, object 0.0000)  lr 9.11e-05  teacher entropy 0.399  18s
+    step   200/578  loss 1.2119 (scene 1.2119, object 0.0000)  lr 9.10e-05  teacher entropy 0.418  36s
+    step   300/578  loss 1.1891 (scene 1.1891, object 0.0000)  lr 9.09e-05  teacher entropy 0.417  54s
+    step   400/578  loss 1.1901 (scene 1.1901, object 0.0000)  lr 9.07e-05  teacher entropy 0.421  71s
+    step   500/578  loss 1.1974 (scene 1.1974, object 0.0000)  lr 9.06e-05  teacher entropy 0.421  89s
+    step   578/578  loss 1.1960 (scene 1.1960, object 0.0000)  lr 9.05e-05  teacher entropy 0.421  103s
+  epoch 106/254  loss 1.196  scene_loss 1.196  object_loss 0  teacher_entropy 0.421  1.7 min, checkpoint saved
+
+SSL epoch 107/254
+    step   100/578  loss 1.2063 (scene 1.2063, object 0.0000)  lr 9.04e-05  teacher entropy 0.421  18s
+    step   200/578  loss 1.2053 (scene 1.2053, object 0.0000)  lr 9.02e-05  teacher entropy 0.422  36s
+    step   300/578  loss 1.2181 (scene 1.2181, object 0.0000)  lr 9.01e-05  teacher entropy 0.425  53s
+    step   400/578  loss 1.2067 (scene 1.2067, object 0.0000)  lr 9.00e-05  teacher entropy 0.422  71s
+    step   500/578  loss 1.2099 (scene 1.2099, object 0.0000)  lr 8.98e-05  teacher entropy 0.422  89s
+    step   578/578  loss 1.2142 (scene 1.2142, object 0.0000)  lr 8.97e-05  teacher entropy 0.424  102s
+  epoch 107/254  loss 1.214  scene_loss 1.214  object_loss 0  teacher_entropy 0.4241  1.7 min, checkpoint saved
+
+SSL epoch 108/254
+    step   100/578  loss 1.2100 (scene 1.2100, object 0.0000)  lr 8.96e-05  teacher entropy 0.422  18s
+    step   200/578  loss 1.2425 (scene 1.2425, object 0.0000)  lr 8.95e-05  teacher entropy 0.429  36s
+    step   300/578  loss 1.2169 (scene 1.2169, object 0.0000)  lr 8.93e-05  teacher entropy 0.421  54s
+    step   400/578  loss 1.2189 (scene 1.2189, object 0.0000)  lr 8.92e-05  teacher entropy 0.418  71s
+    step   500/578  loss 1.2207 (scene 1.2207, object 0.0000)  lr 8.91e-05  teacher entropy 0.421  89s
+    step   578/578  loss 1.2186 (scene 1.2186, object 0.0000)  lr 8.90e-05  teacher entropy 0.420  103s
+  epoch 108/254  loss 1.219  scene_loss 1.219  object_loss 0  teacher_entropy 0.4202  1.7 min, checkpoint saved
+
+SSL epoch 109/254
+    step   100/578  loss 1.1016 (scene 1.1016, object 0.0000)  lr 8.88e-05  teacher entropy 0.376  18s
+    step   200/578  loss 1.1597 (scene 1.1597, object 0.0000)  lr 8.87e-05  teacher entropy 0.411  36s
+    step   300/578  loss 1.1671 (scene 1.1671, object 0.0000)  lr 8.86e-05  teacher entropy 0.407  54s
+    step   400/578  loss 1.1777 (scene 1.1777, object 0.0000)  lr 8.84e-05  teacher entropy 0.409  71s
+    step   500/578  loss 1.1791 (scene 1.1791, object 0.0000)  lr 8.83e-05  teacher entropy 0.411  89s
+    step   578/578  loss 1.1785 (scene 1.1785, object 0.0000)  lr 8.82e-05  teacher entropy 0.412  103s
+  epoch 109/254  loss 1.178  scene_loss 1.178  object_loss 0  teacher_entropy 0.4119  1.7 min, checkpoint saved
+
+SSL epoch 110/254
+    step   100/578  loss 1.1695 (scene 1.1695, object 0.0000)  lr 8.81e-05  teacher entropy 0.416  18s
+    step   200/578  loss 1.1807 (scene 1.1807, object 0.0000)  lr 8.79e-05  teacher entropy 0.416  36s
+    step   300/578  loss 1.1862 (scene 1.1862, object 0.0000)  lr 8.78e-05  teacher entropy 0.412  54s
+    step   400/578  loss 1.1921 (scene 1.1921, object 0.0000)  lr 8.77e-05  teacher entropy 0.414  71s
+    step   500/578  loss 1.1808 (scene 1.1808, object 0.0000)  lr 8.75e-05  teacher entropy 0.410  89s
+    step   578/578  loss 1.1747 (scene 1.1747, object 0.0000)  lr 8.74e-05  teacher entropy 0.409  103s
+  epoch 110/254  loss 1.175  scene_loss 1.175  object_loss 0  teacher_entropy 0.409  1.7 min, checkpoint saved
+
+SSL epoch 111/254
+    step   100/578  loss 1.2145 (scene 1.2145, object 0.0000)  lr 8.73e-05  teacher entropy 0.413  18s
+    step   200/578  loss 1.2021 (scene 1.2021, object 0.0000)  lr 8.71e-05  teacher entropy 0.417  36s
+    step   300/578  loss 1.1894 (scene 1.1894, object 0.0000)  lr 8.70e-05  teacher entropy 0.413  54s
+    step   400/578  loss 1.1888 (scene 1.1888, object 0.0000)  lr 8.69e-05  teacher entropy 0.413  71s
+    step   500/578  loss 1.1959 (scene 1.1959, object 0.0000)  lr 8.67e-05  teacher entropy 0.413  89s
+    step   578/578  loss 1.1870 (scene 1.1870, object 0.0000)  lr 8.66e-05  teacher entropy 0.411  103s
+  epoch 111/254  loss 1.187  scene_loss 1.187  object_loss 0  teacher_entropy 0.4108  1.7 min, checkpoint saved
+
+SSL epoch 112/254
+    step   100/578  loss 1.1902 (scene 1.1902, object 0.0000)  lr 8.65e-05  teacher entropy 0.413  18s
+    step   200/578  loss 1.2049 (scene 1.2049, object 0.0000)  lr 8.64e-05  teacher entropy 0.410  36s
+    step   300/578  loss 1.1822 (scene 1.1822, object 0.0000)  lr 8.62e-05  teacher entropy 0.400  54s
+    step   400/578  loss 1.1923 (scene 1.1923, object 0.0000)  lr 8.61e-05  teacher entropy 0.405  71s
+    step   500/578  loss 1.1896 (scene 1.1896, object 0.0000)  lr 8.59e-05  teacher entropy 0.406  89s
+    step   578/578  loss 1.1885 (scene 1.1885, object 0.0000)  lr 8.58e-05  teacher entropy 0.406  103s
+  epoch 112/254  loss 1.188  scene_loss 1.188  object_loss 0  teacher_entropy 0.4061  1.7 min, checkpoint saved
+
+SSL epoch 113/254
+    step   100/578  loss 1.2190 (scene 1.2190, object 0.0000)  lr 8.57e-05  teacher entropy 0.406  18s
+    step   200/578  loss 1.2233 (scene 1.2233, object 0.0000)  lr 8.56e-05  teacher entropy 0.409  36s
+    step   300/578  loss 1.2178 (scene 1.2178, object 0.0000)  lr 8.54e-05  teacher entropy 0.407  54s
+    step   400/578  loss 1.2135 (scene 1.2135, object 0.0000)  lr 8.53e-05  teacher entropy 0.410  71s
+    step   500/578  loss 1.2045 (scene 1.2045, object 0.0000)  lr 8.52e-05  teacher entropy 0.406  89s
+    step   578/578  loss 1.2021 (scene 1.2021, object 0.0000)  lr 8.50e-05  teacher entropy 0.407  103s
+  epoch 113/254  loss 1.202  scene_loss 1.202  object_loss 0  teacher_entropy 0.4069  1.7 min, checkpoint saved
+
+SSL epoch 114/254
+    step   100/578  loss 1.1921 (scene 1.1921, object 0.0000)  lr 8.49e-05  teacher entropy 0.405  18s
+    step   200/578  loss 1.1761 (scene 1.1761, object 0.0000)  lr 8.48e-05  teacher entropy 0.403  36s
+    step   300/578  loss 1.1813 (scene 1.1813, object 0.0000)  lr 8.46e-05  teacher entropy 0.408  54s
+    step   400/578  loss 1.1667 (scene 1.1667, object 0.0000)  lr 8.45e-05  teacher entropy 0.402  71s
+    step   500/578  loss 1.1592 (scene 1.1592, object 0.0000)  lr 8.44e-05  teacher entropy 0.399  89s
+    step   578/578  loss 1.1638 (scene 1.1638, object 0.0000)  lr 8.43e-05  teacher entropy 0.402  103s
+  epoch 114/254  loss 1.164  scene_loss 1.164  object_loss 0  teacher_entropy 0.402  1.7 min, checkpoint saved
+
+SSL epoch 115/254
+    step   100/578  loss 1.2088 (scene 1.2088, object 0.0000)  lr 8.41e-05  teacher entropy 0.407  18s
+    step   200/578  loss 1.1908 (scene 1.1908, object 0.0000)  lr 8.40e-05  teacher entropy 0.400  36s
+    step   300/578  loss 1.1827 (scene 1.1827, object 0.0000)  lr 8.38e-05  teacher entropy 0.400  54s
+    step   400/578  loss 1.1767 (scene 1.1767, object 0.0000)  lr 8.37e-05  teacher entropy 0.401  71s
+    step   500/578  loss 1.1749 (scene 1.1749, object 0.0000)  lr 8.36e-05  teacher entropy 0.402  89s
+    step   578/578  loss 1.1699 (scene 1.1699, object 0.0000)  lr 8.35e-05  teacher entropy 0.399  103s
+  epoch 115/254  loss 1.17  scene_loss 1.17  object_loss 0  teacher_entropy 0.3985  1.7 min, checkpoint saved
+
+SSL epoch 116/254
+    step   100/578  loss 1.1855 (scene 1.1855, object 0.0000)  lr 8.33e-05  teacher entropy 0.399  18s
+    step   200/578  loss 1.1679 (scene 1.1679, object 0.0000)  lr 8.32e-05  teacher entropy 0.391  36s
+    step   300/578  loss 1.1744 (scene 1.1744, object 0.0000)  lr 8.30e-05  teacher entropy 0.392  54s
+    step   400/578  loss 1.1941 (scene 1.1941, object 0.0000)  lr 8.29e-05  teacher entropy 0.398  71s
+    step   500/578  loss 1.1944 (scene 1.1944, object 0.0000)  lr 8.28e-05  teacher entropy 0.397  89s
+    step   578/578  loss 1.1920 (scene 1.1920, object 0.0000)  lr 8.26e-05  teacher entropy 0.397  103s
+  epoch 116/254  loss 1.192  scene_loss 1.192  object_loss 0  teacher_entropy 0.397  1.7 min, checkpoint saved
+
+SSL epoch 117/254
+    step   100/578  loss 1.2635 (scene 1.2635, object 0.0000)  lr 8.25e-05  teacher entropy 0.401  18s
+    step   200/578  loss 1.2139 (scene 1.2139, object 0.0000)  lr 8.24e-05  teacher entropy 0.393  36s
+    step   300/578  loss 1.2030 (scene 1.2030, object 0.0000)  lr 8.22e-05  teacher entropy 0.395  54s
+    step   400/578  loss 1.2033 (scene 1.2033, object 0.0000)  lr 8.21e-05  teacher entropy 0.400  71s
+    step   500/578  loss 1.2044 (scene 1.2044, object 0.0000)  lr 8.19e-05  teacher entropy 0.401  89s
+    step   578/578  loss 1.1981 (scene 1.1981, object 0.0000)  lr 8.18e-05  teacher entropy 0.401  103s
+  epoch 117/254  loss 1.198  scene_loss 1.198  object_loss 0  teacher_entropy 0.401  1.7 min, checkpoint saved
+
+SSL epoch 118/254
+    step   100/578  loss 1.1712 (scene 1.1712, object 0.0000)  lr 8.17e-05  teacher entropy 0.400  18s
+    step   200/578  loss 1.1485 (scene 1.1485, object 0.0000)  lr 8.16e-05  teacher entropy 0.395  36s
+    step   300/578  loss 1.1730 (scene 1.1730, object 0.0000)  lr 8.14e-05  teacher entropy 0.400  53s
+    step   400/578  loss 1.1681 (scene 1.1681, object 0.0000)  lr 8.13e-05  teacher entropy 0.398  71s
+    step   500/578  loss 1.1667 (scene 1.1667, object 0.0000)  lr 8.11e-05  teacher entropy 0.396  88s
+    step   578/578  loss 1.1707 (scene 1.1707, object 0.0000)  lr 8.10e-05  teacher entropy 0.399  102s
+  epoch 118/254  loss 1.171  scene_loss 1.171  object_loss 0  teacher_entropy 0.3989  1.7 min, checkpoint saved
+
+SSL epoch 119/254
+    step   100/578  loss 1.2111 (scene 1.2111, object 0.0000)  lr 8.09e-05  teacher entropy 0.387  18s
+    step   200/578  loss 1.1637 (scene 1.1637, object 0.0000)  lr 8.07e-05  teacher entropy 0.385  36s
+    step   300/578  loss 1.1711 (scene 1.1711, object 0.0000)  lr 8.06e-05  teacher entropy 0.394  53s
+    step   400/578  loss 1.1637 (scene 1.1637, object 0.0000)  lr 8.05e-05  teacher entropy 0.394  71s
+    step   500/578  loss 1.1548 (scene 1.1548, object 0.0000)  lr 8.03e-05  teacher entropy 0.392  88s
+    step   578/578  loss 1.1589 (scene 1.1589, object 0.0000)  lr 8.02e-05  teacher entropy 0.393  102s
+  epoch 119/254  loss 1.159  scene_loss 1.159  object_loss 0  teacher_entropy 0.3931  1.7 min, checkpoint saved
+
+SSL epoch 120/254
+    step   100/578  loss 1.1053 (scene 1.1053, object 0.0000)  lr 8.01e-05  teacher entropy 0.373  18s
+    step   200/578  loss 1.1372 (scene 1.1372, object 0.0000)  lr 7.99e-05  teacher entropy 0.375  36s
+    step   300/578  loss 1.1445 (scene 1.1445, object 0.0000)  lr 7.98e-05  teacher entropy 0.383  54s
+    step   400/578  loss 1.1501 (scene 1.1501, object 0.0000)  lr 7.96e-05  teacher entropy 0.384  71s
+    step   500/578  loss 1.1683 (scene 1.1683, object 0.0000)  lr 7.95e-05  teacher entropy 0.391  89s
+    step   578/578  loss 1.1659 (scene 1.1659, object 0.0000)  lr 7.94e-05  teacher entropy 0.389  103s
+  epoch 120/254  loss 1.166  scene_loss 1.166  object_loss 0  teacher_entropy 0.3892  1.7 min, checkpoint saved
+
+SSL epoch 121/254
+    step   100/578  loss 1.1206 (scene 1.1206, object 0.0000)  lr 7.92e-05  teacher entropy 0.388  18s
+    step   200/578  loss 1.1496 (scene 1.1496, object 0.0000)  lr 7.91e-05  teacher entropy 0.394  36s
+    step   300/578  loss 1.1647 (scene 1.1647, object 0.0000)  lr 7.90e-05  teacher entropy 0.401  53s
+    step   400/578  loss 1.1856 (scene 1.1856, object 0.0000)  lr 7.88e-05  teacher entropy 0.404  71s
+    step   500/578  loss 1.1958 (scene 1.1958, object 0.0000)  lr 7.87e-05  teacher entropy 0.406  89s
+    step   578/578  loss 1.1890 (scene 1.1890, object 0.0000)  lr 7.86e-05  teacher entropy 0.402  102s
+  epoch 121/254  loss 1.189  scene_loss 1.189  object_loss 0  teacher_entropy 0.4022  1.7 min, checkpoint saved
+
+SSL epoch 122/254
+    step   100/578  loss 1.1582 (scene 1.1582, object 0.0000)  lr 7.84e-05  teacher entropy 0.379  18s
+    step   200/578  loss 1.1503 (scene 1.1503, object 0.0000)  lr 7.83e-05  teacher entropy 0.375  36s
+    step   300/578  loss 1.1440 (scene 1.1440, object 0.0000)  lr 7.81e-05  teacher entropy 0.379  54s
+    step   400/578  loss 1.1390 (scene 1.1390, object 0.0000)  lr 7.80e-05  teacher entropy 0.383  71s
+    step   500/578  loss 1.1454 (scene 1.1454, object 0.0000)  lr 7.79e-05  teacher entropy 0.382  89s
+    step   578/578  loss 1.1432 (scene 1.1432, object 0.0000)  lr 7.77e-05  teacher entropy 0.380  102s
+  epoch 122/254  loss 1.143  scene_loss 1.143  object_loss 0  teacher_entropy 0.38  1.7 min, checkpoint saved
+
+SSL epoch 123/254
+    step   100/578  loss 1.1790 (scene 1.1790, object 0.0000)  lr 7.76e-05  teacher entropy 0.405  18s
+    step   200/578  loss 1.1646 (scene 1.1646, object 0.0000)  lr 7.75e-05  teacher entropy 0.396  36s
+    step   300/578  loss 1.1503 (scene 1.1503, object 0.0000)  lr 7.73e-05  teacher entropy 0.393  53s
+    step   400/578  loss 1.1544 (scene 1.1544, object 0.0000)  lr 7.72e-05  teacher entropy 0.394  71s
+    step   500/578  loss 1.1406 (scene 1.1406, object 0.0000)  lr 7.70e-05  teacher entropy 0.388  89s
+    step   578/578  loss 1.1332 (scene 1.1332, object 0.0000)  lr 7.69e-05  teacher entropy 0.383  102s
+  epoch 123/254  loss 1.133  scene_loss 1.133  object_loss 0  teacher_entropy 0.3829  1.7 min, checkpoint saved
+
+SSL epoch 124/254
+    step   100/578  loss 1.1861 (scene 1.1861, object 0.0000)  lr 7.68e-05  teacher entropy 0.397  18s
+    step   200/578  loss 1.1826 (scene 1.1826, object 0.0000)  lr 7.66e-05  teacher entropy 0.400  36s
+    step   300/578  loss 1.1471 (scene 1.1471, object 0.0000)  lr 7.65e-05  teacher entropy 0.387  53s
+    step   400/578  loss 1.1563 (scene 1.1563, object 0.0000)  lr 7.63e-05  teacher entropy 0.386  71s
+    step   500/578  loss 1.1565 (scene 1.1565, object 0.0000)  lr 7.62e-05  teacher entropy 0.387  89s
+    step   578/578  loss 1.1625 (scene 1.1625, object 0.0000)  lr 7.61e-05  teacher entropy 0.389  102s
+  epoch 124/254  loss 1.162  scene_loss 1.162  object_loss 0  teacher_entropy 0.3886  1.7 min, checkpoint saved
+
+SSL epoch 125/254
+    step   100/578  loss 1.1582 (scene 1.1582, object 0.0000)  lr 7.59e-05  teacher entropy 0.400  18s
+    step   200/578  loss 1.1405 (scene 1.1405, object 0.0000)  lr 7.58e-05  teacher entropy 0.385  36s
+    step   300/578  loss 1.1503 (scene 1.1503, object 0.0000)  lr 7.57e-05  teacher entropy 0.385  54s
+    step   400/578  loss 1.1480 (scene 1.1480, object 0.0000)  lr 7.55e-05  teacher entropy 0.385  71s
+    step   500/578  loss 1.1525 (scene 1.1525, object 0.0000)  lr 7.54e-05  teacher entropy 0.385  89s
+    step   578/578  loss 1.1520 (scene 1.1520, object 0.0000)  lr 7.53e-05  teacher entropy 0.384  103s
+  epoch 125/254  loss 1.152  scene_loss 1.152  object_loss 0  teacher_entropy 0.3836  1.7 min, checkpoint saved
+
+SSL epoch 126/254
+    step   100/578  loss 1.1461 (scene 1.1461, object 0.0000)  lr 7.51e-05  teacher entropy 0.389  18s
+    step   200/578  loss 1.1605 (scene 1.1605, object 0.0000)  lr 7.50e-05  teacher entropy 0.391  36s
+    step   300/578  loss 1.1510 (scene 1.1510, object 0.0000)  lr 7.48e-05  teacher entropy 0.388  54s
+    step   400/578  loss 1.1436 (scene 1.1436, object 0.0000)  lr 7.47e-05  teacher entropy 0.385  71s
+    step   500/578  loss 1.1404 (scene 1.1404, object 0.0000)  lr 7.45e-05  teacher entropy 0.386  89s
+    step   578/578  loss 1.1432 (scene 1.1432, object 0.0000)  lr 7.44e-05  teacher entropy 0.386  103s
+  epoch 126/254  loss 1.143  scene_loss 1.143  object_loss 0  teacher_entropy 0.3861  1.7 min, checkpoint saved
+
+SSL epoch 127/254
+    step   100/578  loss 1.1129 (scene 1.1129, object 0.0000)  lr 7.43e-05  teacher entropy 0.373  18s
+    step   200/578  loss 1.1233 (scene 1.1233, object 0.0000)  lr 7.41e-05  teacher entropy 0.377  36s
+    step   300/578  loss 1.1221 (scene 1.1221, object 0.0000)  lr 7.40e-05  teacher entropy 0.375  54s
+    step   400/578  loss 1.1272 (scene 1.1272, object 0.0000)  lr 7.38e-05  teacher entropy 0.376  71s
+    step   500/578  loss 1.1251 (scene 1.1251, object 0.0000)  lr 7.37e-05  teacher entropy 0.376  89s
+    step   578/578  loss 1.1246 (scene 1.1246, object 0.0000)  lr 7.36e-05  teacher entropy 0.375  103s
+  epoch 127/254  loss 1.125  scene_loss 1.125  object_loss 0  teacher_entropy 0.3746  1.7 min, checkpoint saved
+
+SSL epoch 128/254
+    step   100/578  loss 1.1480 (scene 1.1480, object 0.0000)  lr 7.34e-05  teacher entropy 0.395  18s
+    step   200/578  loss 1.1267 (scene 1.1267, object 0.0000)  lr 7.33e-05  teacher entropy 0.376  36s
+    step   300/578  loss 1.1294 (scene 1.1294, object 0.0000)  lr 7.31e-05  teacher entropy 0.376  54s
+    step   400/578  loss 1.1357 (scene 1.1357, object 0.0000)  lr 7.30e-05  teacher entropy 0.378  71s
+    step   500/578  loss 1.1274 (scene 1.1274, object 0.0000)  lr 7.29e-05  teacher entropy 0.375  89s
+    step   578/578  loss 1.1309 (scene 1.1309, object 0.0000)  lr 7.27e-05  teacher entropy 0.378  103s
+  epoch 128/254  loss 1.131  scene_loss 1.131  object_loss 0  teacher_entropy 0.3778  1.7 min, checkpoint saved
+
+SSL epoch 129/254
+    step   100/578  loss 1.1275 (scene 1.1275, object 0.0000)  lr 7.26e-05  teacher entropy 0.381  18s
+    step   200/578  loss 1.1081 (scene 1.1081, object 0.0000)  lr 7.25e-05  teacher entropy 0.374  36s
+    step   300/578  loss 1.1222 (scene 1.1222, object 0.0000)  lr 7.23e-05  teacher entropy 0.377  54s
+    step   400/578  loss 1.1505 (scene 1.1505, object 0.0000)  lr 7.22e-05  teacher entropy 0.381  71s
+    step   500/578  loss 1.1420 (scene 1.1420, object 0.0000)  lr 7.20e-05  teacher entropy 0.377  89s
+    step   578/578  loss 1.1462 (scene 1.1462, object 0.0000)  lr 7.19e-05  teacher entropy 0.376  103s
+  epoch 129/254  loss 1.146  scene_loss 1.146  object_loss 0  teacher_entropy 0.3758  1.7 min, checkpoint saved
+
+SSL epoch 130/254
+    step   100/578  loss 1.1424 (scene 1.1424, object 0.0000)  lr 7.18e-05  teacher entropy 0.375  18s
+    step   200/578  loss 1.1300 (scene 1.1300, object 0.0000)  lr 7.16e-05  teacher entropy 0.375  36s
+    step   300/578  loss 1.1412 (scene 1.1412, object 0.0000)  lr 7.15e-05  teacher entropy 0.374  53s
+    step   400/578  loss 1.1353 (scene 1.1353, object 0.0000)  lr 7.13e-05  teacher entropy 0.372  71s
+    step   500/578  loss 1.1224 (scene 1.1224, object 0.0000)  lr 7.12e-05  teacher entropy 0.373  89s
+    step   578/578  loss 1.1226 (scene 1.1226, object 0.0000)  lr 7.11e-05  teacher entropy 0.371  102s
+  epoch 130/254  loss 1.123  scene_loss 1.123  object_loss 0  teacher_entropy 0.3711  1.7 min, checkpoint saved
+
+SSL epoch 131/254
+    step   100/578  loss 1.1119 (scene 1.1119, object 0.0000)  lr 7.09e-05  teacher entropy 0.360  18s
+    step   200/578  loss 1.1419 (scene 1.1419, object 0.0000)  lr 7.08e-05  teacher entropy 0.366  36s
+    step   300/578  loss 1.1393 (scene 1.1393, object 0.0000)  lr 7.06e-05  teacher entropy 0.368  54s
+    step   400/578  loss 1.1326 (scene 1.1326, object 0.0000)  lr 7.05e-05  teacher entropy 0.371  71s
+    step   500/578  loss 1.1349 (scene 1.1349, object 0.0000)  lr 7.03e-05  teacher entropy 0.373  89s
+    step   578/578  loss 1.1335 (scene 1.1335, object 0.0000)  lr 7.02e-05  teacher entropy 0.368  103s
+  epoch 131/254  loss 1.133  scene_loss 1.133  object_loss 0  teacher_entropy 0.3684  1.7 min, checkpoint saved
+
+SSL epoch 132/254
+    step   100/578  loss 1.1858 (scene 1.1858, object 0.0000)  lr 7.01e-05  teacher entropy 0.387  18s
+    step   200/578  loss 1.1390 (scene 1.1390, object 0.0000)  lr 6.99e-05  teacher entropy 0.372  36s
+    step   300/578  loss 1.1349 (scene 1.1349, object 0.0000)  lr 6.98e-05  teacher entropy 0.371  54s
+    step   400/578  loss 1.1488 (scene 1.1488, object 0.0000)  lr 6.96e-05  teacher entropy 0.373  71s
+    step   500/578  loss 1.1493 (scene 1.1493, object 0.0000)  lr 6.95e-05  teacher entropy 0.373  89s
+    step   578/578  loss 1.1451 (scene 1.1451, object 0.0000)  lr 6.94e-05  teacher entropy 0.373  103s
+  epoch 132/254  loss 1.145  scene_loss 1.145  object_loss 0  teacher_entropy 0.3728  1.7 min, checkpoint saved
+
+SSL epoch 133/254
+    step   100/578  loss 1.1476 (scene 1.1476, object 0.0000)  lr 6.92e-05  teacher entropy 0.380  18s
+    step   200/578  loss 1.1207 (scene 1.1207, object 0.0000)  lr 6.91e-05  teacher entropy 0.372  36s
+    step   300/578  loss 1.1235 (scene 1.1235, object 0.0000)  lr 6.89e-05  teacher entropy 0.372  54s
+    step   400/578  loss 1.1191 (scene 1.1191, object 0.0000)  lr 6.88e-05  teacher entropy 0.373  71s
+    step   500/578  loss 1.1166 (scene 1.1166, object 0.0000)  lr 6.86e-05  teacher entropy 0.373  89s
+    step   578/578  loss 1.1107 (scene 1.1107, object 0.0000)  lr 6.85e-05  teacher entropy 0.371  103s
+  epoch 133/254  loss 1.111  scene_loss 1.111  object_loss 0  teacher_entropy 0.3707  1.7 min, checkpoint saved
+
+SSL epoch 134/254
+    step   100/578  loss 1.0906 (scene 1.0906, object 0.0000)  lr 6.84e-05  teacher entropy 0.358  18s
+    step   200/578  loss 1.1112 (scene 1.1112, object 0.0000)  lr 6.82e-05  teacher entropy 0.362  36s
+    step   300/578  loss 1.1027 (scene 1.1027, object 0.0000)  lr 6.81e-05  teacher entropy 0.362  53s
+    step   400/578  loss 1.1006 (scene 1.1006, object 0.0000)  lr 6.79e-05  teacher entropy 0.362  71s
+    step   500/578  loss 1.1126 (scene 1.1126, object 0.0000)  lr 6.78e-05  teacher entropy 0.362  89s
+    step   578/578  loss 1.1243 (scene 1.1243, object 0.0000)  lr 6.77e-05  teacher entropy 0.364  102s
+  epoch 134/254  loss 1.124  scene_loss 1.124  object_loss 0  teacher_entropy 0.3644  1.7 min, checkpoint saved
+
+SSL epoch 135/254
+    step   100/578  loss 1.1527 (scene 1.1527, object 0.0000)  lr 6.75e-05  teacher entropy 0.379  18s
+    step   200/578  loss 1.1368 (scene 1.1368, object 0.0000)  lr 6.74e-05  teacher entropy 0.368  36s
+    step   300/578  loss 1.1255 (scene 1.1255, object 0.0000)  lr 6.72e-05  teacher entropy 0.365  54s
+    step   400/578  loss 1.1248 (scene 1.1248, object 0.0000)  lr 6.71e-05  teacher entropy 0.368  71s
+    step   500/578  loss 1.1173 (scene 1.1173, object 0.0000)  lr 6.69e-05  teacher entropy 0.364  89s
+    step   578/578  loss 1.1211 (scene 1.1211, object 0.0000)  lr 6.68e-05  teacher entropy 0.363  103s
+  epoch 135/254  loss 1.121  scene_loss 1.121  object_loss 0  teacher_entropy 0.3631  1.7 min, checkpoint saved
+
+SSL epoch 136/254
+    step   100/578  loss 1.1442 (scene 1.1442, object 0.0000)  lr 6.67e-05  teacher entropy 0.371  18s
+    step   200/578  loss 1.1567 (scene 1.1567, object 0.0000)  lr 6.65e-05  teacher entropy 0.381  36s
+    step   300/578  loss 1.1484 (scene 1.1484, object 0.0000)  lr 6.64e-05  teacher entropy 0.377  54s
+    step   400/578  loss 1.1429 (scene 1.1429, object 0.0000)  lr 6.62e-05  teacher entropy 0.374  71s
+    step   500/578  loss 1.1476 (scene 1.1476, object 0.0000)  lr 6.61e-05  teacher entropy 0.373  89s
+    step   578/578  loss 1.1504 (scene 1.1504, object 0.0000)  lr 6.60e-05  teacher entropy 0.372  103s
+  epoch 136/254  loss 1.15  scene_loss 1.15  object_loss 0  teacher_entropy 0.3723  1.7 min, checkpoint saved
+
+SSL epoch 137/254
+    step   100/578  loss 1.1228 (scene 1.1228, object 0.0000)  lr 6.58e-05  teacher entropy 0.370  18s
+    step   200/578  loss 1.1000 (scene 1.1000, object 0.0000)  lr 6.57e-05  teacher entropy 0.363  36s
+    step   300/578  loss 1.0990 (scene 1.0990, object 0.0000)  lr 6.55e-05  teacher entropy 0.367  53s
+    step   400/578  loss 1.0929 (scene 1.0929, object 0.0000)  lr 6.54e-05  teacher entropy 0.364  71s
+    step   500/578  loss 1.0926 (scene 1.0926, object 0.0000)  lr 6.52e-05  teacher entropy 0.363  88s
+    step   578/578  loss 1.1036 (scene 1.1036, object 0.0000)  lr 6.51e-05  teacher entropy 0.364  102s
+  epoch 137/254  loss 1.104  scene_loss 1.104  object_loss 0  teacher_entropy 0.3638  1.7 min, checkpoint saved
+
+SSL epoch 138/254
+    step   100/578  loss 1.1181 (scene 1.1181, object 0.0000)  lr 6.50e-05  teacher entropy 0.383  18s
+    step   200/578  loss 1.1379 (scene 1.1379, object 0.0000)  lr 6.48e-05  teacher entropy 0.379  36s
+    step   300/578  loss 1.1332 (scene 1.1332, object 0.0000)  lr 6.47e-05  teacher entropy 0.374  53s
+    step   400/578  loss 1.1310 (scene 1.1310, object 0.0000)  lr 6.45e-05  teacher entropy 0.371  71s
+    step   500/578  loss 1.1136 (scene 1.1136, object 0.0000)  lr 6.44e-05  teacher entropy 0.363  88s
+    step   578/578  loss 1.1133 (scene 1.1133, object 0.0000)  lr 6.43e-05  teacher entropy 0.363  102s
+  epoch 138/254  loss 1.113  scene_loss 1.113  object_loss 0  teacher_entropy 0.3629  1.7 min, checkpoint saved
+
+SSL epoch 139/254
+    step   100/578  loss 1.0959 (scene 1.0959, object 0.0000)  lr 6.41e-05  teacher entropy 0.366  18s
+    step   200/578  loss 1.1030 (scene 1.1030, object 0.0000)  lr 6.40e-05  teacher entropy 0.362  36s
+    step   300/578  loss 1.1102 (scene 1.1102, object 0.0000)  lr 6.38e-05  teacher entropy 0.365  53s
+    step   400/578  loss 1.1153 (scene 1.1153, object 0.0000)  lr 6.37e-05  teacher entropy 0.367  71s
+    step   500/578  loss 1.1123 (scene 1.1123, object 0.0000)  lr 6.35e-05  teacher entropy 0.364  89s
+    step   578/578  loss 1.1074 (scene 1.1074, object 0.0000)  lr 6.34e-05  teacher entropy 0.362  102s
+  epoch 139/254  loss 1.107  scene_loss 1.107  object_loss 0  teacher_entropy 0.3625  1.7 min, checkpoint saved
+
+SSL epoch 140/254
+    step   100/578  loss 1.0807 (scene 1.0807, object 0.0000)  lr 6.33e-05  teacher entropy 0.358  18s
+    step   200/578  loss 1.0891 (scene 1.0891, object 0.0000)  lr 6.31e-05  teacher entropy 0.356  36s
+    step   300/578  loss 1.0930 (scene 1.0930, object 0.0000)  lr 6.30e-05  teacher entropy 0.354  53s
+    step   400/578  loss 1.0893 (scene 1.0893, object 0.0000)  lr 6.28e-05  teacher entropy 0.357  71s
+    step   500/578  loss 1.0969 (scene 1.0969, object 0.0000)  lr 6.27e-05  teacher entropy 0.358  88s
+    step   578/578  loss 1.1005 (scene 1.1005, object 0.0000)  lr 6.26e-05  teacher entropy 0.359  102s
+  epoch 140/254  loss 1.101  scene_loss 1.101  object_loss 0  teacher_entropy 0.3589  1.7 min, checkpoint saved
+
+SSL epoch 141/254
+    step   100/578  loss 1.1188 (scene 1.1188, object 0.0000)  lr 6.24e-05  teacher entropy 0.360  18s
+    step   200/578  loss 1.1341 (scene 1.1341, object 0.0000)  lr 6.23e-05  teacher entropy 0.357  36s
+    step   300/578  loss 1.1216 (scene 1.1216, object 0.0000)  lr 6.21e-05  teacher entropy 0.354  53s
+    step   400/578  loss 1.1192 (scene 1.1192, object 0.0000)  lr 6.20e-05  teacher entropy 0.356  71s
+    step   500/578  loss 1.1128 (scene 1.1128, object 0.0000)  lr 6.18e-05  teacher entropy 0.354  88s
+    step   578/578  loss 1.1114 (scene 1.1114, object 0.0000)  lr 6.17e-05  teacher entropy 0.354  102s
+  epoch 141/254  loss 1.111  scene_loss 1.111  object_loss 0  teacher_entropy 0.3541  1.7 min, checkpoint saved
+
+SSL epoch 142/254
+    step   100/578  loss 1.0525 (scene 1.0525, object 0.0000)  lr 6.16e-05  teacher entropy 0.353  18s
+    step   200/578  loss 1.0526 (scene 1.0526, object 0.0000)  lr 6.14e-05  teacher entropy 0.349  36s
+    step   300/578  loss 1.0560 (scene 1.0560, object 0.0000)  lr 6.13e-05  teacher entropy 0.349  53s
+    step   400/578  loss 1.0826 (scene 1.0826, object 0.0000)  lr 6.11e-05  teacher entropy 0.355  71s
+    step   500/578  loss 1.0958 (scene 1.0958, object 0.0000)  lr 6.10e-05  teacher entropy 0.357  89s
+    step   578/578  loss 1.0973 (scene 1.0973, object 0.0000)  lr 6.09e-05  teacher entropy 0.356  102s
+  epoch 142/254  loss 1.097  scene_loss 1.097  object_loss 0  teacher_entropy 0.3564  1.7 min, checkpoint saved
+
+SSL epoch 143/254
+    step   100/578  loss 1.0961 (scene 1.0961, object 0.0000)  lr 6.07e-05  teacher entropy 0.351  18s
+    step   200/578  loss 1.0929 (scene 1.0929, object 0.0000)  lr 6.06e-05  teacher entropy 0.351  36s
+    step   300/578  loss 1.0855 (scene 1.0855, object 0.0000)  lr 6.04e-05  teacher entropy 0.347  54s
+    step   400/578  loss 1.0841 (scene 1.0841, object 0.0000)  lr 6.03e-05  teacher entropy 0.344  71s
+    step   500/578  loss 1.0824 (scene 1.0824, object 0.0000)  lr 6.01e-05  teacher entropy 0.343  89s
+    step   578/578  loss 1.0771 (scene 1.0771, object 0.0000)  lr 6.00e-05  teacher entropy 0.341  103s
+  epoch 143/254  loss 1.077  scene_loss 1.077  object_loss 0  teacher_entropy 0.3413  1.7 min, checkpoint saved
+
+SSL epoch 144/254
+    step   100/578  loss 1.0806 (scene 1.0806, object 0.0000)  lr 5.99e-05  teacher entropy 0.349  18s
+    step   200/578  loss 1.0761 (scene 1.0761, object 0.0000)  lr 5.97e-05  teacher entropy 0.350  36s
+    step   300/578  loss 1.0803 (scene 1.0803, object 0.0000)  lr 5.96e-05  teacher entropy 0.350  54s
+    step   400/578  loss 1.0924 (scene 1.0924, object 0.0000)  lr 5.94e-05  teacher entropy 0.353  71s
+    step   500/578  loss 1.1063 (scene 1.1063, object 0.0000)  lr 5.93e-05  teacher entropy 0.352  89s
+    step   578/578  loss 1.1058 (scene 1.1058, object 0.0000)  lr 5.92e-05  teacher entropy 0.351  103s
+  epoch 144/254  loss 1.106  scene_loss 1.106  object_loss 0  teacher_entropy 0.3509  1.7 min, checkpoint saved
+
+SSL epoch 145/254
+    step   100/578  loss 1.0892 (scene 1.0892, object 0.0000)  lr 5.90e-05  teacher entropy 0.343  18s
+    step   200/578  loss 1.0885 (scene 1.0885, object 0.0000)  lr 5.89e-05  teacher entropy 0.349  36s
+    step   300/578  loss 1.0807 (scene 1.0807, object 0.0000)  lr 5.87e-05  teacher entropy 0.348  54s
+    step   400/578  loss 1.0740 (scene 1.0740, object 0.0000)  lr 5.86e-05  teacher entropy 0.350  71s
+    step   500/578  loss 1.0802 (scene 1.0802, object 0.0000)  lr 5.84e-05  teacher entropy 0.349  89s
+    step   578/578  loss 1.0818 (scene 1.0818, object 0.0000)  lr 5.83e-05  teacher entropy 0.349  103s
+  epoch 145/254  loss 1.082  scene_loss 1.082  object_loss 0  teacher_entropy 0.3488  1.7 min, checkpoint saved
+
+SSL epoch 146/254
+    step   100/578  loss 1.0875 (scene 1.0875, object 0.0000)  lr 5.82e-05  teacher entropy 0.350  18s
+    step   200/578  loss 1.0844 (scene 1.0844, object 0.0000)  lr 5.80e-05  teacher entropy 0.347  36s
+    step   300/578  loss 1.0943 (scene 1.0943, object 0.0000)  lr 5.79e-05  teacher entropy 0.349  54s
+    step   400/578  loss 1.0981 (scene 1.0981, object 0.0000)  lr 5.77e-05  teacher entropy 0.353  71s
+    step   500/578  loss 1.1026 (scene 1.1026, object 0.0000)  lr 5.76e-05  teacher entropy 0.353  89s
+    step   578/578  loss 1.1077 (scene 1.1077, object 0.0000)  lr 5.75e-05  teacher entropy 0.355  103s
+  epoch 146/254  loss 1.108  scene_loss 1.108  object_loss 0  teacher_entropy 0.3546  1.7 min, checkpoint saved
+
+SSL epoch 147/254
+    step   100/578  loss 1.0706 (scene 1.0706, object 0.0000)  lr 5.73e-05  teacher entropy 0.359  18s
+    step   200/578  loss 1.0933 (scene 1.0933, object 0.0000)  lr 5.72e-05  teacher entropy 0.353  36s
+    step   300/578  loss 1.1039 (scene 1.1039, object 0.0000)  lr 5.70e-05  teacher entropy 0.354  54s
+    step   400/578  loss 1.0906 (scene 1.0906, object 0.0000)  lr 5.69e-05  teacher entropy 0.350  71s
+    step   500/578  loss 1.0896 (scene 1.0896, object 0.0000)  lr 5.67e-05  teacher entropy 0.351  89s
+    step   578/578  loss 1.0909 (scene 1.0909, object 0.0000)  lr 5.66e-05  teacher entropy 0.350  103s
+  epoch 147/254  loss 1.091  scene_loss 1.091  object_loss 0  teacher_entropy 0.3505  1.7 min, checkpoint saved
+
+SSL epoch 148/254
+    step   100/578  loss 1.0915 (scene 1.0915, object 0.0000)  lr 5.65e-05  teacher entropy 0.353  18s
+    step   200/578  loss 1.0757 (scene 1.0757, object 0.0000)  lr 5.63e-05  teacher entropy 0.346  36s
+    step   300/578  loss 1.0652 (scene 1.0652, object 0.0000)  lr 5.62e-05  teacher entropy 0.343  53s
+    step   400/578  loss 1.0617 (scene 1.0617, object 0.0000)  lr 5.60e-05  teacher entropy 0.343  71s
+    step   500/578  loss 1.0627 (scene 1.0627, object 0.0000)  lr 5.59e-05  teacher entropy 0.343  89s
+    step   578/578  loss 1.0640 (scene 1.0640, object 0.0000)  lr 5.58e-05  teacher entropy 0.344  102s
+  epoch 148/254  loss 1.064  scene_loss 1.064  object_loss 0  teacher_entropy 0.3435  1.7 min, checkpoint saved
+
+SSL epoch 149/254
+    step   100/578  loss 1.1320 (scene 1.1320, object 0.0000)  lr 5.56e-05  teacher entropy 0.369  18s
+    step   200/578  loss 1.1026 (scene 1.1026, object 0.0000)  lr 5.55e-05  teacher entropy 0.356  36s
+    step   300/578  loss 1.1017 (scene 1.1017, object 0.0000)  lr 5.53e-05  teacher entropy 0.353  54s
+    step   400/578  loss 1.0965 (scene 1.0965, object 0.0000)  lr 5.52e-05  teacher entropy 0.351  71s
+    step   500/578  loss 1.0863 (scene 1.0863, object 0.0000)  lr 5.51e-05  teacher entropy 0.346  89s
+    step   578/578  loss 1.0911 (scene 1.0911, object 0.0000)  lr 5.49e-05  teacher entropy 0.347  103s
+  epoch 149/254  loss 1.091  scene_loss 1.091  object_loss 0  teacher_entropy 0.3469  1.7 min, checkpoint saved
+
+SSL epoch 150/254
+    step   100/578  loss 1.0749 (scene 1.0749, object 0.0000)  lr 5.48e-05  teacher entropy 0.336  18s
+    step   200/578  loss 1.0672 (scene 1.0672, object 0.0000)  lr 5.47e-05  teacher entropy 0.340  36s
+    step   300/578  loss 1.0669 (scene 1.0669, object 0.0000)  lr 5.45e-05  teacher entropy 0.342  54s
+    step   400/578  loss 1.0622 (scene 1.0622, object 0.0000)  lr 5.44e-05  teacher entropy 0.340  71s
+    step   500/578  loss 1.0652 (scene 1.0652, object 0.0000)  lr 5.42e-05  teacher entropy 0.342  89s
+    step   578/578  loss 1.0612 (scene 1.0612, object 0.0000)  lr 5.41e-05  teacher entropy 0.341  103s
+  epoch 150/254  loss 1.061  scene_loss 1.061  object_loss 0  teacher_entropy 0.3405  1.7 min, checkpoint saved
+
+SSL epoch 151/254
+    step   100/578  loss 1.0452 (scene 1.0452, object 0.0000)  lr 5.40e-05  teacher entropy 0.335  18s
+    step   200/578  loss 1.1049 (scene 1.1049, object 0.0000)  lr 5.38e-05  teacher entropy 0.353  36s
+    step   300/578  loss 1.0959 (scene 1.0959, object 0.0000)  lr 5.37e-05  teacher entropy 0.352  54s
+    step   400/578  loss 1.1055 (scene 1.1055, object 0.0000)  lr 5.35e-05  teacher entropy 0.354  71s
+    step   500/578  loss 1.1020 (scene 1.1020, object 0.0000)  lr 5.34e-05  teacher entropy 0.351  89s
+    step   578/578  loss 1.1043 (scene 1.1043, object 0.0000)  lr 5.33e-05  teacher entropy 0.353  103s
+  epoch 151/254  loss 1.104  scene_loss 1.104  object_loss 0  teacher_entropy 0.3527  1.7 min, checkpoint saved
+
+SSL epoch 152/254
+    step   100/578  loss 1.0766 (scene 1.0766, object 0.0000)  lr 5.31e-05  teacher entropy 0.349  18s
+    step   200/578  loss 1.0817 (scene 1.0817, object 0.0000)  lr 5.30e-05  teacher entropy 0.350  36s
+    step   300/578  loss 1.0867 (scene 1.0867, object 0.0000)  lr 5.28e-05  teacher entropy 0.345  54s
+    step   400/578  loss 1.0739 (scene 1.0739, object 0.0000)  lr 5.27e-05  teacher entropy 0.341  71s
+    step   500/578  loss 1.0725 (scene 1.0725, object 0.0000)  lr 5.25e-05  teacher entropy 0.340  89s
+    step   578/578  loss 1.0732 (scene 1.0732, object 0.0000)  lr 5.24e-05  teacher entropy 0.340  103s
+  epoch 152/254  loss 1.073  scene_loss 1.073  object_loss 0  teacher_entropy 0.3395  1.7 min, checkpoint saved
+
+SSL epoch 153/254
+    step   100/578  loss 1.0750 (scene 1.0750, object 0.0000)  lr 5.23e-05  teacher entropy 0.326  18s
+    step   200/578  loss 1.0577 (scene 1.0577, object 0.0000)  lr 5.21e-05  teacher entropy 0.331  36s
+    step   300/578  loss 1.0736 (scene 1.0736, object 0.0000)  lr 5.20e-05  teacher entropy 0.337  54s
+    step   400/578  loss 1.0842 (scene 1.0842, object 0.0000)  lr 5.18e-05  teacher entropy 0.343  71s
+    step   500/578  loss 1.0892 (scene 1.0892, object 0.0000)  lr 5.17e-05  teacher entropy 0.346  89s
+    step   578/578  loss 1.0855 (scene 1.0855, object 0.0000)  lr 5.16e-05  teacher entropy 0.345  103s
+  epoch 153/254  loss 1.086  scene_loss 1.086  object_loss 0  teacher_entropy 0.3448  1.7 min, checkpoint saved
+
+SSL epoch 154/254
+    step   100/578  loss 1.0535 (scene 1.0535, object 0.0000)  lr 5.14e-05  teacher entropy 0.336  18s
+    step   200/578  loss 1.0760 (scene 1.0760, object 0.0000)  lr 5.13e-05  teacher entropy 0.351  36s
+    step   300/578  loss 1.0630 (scene 1.0630, object 0.0000)  lr 5.12e-05  teacher entropy 0.348  53s
+    step   400/578  loss 1.0835 (scene 1.0835, object 0.0000)  lr 5.10e-05  teacher entropy 0.352  71s
+    step   500/578  loss 1.0873 (scene 1.0873, object 0.0000)  lr 5.09e-05  teacher entropy 0.353  89s
+    step   578/578  loss 1.0882 (scene 1.0882, object 0.0000)  lr 5.07e-05  teacher entropy 0.353  102s
+  epoch 154/254  loss 1.088  scene_loss 1.088  object_loss 0  teacher_entropy 0.3529  1.7 min, checkpoint saved
+
+SSL epoch 155/254
+    step   100/578  loss 1.1305 (scene 1.1305, object 0.0000)  lr 5.06e-05  teacher entropy 0.364  18s
+    step   200/578  loss 1.1215 (scene 1.1215, object 0.0000)  lr 5.05e-05  teacher entropy 0.351  36s
+    step   300/578  loss 1.0927 (scene 1.0927, object 0.0000)  lr 5.03e-05  teacher entropy 0.346  54s
+    step   400/578  loss 1.1045 (scene 1.1045, object 0.0000)  lr 5.02e-05  teacher entropy 0.350  71s
+    step   500/578  loss 1.0980 (scene 1.0980, object 0.0000)  lr 5.00e-05  teacher entropy 0.349  89s
+    step   578/578  loss 1.0937 (scene 1.0937, object 0.0000)  lr 4.99e-05  teacher entropy 0.347  103s
+  epoch 155/254  loss 1.094  scene_loss 1.094  object_loss 0  teacher_entropy 0.3473  1.7 min, checkpoint saved
+
+SSL epoch 156/254
+    step   100/578  loss 1.0407 (scene 1.0407, object 0.0000)  lr 4.98e-05  teacher entropy 0.332  18s
+    step   200/578  loss 1.0522 (scene 1.0522, object 0.0000)  lr 4.96e-05  teacher entropy 0.340  36s
+    step   300/578  loss 1.0461 (scene 1.0461, object 0.0000)  lr 4.95e-05  teacher entropy 0.339  54s
+    step   400/578  loss 1.0443 (scene 1.0443, object 0.0000)  lr 4.93e-05  teacher entropy 0.336  71s
+    step   500/578  loss 1.0555 (scene 1.0555, object 0.0000)  lr 4.92e-05  teacher entropy 0.338  89s
+    step   578/578  loss 1.0541 (scene 1.0541, object 0.0000)  lr 4.91e-05  teacher entropy 0.337  103s
+  epoch 156/254  loss 1.054  scene_loss 1.054  object_loss 0  teacher_entropy 0.3369  1.7 min, checkpoint saved
+
+SSL epoch 157/254
+    step   100/578  loss 1.0642 (scene 1.0642, object 0.0000)  lr 4.89e-05  teacher entropy 0.344  18s
+    step   200/578  loss 1.0581 (scene 1.0581, object 0.0000)  lr 4.88e-05  teacher entropy 0.343  36s
+    step   300/578  loss 1.0478 (scene 1.0478, object 0.0000)  lr 4.87e-05  teacher entropy 0.338  54s
+    step   400/578  loss 1.0426 (scene 1.0426, object 0.0000)  lr 4.85e-05  teacher entropy 0.338  71s
+    step   500/578  loss 1.0476 (scene 1.0476, object 0.0000)  lr 4.84e-05  teacher entropy 0.336  89s
+    step   578/578  loss 1.0485 (scene 1.0485, object 0.0000)  lr 4.83e-05  teacher entropy 0.336  103s
+  epoch 157/254  loss 1.049  scene_loss 1.049  object_loss 0  teacher_entropy 0.3357  1.7 min, checkpoint saved
+
+SSL epoch 158/254
+    step   100/578  loss 1.0975 (scene 1.0975, object 0.0000)  lr 4.81e-05  teacher entropy 0.355  18s
+    step   200/578  loss 1.0709 (scene 1.0709, object 0.0000)  lr 4.80e-05  teacher entropy 0.348  36s
+    step   300/578  loss 1.0943 (scene 1.0943, object 0.0000)  lr 4.78e-05  teacher entropy 0.348  54s
+    step   400/578  loss 1.0806 (scene 1.0806, object 0.0000)  lr 4.77e-05  teacher entropy 0.341  71s
+    step   500/578  loss 1.0837 (scene 1.0837, object 0.0000)  lr 4.75e-05  teacher entropy 0.340  89s
+    step   578/578  loss 1.0840 (scene 1.0840, object 0.0000)  lr 4.74e-05  teacher entropy 0.338  102s
+  epoch 158/254  loss 1.084  scene_loss 1.084  object_loss 0  teacher_entropy 0.3381  1.7 min, checkpoint saved
+
+SSL epoch 159/254
+    step   100/578  loss 1.0325 (scene 1.0325, object 0.0000)  lr 4.73e-05  teacher entropy 0.329  18s
+    step   200/578  loss 1.0384 (scene 1.0384, object 0.0000)  lr 4.71e-05  teacher entropy 0.328  36s
+    step   300/578  loss 1.0359 (scene 1.0359, object 0.0000)  lr 4.70e-05  teacher entropy 0.330  53s
+    step   400/578  loss 1.0484 (scene 1.0484, object 0.0000)  lr 4.69e-05  teacher entropy 0.334  71s
+    step   500/578  loss 1.0627 (scene 1.0627, object 0.0000)  lr 4.67e-05  teacher entropy 0.338  89s
+    step   578/578  loss 1.0640 (scene 1.0640, object 0.0000)  lr 4.66e-05  teacher entropy 0.338  102s
+  epoch 159/254  loss 1.064  scene_loss 1.064  object_loss 0  teacher_entropy 0.3379  1.7 min, checkpoint saved
+
+SSL epoch 160/254
+    step   100/578  loss 1.0775 (scene 1.0775, object 0.0000)  lr 4.65e-05  teacher entropy 0.339  18s
+    step   200/578  loss 1.0792 (scene 1.0792, object 0.0000)  lr 4.63e-05  teacher entropy 0.339  36s
+    step   300/578  loss 1.0752 (scene 1.0752, object 0.0000)  lr 4.62e-05  teacher entropy 0.336  53s
+    step   400/578  loss 1.0667 (scene 1.0667, object 0.0000)  lr 4.60e-05  teacher entropy 0.334  71s
+    step   500/578  loss 1.0709 (scene 1.0709, object 0.0000)  lr 4.59e-05  teacher entropy 0.335  89s
+    step   578/578  loss 1.0670 (scene 1.0670, object 0.0000)  lr 4.58e-05  teacher entropy 0.335  102s
+  epoch 160/254  loss 1.067  scene_loss 1.067  object_loss 0  teacher_entropy 0.335  1.7 min, checkpoint saved
+
+SSL epoch 161/254
+    step   100/578  loss 1.0415 (scene 1.0415, object 0.0000)  lr 4.57e-05  teacher entropy 0.325  18s
+    step   200/578  loss 1.0335 (scene 1.0335, object 0.0000)  lr 4.55e-05  teacher entropy 0.327  36s
+    step   300/578  loss 1.0378 (scene 1.0378, object 0.0000)  lr 4.54e-05  teacher entropy 0.335  54s
+    step   400/578  loss 1.0466 (scene 1.0466, object 0.0000)  lr 4.52e-05  teacher entropy 0.336  71s
+    step   500/578  loss 1.0457 (scene 1.0457, object 0.0000)  lr 4.51e-05  teacher entropy 0.334  89s
+    step   578/578  loss 1.0489 (scene 1.0489, object 0.0000)  lr 4.50e-05  teacher entropy 0.333  103s
+  epoch 161/254  loss 1.049  scene_loss 1.049  object_loss 0  teacher_entropy 0.3332  1.7 min, checkpoint saved
+
+SSL epoch 162/254
+    step   100/578  loss 1.1087 (scene 1.1087, object 0.0000)  lr 4.48e-05  teacher entropy 0.346  18s
+    step   200/578  loss 1.0750 (scene 1.0750, object 0.0000)  lr 4.47e-05  teacher entropy 0.338  36s
+    step   300/578  loss 1.0644 (scene 1.0644, object 0.0000)  lr 4.46e-05  teacher entropy 0.334  54s
+    step   400/578  loss 1.0732 (scene 1.0732, object 0.0000)  lr 4.44e-05  teacher entropy 0.337  71s
+    step   500/578  loss 1.0697 (scene 1.0697, object 0.0000)  lr 4.43e-05  teacher entropy 0.335  89s
+    step   578/578  loss 1.0678 (scene 1.0678, object 0.0000)  lr 4.42e-05  teacher entropy 0.334  103s
+  epoch 162/254  loss 1.068  scene_loss 1.068  object_loss 0  teacher_entropy 0.3337  1.7 min, checkpoint saved
+
+SSL epoch 163/254
+    step   100/578  loss 1.0671 (scene 1.0671, object 0.0000)  lr 4.40e-05  teacher entropy 0.346  18s
+    step   200/578  loss 1.0783 (scene 1.0783, object 0.0000)  lr 4.39e-05  teacher entropy 0.345  36s
+    step   300/578  loss 1.0663 (scene 1.0663, object 0.0000)  lr 4.37e-05  teacher entropy 0.342  54s
+    step   400/578  loss 1.0603 (scene 1.0603, object 0.0000)  lr 4.36e-05  teacher entropy 0.339  72s
+    step   500/578  loss 1.0618 (scene 1.0618, object 0.0000)  lr 4.35e-05  teacher entropy 0.339  89s
+    step   578/578  loss 1.0544 (scene 1.0544, object 0.0000)  lr 4.34e-05  teacher entropy 0.336  103s
+  epoch 163/254  loss 1.054  scene_loss 1.054  object_loss 0  teacher_entropy 0.3356  1.7 min, checkpoint saved
+
+SSL epoch 164/254
+    step   100/578  loss 1.0871 (scene 1.0871, object 0.0000)  lr 4.32e-05  teacher entropy 0.348  18s
+    step   200/578  loss 1.0620 (scene 1.0620, object 0.0000)  lr 4.31e-05  teacher entropy 0.339  36s
+    step   300/578  loss 1.0632 (scene 1.0632, object 0.0000)  lr 4.29e-05  teacher entropy 0.339  54s
+    step   400/578  loss 1.0642 (scene 1.0642, object 0.0000)  lr 4.28e-05  teacher entropy 0.339  71s
+    step   500/578  loss 1.0586 (scene 1.0586, object 0.0000)  lr 4.27e-05  teacher entropy 0.337  89s
+    step   578/578  loss 1.0505 (scene 1.0505, object 0.0000)  lr 4.26e-05  teacher entropy 0.335  103s
+  epoch 164/254  loss 1.05  scene_loss 1.05  object_loss 0  teacher_entropy 0.3347  1.7 min, checkpoint saved
+
+SSL epoch 165/254
+    step   100/578  loss 1.0526 (scene 1.0526, object 0.0000)  lr 4.24e-05  teacher entropy 0.333  18s
+    step   200/578  loss 1.0856 (scene 1.0856, object 0.0000)  lr 4.23e-05  teacher entropy 0.336  36s
+    step   300/578  loss 1.0818 (scene 1.0818, object 0.0000)  lr 4.21e-05  teacher entropy 0.334  54s
+    step   400/578  loss 1.0765 (scene 1.0765, object 0.0000)  lr 4.20e-05  teacher entropy 0.333  71s
+    step   500/578  loss 1.0721 (scene 1.0721, object 0.0000)  lr 4.19e-05  teacher entropy 0.334  89s
+    step   578/578  loss 1.0794 (scene 1.0794, object 0.0000)  lr 4.18e-05  teacher entropy 0.335  103s
+  epoch 165/254  loss 1.079  scene_loss 1.079  object_loss 0  teacher_entropy 0.3354  1.7 min, checkpoint saved
+
+SSL epoch 166/254
+    step   100/578  loss 1.0315 (scene 1.0315, object 0.0000)  lr 4.16e-05  teacher entropy 0.326  18s
+    step   200/578  loss 1.0786 (scene 1.0786, object 0.0000)  lr 4.15e-05  teacher entropy 0.337  36s
+    step   300/578  loss 1.0772 (scene 1.0772, object 0.0000)  lr 4.13e-05  teacher entropy 0.341  54s
+    step   400/578  loss 1.0795 (scene 1.0795, object 0.0000)  lr 4.12e-05  teacher entropy 0.342  71s
+    step   500/578  loss 1.0711 (scene 1.0711, object 0.0000)  lr 4.11e-05  teacher entropy 0.341  89s
+    step   578/578  loss 1.0741 (scene 1.0741, object 0.0000)  lr 4.10e-05  teacher entropy 0.341  103s
+  epoch 166/254  loss 1.074  scene_loss 1.074  object_loss 0  teacher_entropy 0.3415  1.7 min, checkpoint saved
+
+SSL epoch 167/254
+    step   100/578  loss 1.0645 (scene 1.0645, object 0.0000)  lr 4.08e-05  teacher entropy 0.345  18s
+    step   200/578  loss 1.0615 (scene 1.0615, object 0.0000)  lr 4.07e-05  teacher entropy 0.337  36s
+    step   300/578  loss 1.0336 (scene 1.0336, object 0.0000)  lr 4.05e-05  teacher entropy 0.328  54s
+    step   400/578  loss 1.0377 (scene 1.0377, object 0.0000)  lr 4.04e-05  teacher entropy 0.325  71s
+    step   500/578  loss 1.0408 (scene 1.0408, object 0.0000)  lr 4.03e-05  teacher entropy 0.326  89s
+    step   578/578  loss 1.0403 (scene 1.0403, object 0.0000)  lr 4.02e-05  teacher entropy 0.324  103s
+  epoch 167/254  loss 1.04  scene_loss 1.04  object_loss 0  teacher_entropy 0.3238  1.7 min, checkpoint saved
+
+SSL epoch 168/254
+    step   100/578  loss 1.0237 (scene 1.0237, object 0.0000)  lr 4.00e-05  teacher entropy 0.313  18s
+    step   200/578  loss 1.0504 (scene 1.0504, object 0.0000)  lr 3.99e-05  teacher entropy 0.330  36s
+    step   300/578  loss 1.0482 (scene 1.0482, object 0.0000)  lr 3.98e-05  teacher entropy 0.334  54s
+    step   400/578  loss 1.0536 (scene 1.0536, object 0.0000)  lr 3.96e-05  teacher entropy 0.335  71s
+    step   500/578  loss 1.0574 (scene 1.0574, object 0.0000)  lr 3.95e-05  teacher entropy 0.334  89s
+    step   578/578  loss 1.0561 (scene 1.0561, object 0.0000)  lr 3.94e-05  teacher entropy 0.333  102s
+  epoch 168/254  loss 1.056  scene_loss 1.056  object_loss 0  teacher_entropy 0.3334  1.7 min, checkpoint saved
+
+SSL epoch 169/254
+    step   100/578  loss 1.0154 (scene 1.0154, object 0.0000)  lr 3.92e-05  teacher entropy 0.314  18s
+    step   200/578  loss 1.0207 (scene 1.0207, object 0.0000)  lr 3.91e-05  teacher entropy 0.316  36s
+    step   300/578  loss 1.0346 (scene 1.0346, object 0.0000)  lr 3.90e-05  teacher entropy 0.322  54s
+    step   400/578  loss 1.0357 (scene 1.0357, object 0.0000)  lr 3.88e-05  teacher entropy 0.323  71s
+    step   500/578  loss 1.0347 (scene 1.0347, object 0.0000)  lr 3.87e-05  teacher entropy 0.325  89s
+    step   578/578  loss 1.0277 (scene 1.0277, object 0.0000)  lr 3.86e-05  teacher entropy 0.322  103s
+  epoch 169/254  loss 1.028  scene_loss 1.028  object_loss 0  teacher_entropy 0.3218  1.7 min, checkpoint saved
+
+SSL epoch 170/254
+    step   100/578  loss 1.0269 (scene 1.0269, object 0.0000)  lr 3.85e-05  teacher entropy 0.323  18s
+    step   200/578  loss 1.0129 (scene 1.0129, object 0.0000)  lr 3.83e-05  teacher entropy 0.322  36s
+    step   300/578  loss 1.0186 (scene 1.0186, object 0.0000)  lr 3.82e-05  teacher entropy 0.326  54s
+    step   400/578  loss 1.0260 (scene 1.0260, object 0.0000)  lr 3.80e-05  teacher entropy 0.329  71s
+    step   500/578  loss 1.0311 (scene 1.0311, object 0.0000)  lr 3.79e-05  teacher entropy 0.330  89s
+    step   578/578  loss 1.0315 (scene 1.0315, object 0.0000)  lr 3.78e-05  teacher entropy 0.329  103s
+  epoch 170/254  loss 1.032  scene_loss 1.032  object_loss 0  teacher_entropy 0.3286  1.7 min, checkpoint saved
+
+SSL epoch 171/254
+    step   100/578  loss 1.0012 (scene 1.0012, object 0.0000)  lr 3.77e-05  teacher entropy 0.307  18s
+    step   200/578  loss 1.0036 (scene 1.0036, object 0.0000)  lr 3.75e-05  teacher entropy 0.308  36s
+    step   300/578  loss 1.0153 (scene 1.0153, object 0.0000)  lr 3.74e-05  teacher entropy 0.311  54s
+    step   400/578  loss 1.0133 (scene 1.0133, object 0.0000)  lr 3.73e-05  teacher entropy 0.312  71s
+    step   500/578  loss 1.0166 (scene 1.0166, object 0.0000)  lr 3.71e-05  teacher entropy 0.315  89s
+    step   578/578  loss 1.0231 (scene 1.0231, object 0.0000)  lr 3.70e-05  teacher entropy 0.317  103s
+  epoch 171/254  loss 1.023  scene_loss 1.023  object_loss 0  teacher_entropy 0.3168  1.7 min, checkpoint saved
+
+SSL epoch 172/254
+    step   100/578  loss 1.0678 (scene 1.0678, object 0.0000)  lr 3.69e-05  teacher entropy 0.333  18s
+    step   200/578  loss 1.0558 (scene 1.0558, object 0.0000)  lr 3.68e-05  teacher entropy 0.328  36s
+    step   300/578  loss 1.0514 (scene 1.0514, object 0.0000)  lr 3.66e-05  teacher entropy 0.335  54s
+    step   400/578  loss 1.0473 (scene 1.0473, object 0.0000)  lr 3.65e-05  teacher entropy 0.329  71s
+    step   500/578  loss 1.0451 (scene 1.0451, object 0.0000)  lr 3.64e-05  teacher entropy 0.329  89s
+    step   578/578  loss 1.0495 (scene 1.0495, object 0.0000)  lr 3.63e-05  teacher entropy 0.331  103s
+  epoch 172/254  loss 1.049  scene_loss 1.049  object_loss 0  teacher_entropy 0.3314  1.7 min, checkpoint saved
+
+SSL epoch 173/254
+    step   100/578  loss 1.0692 (scene 1.0692, object 0.0000)  lr 3.61e-05  teacher entropy 0.328  18s
+    step   200/578  loss 1.0424 (scene 1.0424, object 0.0000)  lr 3.60e-05  teacher entropy 0.315  36s
+    step   300/578  loss 1.0469 (scene 1.0469, object 0.0000)  lr 3.59e-05  teacher entropy 0.323  54s
+    step   400/578  loss 1.0427 (scene 1.0427, object 0.0000)  lr 3.57e-05  teacher entropy 0.321  71s
+    step   500/578  loss 1.0327 (scene 1.0327, object 0.0000)  lr 3.56e-05  teacher entropy 0.320  89s
+    step   578/578  loss 1.0284 (scene 1.0284, object 0.0000)  lr 3.55e-05  teacher entropy 0.321  103s
+  epoch 173/254  loss 1.028  scene_loss 1.028  object_loss 0  teacher_entropy 0.3212  1.7 min, checkpoint saved
+
+SSL epoch 174/254
+    step   100/578  loss 1.0805 (scene 1.0805, object 0.0000)  lr 3.54e-05  teacher entropy 0.338  18s
+    step   200/578  loss 1.0750 (scene 1.0750, object 0.0000)  lr 3.52e-05  teacher entropy 0.337  36s
+    step   300/578  loss 1.0674 (scene 1.0674, object 0.0000)  lr 3.51e-05  teacher entropy 0.339  54s
+    step   400/578  loss 1.0555 (scene 1.0555, object 0.0000)  lr 3.50e-05  teacher entropy 0.333  71s
+    step   500/578  loss 1.0501 (scene 1.0501, object 0.0000)  lr 3.48e-05  teacher entropy 0.331  89s
+    step   578/578  loss 1.0455 (scene 1.0455, object 0.0000)  lr 3.47e-05  teacher entropy 0.328  103s
+  epoch 174/254  loss 1.046  scene_loss 1.046  object_loss 0  teacher_entropy 0.3282  1.7 min, checkpoint saved
+
+SSL epoch 175/254
+    step   100/578  loss 1.0374 (scene 1.0374, object 0.0000)  lr 3.46e-05  teacher entropy 0.330  18s
+    step   200/578  loss 1.0346 (scene 1.0346, object 0.0000)  lr 3.45e-05  teacher entropy 0.323  36s
+    step   300/578  loss 1.0291 (scene 1.0291, object 0.0000)  lr 3.43e-05  teacher entropy 0.321  53s
+    step   400/578  loss 1.0334 (scene 1.0334, object 0.0000)  lr 3.42e-05  teacher entropy 0.321  71s
+    step   500/578  loss 1.0244 (scene 1.0244, object 0.0000)  lr 3.41e-05  teacher entropy 0.319  89s
+    step   578/578  loss 1.0273 (scene 1.0273, object 0.0000)  lr 3.40e-05  teacher entropy 0.320  102s
+  epoch 175/254  loss 1.027  scene_loss 1.027  object_loss 0  teacher_entropy 0.3204  1.7 min, checkpoint saved
+
+SSL epoch 176/254
+    step   100/578  loss 1.0348 (scene 1.0348, object 0.0000)  lr 3.39e-05  teacher entropy 0.328  18s
+    step   200/578  loss 1.0580 (scene 1.0580, object 0.0000)  lr 3.37e-05  teacher entropy 0.336  36s
+    step   300/578  loss 1.0561 (scene 1.0561, object 0.0000)  lr 3.36e-05  teacher entropy 0.329  54s
+    step   400/578  loss 1.0452 (scene 1.0452, object 0.0000)  lr 3.35e-05  teacher entropy 0.327  71s
+    step   500/578  loss 1.0484 (scene 1.0484, object 0.0000)  lr 3.33e-05  teacher entropy 0.329  89s
+    step   578/578  loss 1.0481 (scene 1.0481, object 0.0000)  lr 3.32e-05  teacher entropy 0.325  103s
+  epoch 176/254  loss 1.048  scene_loss 1.048  object_loss 0  teacher_entropy 0.3252  1.7 min, checkpoint saved
+
+SSL epoch 177/254
+    step   100/578  loss 1.0337 (scene 1.0337, object 0.0000)  lr 3.31e-05  teacher entropy 0.319  18s
+    step   200/578  loss 1.0339 (scene 1.0339, object 0.0000)  lr 3.30e-05  teacher entropy 0.318  36s
+    step   300/578  loss 1.0291 (scene 1.0291, object 0.0000)  lr 3.29e-05  teacher entropy 0.318  54s
+    step   400/578  loss 1.0359 (scene 1.0359, object 0.0000)  lr 3.27e-05  teacher entropy 0.319  71s
+    step   500/578  loss 1.0347 (scene 1.0347, object 0.0000)  lr 3.26e-05  teacher entropy 0.321  89s
+    step   578/578  loss 1.0361 (scene 1.0361, object 0.0000)  lr 3.25e-05  teacher entropy 0.321  103s
+  epoch 177/254  loss 1.036  scene_loss 1.036  object_loss 0  teacher_entropy 0.3211  1.7 min, checkpoint saved
+
+SSL epoch 178/254
+    step   100/578  loss 1.0451 (scene 1.0451, object 0.0000)  lr 3.24e-05  teacher entropy 0.318  18s
+    step   200/578  loss 1.0133 (scene 1.0133, object 0.0000)  lr 3.22e-05  teacher entropy 0.311  36s
+    step   300/578  loss 1.0123 (scene 1.0123, object 0.0000)  lr 3.21e-05  teacher entropy 0.313  54s
+    step   400/578  loss 1.0216 (scene 1.0216, object 0.0000)  lr 3.20e-05  teacher entropy 0.317  71s
+    step   500/578  loss 1.0123 (scene 1.0123, object 0.0000)  lr 3.19e-05  teacher entropy 0.315  89s
+    step   578/578  loss 1.0159 (scene 1.0159, object 0.0000)  lr 3.18e-05  teacher entropy 0.317  103s
+  epoch 178/254  loss 1.016  scene_loss 1.016  object_loss 0  teacher_entropy 0.3166  1.7 min, checkpoint saved
+
+SSL epoch 179/254
+    step   100/578  loss 1.0699 (scene 1.0699, object 0.0000)  lr 3.16e-05  teacher entropy 0.327  18s
+    step   200/578  loss 1.0709 (scene 1.0709, object 0.0000)  lr 3.15e-05  teacher entropy 0.327  36s
+    step   300/578  loss 1.0517 (scene 1.0517, object 0.0000)  lr 3.14e-05  teacher entropy 0.325  54s
+    step   400/578  loss 1.0366 (scene 1.0366, object 0.0000)  lr 3.12e-05  teacher entropy 0.322  71s
+    step   500/578  loss 1.0411 (scene 1.0411, object 0.0000)  lr 3.11e-05  teacher entropy 0.323  89s
+    step   578/578  loss 1.0475 (scene 1.0475, object 0.0000)  lr 3.10e-05  teacher entropy 0.324  103s
+  epoch 179/254  loss 1.048  scene_loss 1.048  object_loss 0  teacher_entropy 0.324  1.7 min, checkpoint saved
+
+SSL epoch 180/254
+    step   100/578  loss 1.0192 (scene 1.0192, object 0.0000)  lr 3.09e-05  teacher entropy 0.316  18s
+    step   200/578  loss 1.0110 (scene 1.0110, object 0.0000)  lr 3.08e-05  teacher entropy 0.309  36s
+    step   300/578  loss 0.9948 (scene 0.9948, object 0.0000)  lr 3.06e-05  teacher entropy 0.306  54s
+    step   400/578  loss 1.0111 (scene 1.0111, object 0.0000)  lr 3.05e-05  teacher entropy 0.311  71s
+    step   500/578  loss 1.0130 (scene 1.0130, object 0.0000)  lr 3.04e-05  teacher entropy 0.311  89s
+    step   578/578  loss 1.0266 (scene 1.0266, object 0.0000)  lr 3.03e-05  teacher entropy 0.315  103s
+  epoch 180/254  loss 1.027  scene_loss 1.027  object_loss 0  teacher_entropy 0.3154  1.7 min, checkpoint saved
+
+SSL epoch 181/254
+    step   100/578  loss 0.9650 (scene 0.9650, object 0.0000)  lr 3.02e-05  teacher entropy 0.305  18s
+    step   200/578  loss 0.9989 (scene 0.9989, object 0.0000)  lr 3.00e-05  teacher entropy 0.317  36s
+    step   300/578  loss 0.9862 (scene 0.9862, object 0.0000)  lr 2.99e-05  teacher entropy 0.313  54s
+    step   400/578  loss 0.9972 (scene 0.9972, object 0.0000)  lr 2.98e-05  teacher entropy 0.314  71s
+    step   500/578  loss 1.0134 (scene 1.0134, object 0.0000)  lr 2.97e-05  teacher entropy 0.317  89s
+    step   578/578  loss 1.0173 (scene 1.0173, object 0.0000)  lr 2.96e-05  teacher entropy 0.316  103s
+  epoch 181/254  loss 1.017  scene_loss 1.017  object_loss 0  teacher_entropy 0.3162  1.7 min, checkpoint saved
+
+SSL epoch 182/254
+    step   100/578  loss 1.0432 (scene 1.0432, object 0.0000)  lr 2.95e-05  teacher entropy 0.309  18s
+    step   200/578  loss 1.0224 (scene 1.0224, object 0.0000)  lr 2.93e-05  teacher entropy 0.313  36s
+    step   300/578  loss 1.0166 (scene 1.0166, object 0.0000)  lr 2.92e-05  teacher entropy 0.313  54s
+    step   400/578  loss 1.0225 (scene 1.0225, object 0.0000)  lr 2.91e-05  teacher entropy 0.311  71s
+    step   500/578  loss 1.0201 (scene 1.0201, object 0.0000)  lr 2.90e-05  teacher entropy 0.312  89s
+    step   578/578  loss 1.0182 (scene 1.0182, object 0.0000)  lr 2.89e-05  teacher entropy 0.311  103s
+  epoch 182/254  loss 1.018  scene_loss 1.018  object_loss 0  teacher_entropy 0.3109  1.7 min, checkpoint saved
+
+SSL epoch 183/254
+    step   100/578  loss 0.9673 (scene 0.9673, object 0.0000)  lr 2.87e-05  teacher entropy 0.307  18s
+    step   200/578  loss 1.0080 (scene 1.0080, object 0.0000)  lr 2.86e-05  teacher entropy 0.316  36s
+    step   300/578  loss 1.0110 (scene 1.0110, object 0.0000)  lr 2.85e-05  teacher entropy 0.313  54s
+    step   400/578  loss 1.0110 (scene 1.0110, object 0.0000)  lr 2.84e-05  teacher entropy 0.309  71s
+    step   500/578  loss 1.0118 (scene 1.0118, object 0.0000)  lr 2.83e-05  teacher entropy 0.309  89s
+    step   578/578  loss 1.0156 (scene 1.0156, object 0.0000)  lr 2.82e-05  teacher entropy 0.310  103s
+  epoch 183/254  loss 1.016  scene_loss 1.016  object_loss 0  teacher_entropy 0.3101  1.7 min, checkpoint saved
+
+SSL epoch 184/254
+    step   100/578  loss 1.0360 (scene 1.0360, object 0.0000)  lr 2.80e-05  teacher entropy 0.334  18s
+    step   200/578  loss 1.0320 (scene 1.0320, object 0.0000)  lr 2.79e-05  teacher entropy 0.325  36s
+    step   300/578  loss 1.0290 (scene 1.0290, object 0.0000)  lr 2.78e-05  teacher entropy 0.326  54s
+    step   400/578  loss 1.0250 (scene 1.0250, object 0.0000)  lr 2.77e-05  teacher entropy 0.326  72s
+    step   500/578  loss 1.0325 (scene 1.0325, object 0.0000)  lr 2.76e-05  teacher entropy 0.327  89s
+    step   578/578  loss 1.0259 (scene 1.0259, object 0.0000)  lr 2.75e-05  teacher entropy 0.324  103s
+  epoch 184/254  loss 1.026  scene_loss 1.026  object_loss 0  teacher_entropy 0.3238  1.7 min, checkpoint saved
+
+SSL epoch 185/254
+    step   100/578  loss 1.0252 (scene 1.0252, object 0.0000)  lr 2.73e-05  teacher entropy 0.329  18s
+    step   200/578  loss 1.0366 (scene 1.0366, object 0.0000)  lr 2.72e-05  teacher entropy 0.324  36s
+    step   300/578  loss 1.0494 (scene 1.0494, object 0.0000)  lr 2.71e-05  teacher entropy 0.326  54s
+    step   400/578  loss 1.0469 (scene 1.0469, object 0.0000)  lr 2.70e-05  teacher entropy 0.324  71s
+    step   500/578  loss 1.0367 (scene 1.0367, object 0.0000)  lr 2.69e-05  teacher entropy 0.320  89s
+    step   578/578  loss 1.0287 (scene 1.0287, object 0.0000)  lr 2.68e-05  teacher entropy 0.316  103s
+  epoch 185/254  loss 1.029  scene_loss 1.029  object_loss 0  teacher_entropy 0.3162  1.7 min, checkpoint saved
+
+SSL epoch 186/254
+    step   100/578  loss 0.9957 (scene 0.9957, object 0.0000)  lr 2.66e-05  teacher entropy 0.311  18s
+    step   200/578  loss 1.0150 (scene 1.0150, object 0.0000)  lr 2.65e-05  teacher entropy 0.316  36s
+    step   300/578  loss 1.0237 (scene 1.0237, object 0.0000)  lr 2.64e-05  teacher entropy 0.316  53s
+    step   400/578  loss 1.0150 (scene 1.0150, object 0.0000)  lr 2.63e-05  teacher entropy 0.315  71s
+    step   500/578  loss 1.0125 (scene 1.0125, object 0.0000)  lr 2.62e-05  teacher entropy 0.316  89s
+    step   578/578  loss 1.0126 (scene 1.0126, object 0.0000)  lr 2.61e-05  teacher entropy 0.317  102s
+  epoch 186/254  loss 1.013  scene_loss 1.013  object_loss 0  teacher_entropy 0.3167  1.7 min, checkpoint saved
+
+SSL epoch 187/254
+    step   100/578  loss 0.9884 (scene 0.9884, object 0.0000)  lr 2.60e-05  teacher entropy 0.307  18s
+    step   200/578  loss 0.9966 (scene 0.9966, object 0.0000)  lr 2.58e-05  teacher entropy 0.312  36s
+    step   300/578  loss 1.0061 (scene 1.0061, object 0.0000)  lr 2.57e-05  teacher entropy 0.314  53s
+    step   400/578  loss 1.0008 (scene 1.0008, object 0.0000)  lr 2.56e-05  teacher entropy 0.313  71s
+    step   500/578  loss 1.0063 (scene 1.0063, object 0.0000)  lr 2.55e-05  teacher entropy 0.314  89s
+    step   578/578  loss 1.0036 (scene 1.0036, object 0.0000)  lr 2.54e-05  teacher entropy 0.313  102s
+  epoch 187/254  loss 1.004  scene_loss 1.004  object_loss 0  teacher_entropy 0.3128  1.7 min, checkpoint saved
+
+SSL epoch 188/254
+    step   100/578  loss 1.0729 (scene 1.0729, object 0.0000)  lr 2.53e-05  teacher entropy 0.357  18s
+    step   200/578  loss 1.0497 (scene 1.0497, object 0.0000)  lr 2.52e-05  teacher entropy 0.339  36s
+    step   300/578  loss 1.0348 (scene 1.0348, object 0.0000)  lr 2.50e-05  teacher entropy 0.334  54s
+    step   400/578  loss 1.0270 (scene 1.0270, object 0.0000)  lr 2.49e-05  teacher entropy 0.329  71s
+    step   500/578  loss 1.0256 (scene 1.0256, object 0.0000)  lr 2.48e-05  teacher entropy 0.328  89s
+    step   578/578  loss 1.0204 (scene 1.0204, object 0.0000)  lr 2.47e-05  teacher entropy 0.324  103s
+  epoch 188/254  loss 1.02  scene_loss 1.02  object_loss 0  teacher_entropy 0.3241  1.7 min, checkpoint saved
+
+SSL epoch 189/254
+    step   100/578  loss 1.0098 (scene 1.0098, object 0.0000)  lr 2.46e-05  teacher entropy 0.312  18s
+    step   200/578  loss 1.0204 (scene 1.0204, object 0.0000)  lr 2.45e-05  teacher entropy 0.316  36s
+    step   300/578  loss 1.0281 (scene 1.0281, object 0.0000)  lr 2.44e-05  teacher entropy 0.320  54s
+    step   400/578  loss 1.0349 (scene 1.0349, object 0.0000)  lr 2.43e-05  teacher entropy 0.322  71s
+    step   500/578  loss 1.0203 (scene 1.0203, object 0.0000)  lr 2.41e-05  teacher entropy 0.317  89s
+    step   578/578  loss 1.0046 (scene 1.0046, object 0.0000)  lr 2.41e-05  teacher entropy 0.314  102s
+  epoch 189/254  loss 1.005  scene_loss 1.005  object_loss 0  teacher_entropy 0.3138  1.7 min, checkpoint saved
+
+SSL epoch 190/254
+    step   100/578  loss 1.0165 (scene 1.0165, object 0.0000)  lr 2.39e-05  teacher entropy 0.315  18s
+    step   200/578  loss 0.9989 (scene 0.9989, object 0.0000)  lr 2.38e-05  teacher entropy 0.307  36s
+    step   300/578  loss 1.0141 (scene 1.0141, object 0.0000)  lr 2.37e-05  teacher entropy 0.311  53s
+    step   400/578  loss 1.0101 (scene 1.0101, object 0.0000)  lr 2.36e-05  teacher entropy 0.310  71s
+    step   500/578  loss 1.0112 (scene 1.0112, object 0.0000)  lr 2.35e-05  teacher entropy 0.310  89s
+    step   578/578  loss 1.0130 (scene 1.0130, object 0.0000)  lr 2.34e-05  teacher entropy 0.311  102s
+  epoch 190/254  loss 1.013  scene_loss 1.013  object_loss 0  teacher_entropy 0.3114  1.7 min, checkpoint saved
+
+SSL epoch 191/254
+    step   100/578  loss 1.0279 (scene 1.0279, object 0.0000)  lr 2.33e-05  teacher entropy 0.321  18s
+    step   200/578  loss 1.0381 (scene 1.0381, object 0.0000)  lr 2.32e-05  teacher entropy 0.324  36s
+    step   300/578  loss 1.0380 (scene 1.0380, object 0.0000)  lr 2.31e-05  teacher entropy 0.325  53s
+    step   400/578  loss 1.0314 (scene 1.0314, object 0.0000)  lr 2.30e-05  teacher entropy 0.320  71s
+    step   500/578  loss 1.0263 (scene 1.0263, object 0.0000)  lr 2.28e-05  teacher entropy 0.321  89s
+    step   578/578  loss 1.0231 (scene 1.0231, object 0.0000)  lr 2.28e-05  teacher entropy 0.320  102s
+  epoch 191/254  loss 1.023  scene_loss 1.023  object_loss 0  teacher_entropy 0.3198  1.7 min, checkpoint saved
+
+SSL epoch 192/254
+    step   100/578  loss 1.0039 (scene 1.0039, object 0.0000)  lr 2.26e-05  teacher entropy 0.317  18s
+    step   200/578  loss 0.9911 (scene 0.9911, object 0.0000)  lr 2.25e-05  teacher entropy 0.321  36s
+    step   300/578  loss 0.9969 (scene 0.9969, object 0.0000)  lr 2.24e-05  teacher entropy 0.315  53s
+    step   400/578  loss 0.9912 (scene 0.9912, object 0.0000)  lr 2.23e-05  teacher entropy 0.313  71s
+    step   500/578  loss 0.9960 (scene 0.9960, object 0.0000)  lr 2.22e-05  teacher entropy 0.312  89s
+    step   578/578  loss 0.9979 (scene 0.9979, object 0.0000)  lr 2.21e-05  teacher entropy 0.313  102s
+  epoch 192/254  loss 0.9979  scene_loss 0.9979  object_loss 0  teacher_entropy 0.3128  1.7 min, checkpoint saved
+
+SSL epoch 193/254
+    step   100/578  loss 1.0283 (scene 1.0283, object 0.0000)  lr 2.20e-05  teacher entropy 0.309  18s
+    step   200/578  loss 1.0240 (scene 1.0240, object 0.0000)  lr 2.19e-05  teacher entropy 0.319  36s
+    step   300/578  loss 1.0114 (scene 1.0114, object 0.0000)  lr 2.18e-05  teacher entropy 0.315  54s
+    step   400/578  loss 1.0112 (scene 1.0112, object 0.0000)  lr 2.17e-05  teacher entropy 0.313  71s
+    step   500/578  loss 1.0126 (scene 1.0126, object 0.0000)  lr 2.16e-05  teacher entropy 0.315  89s
+    step   578/578  loss 1.0132 (scene 1.0132, object 0.0000)  lr 2.15e-05  teacher entropy 0.314  103s
+  epoch 193/254  loss 1.013  scene_loss 1.013  object_loss 0  teacher_entropy 0.3141  1.7 min, checkpoint saved
+
+SSL epoch 194/254
+    step   100/578  loss 0.9928 (scene 0.9928, object 0.0000)  lr 2.14e-05  teacher entropy 0.296  18s
+    step   200/578  loss 1.0034 (scene 1.0034, object 0.0000)  lr 2.13e-05  teacher entropy 0.303  36s
+    step   300/578  loss 1.0074 (scene 1.0074, object 0.0000)  lr 2.11e-05  teacher entropy 0.301  53s
+    step   400/578  loss 0.9991 (scene 0.9991, object 0.0000)  lr 2.10e-05  teacher entropy 0.302  71s
+    step   500/578  loss 1.0013 (scene 1.0013, object 0.0000)  lr 2.09e-05  teacher entropy 0.303  89s
+    step   578/578  loss 1.0112 (scene 1.0112, object 0.0000)  lr 2.08e-05  teacher entropy 0.306  102s
+  epoch 194/254  loss 1.011  scene_loss 1.011  object_loss 0  teacher_entropy 0.3059  1.7 min, checkpoint saved
+
+SSL epoch 195/254
+    step   100/578  loss 1.0485 (scene 1.0485, object 0.0000)  lr 2.07e-05  teacher entropy 0.323  18s
+    step   200/578  loss 1.0102 (scene 1.0102, object 0.0000)  lr 2.06e-05  teacher entropy 0.312  36s
+    step   300/578  loss 1.0054 (scene 1.0054, object 0.0000)  lr 2.05e-05  teacher entropy 0.314  53s
+    step   400/578  loss 0.9996 (scene 0.9996, object 0.0000)  lr 2.04e-05  teacher entropy 0.311  71s
+    step   500/578  loss 1.0003 (scene 1.0003, object 0.0000)  lr 2.03e-05  teacher entropy 0.309  88s
+    step   578/578  loss 0.9986 (scene 0.9986, object 0.0000)  lr 2.02e-05  teacher entropy 0.309  102s
+  epoch 195/254  loss 0.9986  scene_loss 0.9986  object_loss 0  teacher_entropy 0.3091  1.7 min, checkpoint saved
+
+SSL epoch 196/254
+    step   100/578  loss 1.0750 (scene 1.0750, object 0.0000)  lr 2.01e-05  teacher entropy 0.328  18s
+    step   200/578  loss 1.0766 (scene 1.0766, object 0.0000)  lr 2.00e-05  teacher entropy 0.329  36s
+    step   300/578  loss 1.0386 (scene 1.0386, object 0.0000)  lr 1.99e-05  teacher entropy 0.319  54s
+    step   400/578  loss 1.0243 (scene 1.0243, object 0.0000)  lr 1.98e-05  teacher entropy 0.314  71s
+    step   500/578  loss 1.0232 (scene 1.0232, object 0.0000)  lr 1.97e-05  teacher entropy 0.312  89s
+    step   578/578  loss 1.0140 (scene 1.0140, object 0.0000)  lr 1.96e-05  teacher entropy 0.310  103s
+  epoch 196/254  loss 1.014  scene_loss 1.014  object_loss 0  teacher_entropy 0.3101  1.7 min, checkpoint saved
+
+SSL epoch 197/254
+    step   100/578  loss 1.0289 (scene 1.0289, object 0.0000)  lr 1.95e-05  teacher entropy 0.319  18s
+    step   200/578  loss 1.0055 (scene 1.0055, object 0.0000)  lr 1.94e-05  teacher entropy 0.307  36s
+    step   300/578  loss 0.9968 (scene 0.9968, object 0.0000)  lr 1.93e-05  teacher entropy 0.303  53s
+    step   400/578  loss 0.9857 (scene 0.9857, object 0.0000)  lr 1.92e-05  teacher entropy 0.301  71s
+    step   500/578  loss 0.9977 (scene 0.9977, object 0.0000)  lr 1.91e-05  teacher entropy 0.305  89s
+    step   578/578  loss 0.9964 (scene 0.9964, object 0.0000)  lr 1.90e-05  teacher entropy 0.305  102s
+  epoch 197/254  loss 0.9964  scene_loss 0.9964  object_loss 0  teacher_entropy 0.3049  1.7 min, checkpoint saved
+
+SSL epoch 198/254
+    step   100/578  loss 1.0250 (scene 1.0250, object 0.0000)  lr 1.89e-05  teacher entropy 0.317  18s
+    step   200/578  loss 1.0011 (scene 1.0011, object 0.0000)  lr 1.88e-05  teacher entropy 0.312  36s
+    step   300/578  loss 0.9998 (scene 0.9998, object 0.0000)  lr 1.87e-05  teacher entropy 0.309  53s
+    step   400/578  loss 1.0160 (scene 1.0160, object 0.0000)  lr 1.86e-05  teacher entropy 0.313  71s
+    step   500/578  loss 1.0083 (scene 1.0083, object 0.0000)  lr 1.85e-05  teacher entropy 0.309  89s
+    step   578/578  loss 1.0053 (scene 1.0053, object 0.0000)  lr 1.84e-05  teacher entropy 0.307  102s
+  epoch 198/254  loss 1.005  scene_loss 1.005  object_loss 0  teacher_entropy 0.3073  1.7 min, checkpoint saved
+
+SSL epoch 199/254
+    step   100/578  loss 1.0377 (scene 1.0377, object 0.0000)  lr 1.83e-05  teacher entropy 0.328  18s
+    step   200/578  loss 0.9962 (scene 0.9962, object 0.0000)  lr 1.82e-05  teacher entropy 0.314  36s
+    step   300/578  loss 0.9990 (scene 0.9990, object 0.0000)  lr 1.81e-05  teacher entropy 0.312  54s
+    step   400/578  loss 0.9910 (scene 0.9910, object 0.0000)  lr 1.80e-05  teacher entropy 0.308  71s
+    step   500/578  loss 0.9977 (scene 0.9977, object 0.0000)  lr 1.79e-05  teacher entropy 0.310  89s
+    step   578/578  loss 1.0048 (scene 1.0048, object 0.0000)  lr 1.78e-05  teacher entropy 0.311  103s
+  epoch 199/254  loss 1.005  scene_loss 1.005  object_loss 0  teacher_entropy 0.3112  1.7 min, checkpoint saved
+
+SSL epoch 200/254
+    step   100/578  loss 1.0153 (scene 1.0153, object 0.0000)  lr 1.77e-05  teacher entropy 0.322  18s
+    step   200/578  loss 0.9994 (scene 0.9994, object 0.0000)  lr 1.76e-05  teacher entropy 0.317  36s
+    step   300/578  loss 1.0019 (scene 1.0019, object 0.0000)  lr 1.75e-05  teacher entropy 0.318  54s
+    step   400/578  loss 1.0050 (scene 1.0050, object 0.0000)  lr 1.74e-05  teacher entropy 0.318  72s
+    step   500/578  loss 1.0112 (scene 1.0112, object 0.0000)  lr 1.73e-05  teacher entropy 0.319  89s
+    step   578/578  loss 1.0084 (scene 1.0084, object 0.0000)  lr 1.72e-05  teacher entropy 0.318  103s
+  epoch 200/254  loss 1.008  scene_loss 1.008  object_loss 0  teacher_entropy 0.3183  1.7 min, checkpoint saved
+
+SSL epoch 201/254
+    step   100/578  loss 1.0001 (scene 1.0001, object 0.0000)  lr 1.72e-05  teacher entropy 0.314  18s
+    step   200/578  loss 0.9954 (scene 0.9954, object 0.0000)  lr 1.71e-05  teacher entropy 0.314  36s
+    step   300/578  loss 0.9949 (scene 0.9949, object 0.0000)  lr 1.70e-05  teacher entropy 0.315  54s
+    step   400/578  loss 0.9855 (scene 0.9855, object 0.0000)  lr 1.69e-05  teacher entropy 0.309  72s
+    step   500/578  loss 0.9965 (scene 0.9965, object 0.0000)  lr 1.68e-05  teacher entropy 0.311  89s
+    step   578/578  loss 1.0039 (scene 1.0039, object 0.0000)  lr 1.67e-05  teacher entropy 0.310  103s
+  epoch 201/254  loss 1.004  scene_loss 1.004  object_loss 0  teacher_entropy 0.31  1.7 min, checkpoint saved
+
+SSL epoch 202/254
+    step   100/578  loss 1.0270 (scene 1.0270, object 0.0000)  lr 1.66e-05  teacher entropy 0.301  18s
+    step   200/578  loss 1.0014 (scene 1.0014, object 0.0000)  lr 1.65e-05  teacher entropy 0.301  36s
+    step   300/578  loss 0.9949 (scene 0.9949, object 0.0000)  lr 1.64e-05  teacher entropy 0.303  54s
+    step   400/578  loss 0.9973 (scene 0.9973, object 0.0000)  lr 1.63e-05  teacher entropy 0.309  71s
+    step   500/578  loss 0.9917 (scene 0.9917, object 0.0000)  lr 1.62e-05  teacher entropy 0.305  89s
+    step   578/578  loss 0.9896 (scene 0.9896, object 0.0000)  lr 1.61e-05  teacher entropy 0.304  103s
+  epoch 202/254  loss 0.9896  scene_loss 0.9896  object_loss 0  teacher_entropy 0.3042  1.7 min, checkpoint saved
+
+SSL epoch 203/254
+    step   100/578  loss 0.9679 (scene 0.9679, object 0.0000)  lr 1.60e-05  teacher entropy 0.299  18s
+    step   200/578  loss 0.9749 (scene 0.9749, object 0.0000)  lr 1.59e-05  teacher entropy 0.304  36s
+    step   300/578  loss 0.9928 (scene 0.9928, object 0.0000)  lr 1.58e-05  teacher entropy 0.314  53s
+    step   400/578  loss 1.0012 (scene 1.0012, object 0.0000)  lr 1.57e-05  teacher entropy 0.313  71s
+    step   500/578  loss 1.0045 (scene 1.0045, object 0.0000)  lr 1.56e-05  teacher entropy 0.311  89s
+    step   578/578  loss 0.9987 (scene 0.9987, object 0.0000)  lr 1.56e-05  teacher entropy 0.309  102s
+  epoch 203/254  loss 0.9987  scene_loss 0.9987  object_loss 0  teacher_entropy 0.309  1.7 min, checkpoint saved
+
+SSL epoch 204/254
+    step   100/578  loss 1.0181 (scene 1.0181, object 0.0000)  lr 1.55e-05  teacher entropy 0.318  18s
+    step   200/578  loss 1.0094 (scene 1.0094, object 0.0000)  lr 1.54e-05  teacher entropy 0.315  36s
+    step   300/578  loss 1.0074 (scene 1.0074, object 0.0000)  lr 1.53e-05  teacher entropy 0.316  54s
+    step   400/578  loss 1.0124 (scene 1.0124, object 0.0000)  lr 1.52e-05  teacher entropy 0.315  71s
+    step   500/578  loss 0.9984 (scene 0.9984, object 0.0000)  lr 1.51e-05  teacher entropy 0.309  89s
+    step   578/578  loss 0.9937 (scene 0.9937, object 0.0000)  lr 1.50e-05  teacher entropy 0.306  103s
+  epoch 204/254  loss 0.9937  scene_loss 0.9937  object_loss 0  teacher_entropy 0.3063  1.7 min, checkpoint saved
+
+SSL epoch 205/254
+    step   100/578  loss 0.9541 (scene 0.9541, object 0.0000)  lr 1.49e-05  teacher entropy 0.302  18s
+    step   200/578  loss 0.9842 (scene 0.9842, object 0.0000)  lr 1.48e-05  teacher entropy 0.305  36s
+    step   300/578  loss 0.9853 (scene 0.9853, object 0.0000)  lr 1.47e-05  teacher entropy 0.305  54s
+    step   400/578  loss 0.9972 (scene 0.9972, object 0.0000)  lr 1.47e-05  teacher entropy 0.311  71s
+    step   500/578  loss 1.0043 (scene 1.0043, object 0.0000)  lr 1.46e-05  teacher entropy 0.313  89s
+    step   578/578  loss 1.0088 (scene 1.0088, object 0.0000)  lr 1.45e-05  teacher entropy 0.314  103s
+  epoch 205/254  loss 1.009  scene_loss 1.009  object_loss 0  teacher_entropy 0.3139  1.7 min, checkpoint saved
+
+SSL epoch 206/254
+    step   100/578  loss 0.9895 (scene 0.9895, object 0.0000)  lr 1.44e-05  teacher entropy 0.303  18s
+    step   200/578  loss 0.9843 (scene 0.9843, object 0.0000)  lr 1.43e-05  teacher entropy 0.305  36s
+    step   300/578  loss 0.9807 (scene 0.9807, object 0.0000)  lr 1.42e-05  teacher entropy 0.304  54s
+    step   400/578  loss 0.9878 (scene 0.9878, object 0.0000)  lr 1.41e-05  teacher entropy 0.305  71s
+    step   500/578  loss 0.9867 (scene 0.9867, object 0.0000)  lr 1.40e-05  teacher entropy 0.305  89s
+    step   578/578  loss 0.9921 (scene 0.9921, object 0.0000)  lr 1.40e-05  teacher entropy 0.308  103s
+  epoch 206/254  loss 0.9921  scene_loss 0.9921  object_loss 0  teacher_entropy 0.3077  1.7 min, checkpoint saved
+
+SSL epoch 207/254
+    step   100/578  loss 1.0164 (scene 1.0164, object 0.0000)  lr 1.39e-05  teacher entropy 0.318  18s
+    step   200/578  loss 1.0016 (scene 1.0016, object 0.0000)  lr 1.38e-05  teacher entropy 0.312  36s
+    step   300/578  loss 1.0124 (scene 1.0124, object 0.0000)  lr 1.37e-05  teacher entropy 0.312  54s
+    step   400/578  loss 1.0125 (scene 1.0125, object 0.0000)  lr 1.36e-05  teacher entropy 0.314  71s
+    step   500/578  loss 1.0135 (scene 1.0135, object 0.0000)  lr 1.35e-05  teacher entropy 0.313  89s
+    step   578/578  loss 1.0088 (scene 1.0088, object 0.0000)  lr 1.34e-05  teacher entropy 0.313  103s
+  epoch 207/254  loss 1.009  scene_loss 1.009  object_loss 0  teacher_entropy 0.3132  1.7 min, checkpoint saved
+
+SSL epoch 208/254
+    step   100/578  loss 0.9902 (scene 0.9902, object 0.0000)  lr 1.34e-05  teacher entropy 0.316  18s
+    step   200/578  loss 1.0296 (scene 1.0296, object 0.0000)  lr 1.33e-05  teacher entropy 0.319  36s
+    step   300/578  loss 1.0177 (scene 1.0177, object 0.0000)  lr 1.32e-05  teacher entropy 0.313  54s
+    step   400/578  loss 1.0172 (scene 1.0172, object 0.0000)  lr 1.31e-05  teacher entropy 0.317  71s
+    step   500/578  loss 1.0178 (scene 1.0178, object 0.0000)  lr 1.30e-05  teacher entropy 0.317  89s
+    step   578/578  loss 1.0151 (scene 1.0151, object 0.0000)  lr 1.29e-05  teacher entropy 0.316  103s
+  epoch 208/254  loss 1.015  scene_loss 1.015  object_loss 0  teacher_entropy 0.3163  1.7 min, checkpoint saved
+
+SSL epoch 209/254
+    step   100/578  loss 0.9532 (scene 0.9532, object 0.0000)  lr 1.29e-05  teacher entropy 0.296  18s
+    step   200/578  loss 0.9552 (scene 0.9552, object 0.0000)  lr 1.28e-05  teacher entropy 0.302  36s
+    step   300/578  loss 0.9685 (scene 0.9685, object 0.0000)  lr 1.27e-05  teacher entropy 0.301  54s
+    step   400/578  loss 0.9718 (scene 0.9718, object 0.0000)  lr 1.26e-05  teacher entropy 0.303  71s
+    step   500/578  loss 0.9724 (scene 0.9724, object 0.0000)  lr 1.25e-05  teacher entropy 0.303  89s
+    step   578/578  loss 0.9715 (scene 0.9715, object 0.0000)  lr 1.24e-05  teacher entropy 0.303  103s
+  epoch 209/254  loss 0.9715  scene_loss 0.9715  object_loss 0  teacher_entropy 0.3031  1.7 min, checkpoint saved
+
+SSL epoch 210/254
+    step   100/578  loss 0.9871 (scene 0.9871, object 0.0000)  lr 1.24e-05  teacher entropy 0.314  18s
+    step   200/578  loss 0.9695 (scene 0.9695, object 0.0000)  lr 1.23e-05  teacher entropy 0.303  36s
+    step   300/578  loss 0.9728 (scene 0.9728, object 0.0000)  lr 1.22e-05  teacher entropy 0.301  54s
+    step   400/578  loss 0.9749 (scene 0.9749, object 0.0000)  lr 1.21e-05  teacher entropy 0.303  71s
+    step   500/578  loss 0.9766 (scene 0.9766, object 0.0000)  lr 1.20e-05  teacher entropy 0.304  89s
+    step   578/578  loss 0.9801 (scene 0.9801, object 0.0000)  lr 1.20e-05  teacher entropy 0.306  103s
+  epoch 210/254  loss 0.9801  scene_loss 0.9801  object_loss 0  teacher_entropy 0.3058  1.7 min, checkpoint saved
+
+SSL epoch 211/254
+    step   100/578  loss 0.9772 (scene 0.9772, object 0.0000)  lr 1.19e-05  teacher entropy 0.301  18s
+    step   200/578  loss 0.9860 (scene 0.9860, object 0.0000)  lr 1.18e-05  teacher entropy 0.301  36s
+    step   300/578  loss 0.9892 (scene 0.9892, object 0.0000)  lr 1.17e-05  teacher entropy 0.310  54s
+    step   400/578  loss 0.9755 (scene 0.9755, object 0.0000)  lr 1.16e-05  teacher entropy 0.305  71s
+    step   500/578  loss 0.9717 (scene 0.9717, object 0.0000)  lr 1.15e-05  teacher entropy 0.303  89s
+    step   578/578  loss 0.9709 (scene 0.9709, object 0.0000)  lr 1.15e-05  teacher entropy 0.300  103s
+  epoch 211/254  loss 0.9709  scene_loss 0.9709  object_loss 0  teacher_entropy 0.3003  1.7 min, checkpoint saved
+
+SSL epoch 212/254
+    step   100/578  loss 1.0185 (scene 1.0185, object 0.0000)  lr 1.14e-05  teacher entropy 0.309  18s
+    step   200/578  loss 0.9781 (scene 0.9781, object 0.0000)  lr 1.13e-05  teacher entropy 0.304  36s
+    step   300/578  loss 0.9892 (scene 0.9892, object 0.0000)  lr 1.12e-05  teacher entropy 0.310  53s
+    step   400/578  loss 0.9822 (scene 0.9822, object 0.0000)  lr 1.12e-05  teacher entropy 0.309  71s
+    step   500/578  loss 0.9860 (scene 0.9860, object 0.0000)  lr 1.11e-05  teacher entropy 0.308  89s
+    step   578/578  loss 0.9876 (scene 0.9876, object 0.0000)  lr 1.10e-05  teacher entropy 0.307  102s
+  epoch 212/254  loss 0.9876  scene_loss 0.9876  object_loss 0  teacher_entropy 0.3073  1.7 min, checkpoint saved
+
+SSL epoch 213/254
+    step   100/578  loss 0.9640 (scene 0.9640, object 0.0000)  lr 1.09e-05  teacher entropy 0.286  18s
+    step   200/578  loss 0.9751 (scene 0.9751, object 0.0000)  lr 1.09e-05  teacher entropy 0.290  36s
+    step   300/578  loss 0.9785 (scene 0.9785, object 0.0000)  lr 1.08e-05  teacher entropy 0.296  53s
+    step   400/578  loss 0.9792 (scene 0.9792, object 0.0000)  lr 1.07e-05  teacher entropy 0.298  71s
+    step   500/578  loss 0.9773 (scene 0.9773, object 0.0000)  lr 1.06e-05  teacher entropy 0.300  89s
+    step   578/578  loss 0.9808 (scene 0.9808, object 0.0000)  lr 1.06e-05  teacher entropy 0.302  102s
+  epoch 213/254  loss 0.9808  scene_loss 0.9808  object_loss 0  teacher_entropy 0.3022  1.7 min, checkpoint saved
+
+SSL epoch 214/254
+    step   100/578  loss 0.9771 (scene 0.9771, object 0.0000)  lr 1.05e-05  teacher entropy 0.306  18s
+    step   200/578  loss 0.9819 (scene 0.9819, object 0.0000)  lr 1.04e-05  teacher entropy 0.305  36s
+    step   300/578  loss 0.9824 (scene 0.9824, object 0.0000)  lr 1.03e-05  teacher entropy 0.306  53s
+    step   400/578  loss 0.9899 (scene 0.9899, object 0.0000)  lr 1.02e-05  teacher entropy 0.307  71s
+    step   500/578  loss 0.9905 (scene 0.9905, object 0.0000)  lr 1.02e-05  teacher entropy 0.308  89s
+    step   578/578  loss 0.9944 (scene 0.9944, object 0.0000)  lr 1.01e-05  teacher entropy 0.308  102s
+  epoch 214/254  loss 0.9944  scene_loss 0.9944  object_loss 0  teacher_entropy 0.3083  1.7 min, checkpoint saved
+
+SSL epoch 215/254
+    step   100/578  loss 0.9753 (scene 0.9753, object 0.0000)  lr 1.00e-05  teacher entropy 0.306  18s
+    step   200/578  loss 0.9629 (scene 0.9629, object 0.0000)  lr 9.95e-06  teacher entropy 0.296  36s
+    step   300/578  loss 0.9653 (scene 0.9653, object 0.0000)  lr 9.87e-06  teacher entropy 0.293  54s
+    step   400/578  loss 0.9672 (scene 0.9672, object 0.0000)  lr 9.80e-06  teacher entropy 0.297  71s
+    step   500/578  loss 0.9771 (scene 0.9771, object 0.0000)  lr 9.72e-06  teacher entropy 0.300  89s
+    step   578/578  loss 0.9835 (scene 0.9835, object 0.0000)  lr 9.67e-06  teacher entropy 0.302  103s
+  epoch 215/254  loss 0.9835  scene_loss 0.9835  object_loss 0  teacher_entropy 0.3019  1.7 min, checkpoint saved
+
+SSL epoch 216/254
+    step   100/578  loss 1.0410 (scene 1.0410, object 0.0000)  lr 9.59e-06  teacher entropy 0.322  18s
+    step   200/578  loss 0.9978 (scene 0.9978, object 0.0000)  lr 9.52e-06  teacher entropy 0.307  36s
+    step   300/578  loss 0.9973 (scene 0.9973, object 0.0000)  lr 9.44e-06  teacher entropy 0.308  53s
+    step   400/578  loss 0.9903 (scene 0.9903, object 0.0000)  lr 9.37e-06  teacher entropy 0.308  71s
+    step   500/578  loss 0.9949 (scene 0.9949, object 0.0000)  lr 9.29e-06  teacher entropy 0.308  89s
+    step   578/578  loss 0.9907 (scene 0.9907, object 0.0000)  lr 9.24e-06  teacher entropy 0.306  102s
+  epoch 216/254  loss 0.9907  scene_loss 0.9907  object_loss 0  teacher_entropy 0.3062  1.7 min, checkpoint saved
+
+SSL epoch 217/254
+    step   100/578  loss 1.0049 (scene 1.0049, object 0.0000)  lr 9.16e-06  teacher entropy 0.306  18s
+    step   200/578  loss 0.9884 (scene 0.9884, object 0.0000)  lr 9.09e-06  teacher entropy 0.304  36s
+    step   300/578  loss 0.9901 (scene 0.9901, object 0.0000)  lr 9.02e-06  teacher entropy 0.300  53s
+    step   400/578  loss 0.9834 (scene 0.9834, object 0.0000)  lr 8.95e-06  teacher entropy 0.299  71s
+    step   500/578  loss 0.9903 (scene 0.9903, object 0.0000)  lr 8.87e-06  teacher entropy 0.302  89s
+    step   578/578  loss 0.9911 (scene 0.9911, object 0.0000)  lr 8.82e-06  teacher entropy 0.302  102s
+  epoch 217/254  loss 0.9911  scene_loss 0.9911  object_loss 0  teacher_entropy 0.3016  1.7 min, checkpoint saved
+
+SSL epoch 218/254
+    step   100/578  loss 1.0046 (scene 1.0046, object 0.0000)  lr 8.75e-06  teacher entropy 0.308  18s
+    step   200/578  loss 0.9904 (scene 0.9904, object 0.0000)  lr 8.68e-06  teacher entropy 0.302  36s
+    step   300/578  loss 0.9873 (scene 0.9873, object 0.0000)  lr 8.60e-06  teacher entropy 0.302  54s
+    step   400/578  loss 0.9831 (scene 0.9831, object 0.0000)  lr 8.53e-06  teacher entropy 0.301  72s
+    step   500/578  loss 0.9848 (scene 0.9848, object 0.0000)  lr 8.46e-06  teacher entropy 0.302  89s
+    step   578/578  loss 0.9778 (scene 0.9778, object 0.0000)  lr 8.41e-06  teacher entropy 0.300  103s
+  epoch 218/254  loss 0.9778  scene_loss 0.9778  object_loss 0  teacher_entropy 0.3  1.7 min, checkpoint saved
+
+SSL epoch 219/254
+    step   100/578  loss 0.9872 (scene 0.9872, object 0.0000)  lr 8.34e-06  teacher entropy 0.304  18s
+    step   200/578  loss 0.9763 (scene 0.9763, object 0.0000)  lr 8.27e-06  teacher entropy 0.296  36s
+    step   300/578  loss 0.9890 (scene 0.9890, object 0.0000)  lr 8.20e-06  teacher entropy 0.301  54s
+    step   400/578  loss 0.9846 (scene 0.9846, object 0.0000)  lr 8.13e-06  teacher entropy 0.301  71s
+    step   500/578  loss 0.9638 (scene 0.9638, object 0.0000)  lr 8.06e-06  teacher entropy 0.294  89s
+    step   578/578  loss 0.9609 (scene 0.9609, object 0.0000)  lr 8.01e-06  teacher entropy 0.295  103s
+  epoch 219/254  loss 0.9609  scene_loss 0.9609  object_loss 0  teacher_entropy 0.2945  1.7 min, checkpoint saved
+
+SSL epoch 220/254
+    step   100/578  loss 0.9705 (scene 0.9705, object 0.0000)  lr 7.94e-06  teacher entropy 0.298  18s
+    step   200/578  loss 0.9817 (scene 0.9817, object 0.0000)  lr 7.88e-06  teacher entropy 0.303  36s
+    step   300/578  loss 0.9755 (scene 0.9755, object 0.0000)  lr 7.81e-06  teacher entropy 0.305  54s
+    step   400/578  loss 0.9675 (scene 0.9675, object 0.0000)  lr 7.74e-06  teacher entropy 0.304  72s
+    step   500/578  loss 0.9841 (scene 0.9841, object 0.0000)  lr 7.68e-06  teacher entropy 0.310  89s
+    step   578/578  loss 0.9768 (scene 0.9768, object 0.0000)  lr 7.62e-06  teacher entropy 0.307  103s
+  epoch 220/254  loss 0.9768  scene_loss 0.9768  object_loss 0  teacher_entropy 0.3072  1.7 min, checkpoint saved
+
+SSL epoch 221/254
+    step   100/578  loss 0.9724 (scene 0.9724, object 0.0000)  lr 7.56e-06  teacher entropy 0.298  18s
+    step   200/578  loss 0.9863 (scene 0.9863, object 0.0000)  lr 7.49e-06  teacher entropy 0.307  36s
+    step   300/578  loss 0.9685 (scene 0.9685, object 0.0000)  lr 7.43e-06  teacher entropy 0.302  54s
+    step   400/578  loss 0.9664 (scene 0.9664, object 0.0000)  lr 7.36e-06  teacher entropy 0.302  71s
+    step   500/578  loss 0.9677 (scene 0.9677, object 0.0000)  lr 7.30e-06  teacher entropy 0.302  89s
+    step   578/578  loss 0.9726 (scene 0.9726, object 0.0000)  lr 7.25e-06  teacher entropy 0.302  103s
+  epoch 221/254  loss 0.9726  scene_loss 0.9726  object_loss 0  teacher_entropy 0.3025  1.7 min, checkpoint saved
+
+SSL epoch 222/254
+    step   100/578  loss 0.9551 (scene 0.9551, object 0.0000)  lr 7.18e-06  teacher entropy 0.296  18s
+    step   200/578  loss 0.9576 (scene 0.9576, object 0.0000)  lr 7.12e-06  teacher entropy 0.303  36s
+    step   300/578  loss 0.9697 (scene 0.9697, object 0.0000)  lr 7.05e-06  teacher entropy 0.306  54s
+    step   400/578  loss 0.9746 (scene 0.9746, object 0.0000)  lr 6.99e-06  teacher entropy 0.307  71s
+    step   500/578  loss 0.9732 (scene 0.9732, object 0.0000)  lr 6.93e-06  teacher entropy 0.305  89s
+    step   578/578  loss 0.9654 (scene 0.9654, object 0.0000)  lr 6.88e-06  teacher entropy 0.302  103s
+  epoch 222/254  loss 0.9654  scene_loss 0.9654  object_loss 0  teacher_entropy 0.3024  1.7 min, checkpoint saved
+
+SSL epoch 223/254
+    step   100/578  loss 0.9740 (scene 0.9740, object 0.0000)  lr 6.82e-06  teacher entropy 0.292  18s
+    step   200/578  loss 1.0032 (scene 1.0032, object 0.0000)  lr 6.76e-06  teacher entropy 0.308  36s
+    step   300/578  loss 0.9986 (scene 0.9986, object 0.0000)  lr 6.69e-06  teacher entropy 0.306  54s
+    step   400/578  loss 1.0050 (scene 1.0050, object 0.0000)  lr 6.63e-06  teacher entropy 0.307  71s
+    step   500/578  loss 1.0136 (scene 1.0136, object 0.0000)  lr 6.57e-06  teacher entropy 0.311  89s
+    step   578/578  loss 1.0076 (scene 1.0076, object 0.0000)  lr 6.52e-06  teacher entropy 0.310  103s
+  epoch 223/254  loss 1.008  scene_loss 1.008  object_loss 0  teacher_entropy 0.3105  1.7 min, checkpoint saved
+
+SSL epoch 224/254
+    step   100/578  loss 0.9752 (scene 0.9752, object 0.0000)  lr 6.46e-06  teacher entropy 0.313  18s
+    step   200/578  loss 0.9754 (scene 0.9754, object 0.0000)  lr 6.40e-06  teacher entropy 0.308  36s
+    step   300/578  loss 0.9693 (scene 0.9693, object 0.0000)  lr 6.34e-06  teacher entropy 0.304  54s
+    step   400/578  loss 0.9764 (scene 0.9764, object 0.0000)  lr 6.28e-06  teacher entropy 0.306  71s
+    step   500/578  loss 0.9720 (scene 0.9720, object 0.0000)  lr 6.22e-06  teacher entropy 0.305  89s
+    step   578/578  loss 0.9703 (scene 0.9703, object 0.0000)  lr 6.18e-06  teacher entropy 0.303  103s
+  epoch 224/254  loss 0.9703  scene_loss 0.9703  object_loss 0  teacher_entropy 0.3029  1.7 min, checkpoint saved
+
+SSL epoch 225/254
+    step   100/578  loss 0.9793 (scene 0.9793, object 0.0000)  lr 6.12e-06  teacher entropy 0.292  18s
+    step   200/578  loss 0.9859 (scene 0.9859, object 0.0000)  lr 6.06e-06  teacher entropy 0.296  36s
+    step   300/578  loss 0.9865 (scene 0.9865, object 0.0000)  lr 6.00e-06  teacher entropy 0.302  54s
+    step   400/578  loss 0.9933 (scene 0.9933, object 0.0000)  lr 5.94e-06  teacher entropy 0.303  71s
+    step   500/578  loss 0.9950 (scene 0.9950, object 0.0000)  lr 5.89e-06  teacher entropy 0.305  89s
+    step   578/578  loss 0.9975 (scene 0.9975, object 0.0000)  lr 5.84e-06  teacher entropy 0.305  103s
+  epoch 225/254  loss 0.9975  scene_loss 0.9975  object_loss 0  teacher_entropy 0.3051  1.7 min, checkpoint saved
+
+SSL epoch 226/254
+    step   100/578  loss 1.0187 (scene 1.0187, object 0.0000)  lr 5.79e-06  teacher entropy 0.300  18s
+    step   200/578  loss 0.9889 (scene 0.9889, object 0.0000)  lr 5.73e-06  teacher entropy 0.300  36s
+    step   300/578  loss 0.9849 (scene 0.9849, object 0.0000)  lr 5.67e-06  teacher entropy 0.303  54s
+    step   400/578  loss 0.9851 (scene 0.9851, object 0.0000)  lr 5.62e-06  teacher entropy 0.303  71s
+    step   500/578  loss 0.9892 (scene 0.9892, object 0.0000)  lr 5.56e-06  teacher entropy 0.304  89s
+    step   578/578  loss 0.9886 (scene 0.9886, object 0.0000)  lr 5.52e-06  teacher entropy 0.302  103s
+  epoch 226/254  loss 0.9886  scene_loss 0.9886  object_loss 0  teacher_entropy 0.3016  1.7 min, checkpoint saved
+
+SSL epoch 227/254
+    step   100/578  loss 0.9582 (scene 0.9582, object 0.0000)  lr 5.46e-06  teacher entropy 0.299  18s
+    step   200/578  loss 0.9901 (scene 0.9901, object 0.0000)  lr 5.41e-06  teacher entropy 0.304  36s
+    step   300/578  loss 0.9869 (scene 0.9869, object 0.0000)  lr 5.35e-06  teacher entropy 0.305  54s
+    step   400/578  loss 0.9860 (scene 0.9860, object 0.0000)  lr 5.30e-06  teacher entropy 0.308  71s
+    step   500/578  loss 0.9905 (scene 0.9905, object 0.0000)  lr 5.25e-06  teacher entropy 0.309  89s
+    step   578/578  loss 0.9847 (scene 0.9847, object 0.0000)  lr 5.21e-06  teacher entropy 0.306  103s
+  epoch 227/254  loss 0.9847  scene_loss 0.9847  object_loss 0  teacher_entropy 0.3065  1.7 min, checkpoint saved
+
+SSL epoch 228/254
+    step   100/578  loss 0.9764 (scene 0.9764, object 0.0000)  lr 5.15e-06  teacher entropy 0.296  18s
+    step   200/578  loss 0.9969 (scene 0.9969, object 0.0000)  lr 5.10e-06  teacher entropy 0.302  36s
+    step   300/578  loss 0.9906 (scene 0.9906, object 0.0000)  lr 5.05e-06  teacher entropy 0.300  53s
+    step   400/578  loss 0.9873 (scene 0.9873, object 0.0000)  lr 4.99e-06  teacher entropy 0.301  71s
+    step   500/578  loss 0.9868 (scene 0.9868, object 0.0000)  lr 4.94e-06  teacher entropy 0.300  89s
+    step   578/578  loss 0.9881 (scene 0.9881, object 0.0000)  lr 4.90e-06  teacher entropy 0.300  103s
+  epoch 228/254  loss 0.9881  scene_loss 0.9881  object_loss 0  teacher_entropy 0.2997  1.7 min, checkpoint saved
+
+SSL epoch 229/254
+    step   100/578  loss 0.9854 (scene 0.9854, object 0.0000)  lr 4.85e-06  teacher entropy 0.303  18s
+    step   200/578  loss 0.9938 (scene 0.9938, object 0.0000)  lr 4.80e-06  teacher entropy 0.307  36s
+    step   300/578  loss 0.9945 (scene 0.9945, object 0.0000)  lr 4.75e-06  teacher entropy 0.312  54s
+    step   400/578  loss 0.9913 (scene 0.9913, object 0.0000)  lr 4.70e-06  teacher entropy 0.308  71s
+    step   500/578  loss 0.9814 (scene 0.9814, object 0.0000)  lr 4.65e-06  teacher entropy 0.304  89s
+    step   578/578  loss 0.9772 (scene 0.9772, object 0.0000)  lr 4.61e-06  teacher entropy 0.301  103s
+  epoch 229/254  loss 0.9772  scene_loss 0.9772  object_loss 0  teacher_entropy 0.3012  1.7 min, checkpoint saved
+
+SSL epoch 230/254
+    step   100/578  loss 0.9437 (scene 0.9437, object 0.0000)  lr 4.56e-06  teacher entropy 0.302  18s
+    step   200/578  loss 0.9589 (scene 0.9589, object 0.0000)  lr 4.51e-06  teacher entropy 0.299  36s
+    step   300/578  loss 0.9553 (scene 0.9553, object 0.0000)  lr 4.46e-06  teacher entropy 0.296  53s
+    step   400/578  loss 0.9642 (scene 0.9642, object 0.0000)  lr 4.42e-06  teacher entropy 0.300  71s
+    step   500/578  loss 0.9814 (scene 0.9814, object 0.0000)  lr 4.37e-06  teacher entropy 0.304  89s
+    step   578/578  loss 0.9836 (scene 0.9836, object 0.0000)  lr 4.33e-06  teacher entropy 0.303  102s
+  epoch 230/254  loss 0.9836  scene_loss 0.9836  object_loss 0  teacher_entropy 0.3035  1.7 min, checkpoint saved
+
+SSL epoch 231/254
+    step   100/578  loss 0.9567 (scene 0.9567, object 0.0000)  lr 4.28e-06  teacher entropy 0.297  18s
+    step   200/578  loss 0.9451 (scene 0.9451, object 0.0000)  lr 4.24e-06  teacher entropy 0.294  36s
+    step   300/578  loss 0.9525 (scene 0.9525, object 0.0000)  lr 4.19e-06  teacher entropy 0.298  54s
+    step   400/578  loss 0.9578 (scene 0.9578, object 0.0000)  lr 4.14e-06  teacher entropy 0.299  71s
+    step   500/578  loss 0.9647 (scene 0.9647, object 0.0000)  lr 4.10e-06  teacher entropy 0.301  89s
+    step   578/578  loss 0.9621 (scene 0.9621, object 0.0000)  lr 4.06e-06  teacher entropy 0.300  103s
+  epoch 231/254  loss 0.9621  scene_loss 0.9621  object_loss 0  teacher_entropy 0.2998  1.7 min, checkpoint saved
+
+SSL epoch 232/254
+    step   100/578  loss 0.9805 (scene 0.9805, object 0.0000)  lr 4.02e-06  teacher entropy 0.300  18s
+    step   200/578  loss 0.9679 (scene 0.9679, object 0.0000)  lr 3.97e-06  teacher entropy 0.295  36s
+    step   300/578  loss 0.9757 (scene 0.9757, object 0.0000)  lr 3.93e-06  teacher entropy 0.298  53s
+    step   400/578  loss 0.9718 (scene 0.9718, object 0.0000)  lr 3.88e-06  teacher entropy 0.295  71s
+    step   500/578  loss 0.9671 (scene 0.9671, object 0.0000)  lr 3.84e-06  teacher entropy 0.293  89s
+    step   578/578  loss 0.9746 (scene 0.9746, object 0.0000)  lr 3.80e-06  teacher entropy 0.295  102s
+  epoch 232/254  loss 0.9746  scene_loss 0.9746  object_loss 0  teacher_entropy 0.2952  1.7 min, checkpoint saved
+
+SSL epoch 233/254
+    step   100/578  loss 0.9830 (scene 0.9830, object 0.0000)  lr 3.76e-06  teacher entropy 0.294  18s
+    step   200/578  loss 0.9910 (scene 0.9910, object 0.0000)  lr 3.72e-06  teacher entropy 0.300  36s
+    step   300/578  loss 0.9755 (scene 0.9755, object 0.0000)  lr 3.67e-06  teacher entropy 0.302  53s
+    step   400/578  loss 0.9742 (scene 0.9742, object 0.0000)  lr 3.63e-06  teacher entropy 0.301  71s
+    step   500/578  loss 0.9741 (scene 0.9741, object 0.0000)  lr 3.59e-06  teacher entropy 0.301  89s
+    step   578/578  loss 0.9712 (scene 0.9712, object 0.0000)  lr 3.56e-06  teacher entropy 0.300  102s
+  epoch 233/254  loss 0.9712  scene_loss 0.9712  object_loss 0  teacher_entropy 0.3002  1.7 min, checkpoint saved
+
+SSL epoch 234/254
+    step   100/578  loss 0.9710 (scene 0.9710, object 0.0000)  lr 3.51e-06  teacher entropy 0.308  18s
+    step   200/578  loss 0.9460 (scene 0.9460, object 0.0000)  lr 3.47e-06  teacher entropy 0.293  36s
+    step   300/578  loss 0.9704 (scene 0.9704, object 0.0000)  lr 3.43e-06  teacher entropy 0.295  54s
+    step   400/578  loss 0.9570 (scene 0.9570, object 0.0000)  lr 3.39e-06  teacher entropy 0.293  71s
+    step   500/578  loss 0.9558 (scene 0.9558, object 0.0000)  lr 3.35e-06  teacher entropy 0.292  89s
+    step   578/578  loss 0.9650 (scene 0.9650, object 0.0000)  lr 3.32e-06  teacher entropy 0.297  103s
+  epoch 234/254  loss 0.965  scene_loss 0.965  object_loss 0  teacher_entropy 0.2968  1.7 min, checkpoint saved
+
+SSL epoch 235/254
+    step   100/578  loss 0.9820 (scene 0.9820, object 0.0000)  lr 3.28e-06  teacher entropy 0.318  18s
+    step   200/578  loss 0.9710 (scene 0.9710, object 0.0000)  lr 3.24e-06  teacher entropy 0.306  36s
+    step   300/578  loss 0.9715 (scene 0.9715, object 0.0000)  lr 3.20e-06  teacher entropy 0.299  53s
+    step   400/578  loss 0.9966 (scene 0.9966, object 0.0000)  lr 3.16e-06  teacher entropy 0.307  71s
+    step   500/578  loss 0.9974 (scene 0.9974, object 0.0000)  lr 3.12e-06  teacher entropy 0.307  88s
+    step   578/578  loss 0.9893 (scene 0.9893, object 0.0000)  lr 3.09e-06  teacher entropy 0.306  102s
+  epoch 235/254  loss 0.9893  scene_loss 0.9893  object_loss 0  teacher_entropy 0.3061  1.7 min, checkpoint saved
+
+SSL epoch 236/254
+    step   100/578  loss 0.9817 (scene 0.9817, object 0.0000)  lr 3.06e-06  teacher entropy 0.301  18s
+    step   200/578  loss 0.9815 (scene 0.9815, object 0.0000)  lr 3.02e-06  teacher entropy 0.308  36s
+    step   300/578  loss 0.9799 (scene 0.9799, object 0.0000)  lr 2.98e-06  teacher entropy 0.304  54s
+    step   400/578  loss 0.9861 (scene 0.9861, object 0.0000)  lr 2.95e-06  teacher entropy 0.306  71s
+    step   500/578  loss 0.9753 (scene 0.9753, object 0.0000)  lr 2.91e-06  teacher entropy 0.303  89s
+    step   578/578  loss 0.9732 (scene 0.9732, object 0.0000)  lr 2.88e-06  teacher entropy 0.302  103s
+  epoch 236/254  loss 0.9732  scene_loss 0.9732  object_loss 0  teacher_entropy 0.3015  1.7 min, checkpoint saved
+
+SSL epoch 237/254
+    step   100/578  loss 0.9068 (scene 0.9068, object 0.0000)  lr 2.85e-06  teacher entropy 0.279  18s
+    step   200/578  loss 0.9224 (scene 0.9224, object 0.0000)  lr 2.81e-06  teacher entropy 0.282  36s
+    step   300/578  loss 0.9366 (scene 0.9366, object 0.0000)  lr 2.77e-06  teacher entropy 0.290  54s
+    step   400/578  loss 0.9510 (scene 0.9510, object 0.0000)  lr 2.74e-06  teacher entropy 0.293  72s
+    step   500/578  loss 0.9637 (scene 0.9637, object 0.0000)  lr 2.71e-06  teacher entropy 0.299  89s
+    step   578/578  loss 0.9625 (scene 0.9625, object 0.0000)  lr 2.68e-06  teacher entropy 0.299  103s
+  epoch 237/254  loss 0.9625  scene_loss 0.9625  object_loss 0  teacher_entropy 0.2985  1.7 min, checkpoint saved
+
+SSL epoch 238/254
+    step   100/578  loss 0.9952 (scene 0.9952, object 0.0000)  lr 2.64e-06  teacher entropy 0.312  18s
+    step   200/578  loss 0.9763 (scene 0.9763, object 0.0000)  lr 2.61e-06  teacher entropy 0.303  36s
+    step   300/578  loss 0.9854 (scene 0.9854, object 0.0000)  lr 2.58e-06  teacher entropy 0.304  54s
+    step   400/578  loss 0.9820 (scene 0.9820, object 0.0000)  lr 2.55e-06  teacher entropy 0.306  71s
+    step   500/578  loss 0.9835 (scene 0.9835, object 0.0000)  lr 2.51e-06  teacher entropy 0.306  89s
+    step   578/578  loss 0.9812 (scene 0.9812, object 0.0000)  lr 2.49e-06  teacher entropy 0.305  103s
+  epoch 238/254  loss 0.9812  scene_loss 0.9812  object_loss 0  teacher_entropy 0.3055  1.7 min, checkpoint saved
+
+SSL epoch 239/254
+    step   100/578  loss 0.9332 (scene 0.9332, object 0.0000)  lr 2.46e-06  teacher entropy 0.284  18s
+    step   200/578  loss 0.9543 (scene 0.9543, object 0.0000)  lr 2.42e-06  teacher entropy 0.291  36s
+    step   300/578  loss 0.9585 (scene 0.9585, object 0.0000)  lr 2.39e-06  teacher entropy 0.301  54s
+    step   400/578  loss 0.9601 (scene 0.9601, object 0.0000)  lr 2.36e-06  teacher entropy 0.301  71s
+    step   500/578  loss 0.9555 (scene 0.9555, object 0.0000)  lr 2.33e-06  teacher entropy 0.300  89s
+    step   578/578  loss 0.9510 (scene 0.9510, object 0.0000)  lr 2.31e-06  teacher entropy 0.299  103s
+  epoch 239/254  loss 0.951  scene_loss 0.951  object_loss 0  teacher_entropy 0.2995  1.7 min, checkpoint saved
+
+SSL epoch 240/254
+    step   100/578  loss 0.9978 (scene 0.9978, object 0.0000)  lr 2.28e-06  teacher entropy 0.307  18s
+    step   200/578  loss 0.9912 (scene 0.9912, object 0.0000)  lr 2.25e-06  teacher entropy 0.310  36s
+    step   300/578  loss 0.9872 (scene 0.9872, object 0.0000)  lr 2.22e-06  teacher entropy 0.308  54s
+    step   400/578  loss 0.9834 (scene 0.9834, object 0.0000)  lr 2.19e-06  teacher entropy 0.308  71s
+    step   500/578  loss 0.9858 (scene 0.9858, object 0.0000)  lr 2.16e-06  teacher entropy 0.309  89s
+    step   578/578  loss 0.9836 (scene 0.9836, object 0.0000)  lr 2.14e-06  teacher entropy 0.306  103s
+  epoch 240/254  loss 0.9836  scene_loss 0.9836  object_loss 0  teacher_entropy 0.3065  1.7 min, checkpoint saved
+
+SSL epoch 241/254
+    step   100/578  loss 0.9458 (scene 0.9458, object 0.0000)  lr 2.11e-06  teacher entropy 0.287  18s
+    step   200/578  loss 0.9587 (scene 0.9587, object 0.0000)  lr 2.08e-06  teacher entropy 0.292  36s
+    step   300/578  loss 0.9733 (scene 0.9733, object 0.0000)  lr 2.06e-06  teacher entropy 0.303  54s
+    step   400/578  loss 0.9776 (scene 0.9776, object 0.0000)  lr 2.03e-06  teacher entropy 0.302  71s
+    step   500/578  loss 0.9675 (scene 0.9675, object 0.0000)  lr 2.00e-06  teacher entropy 0.300  89s
+    step   578/578  loss 0.9670 (scene 0.9670, object 0.0000)  lr 1.98e-06  teacher entropy 0.300  103s
+  epoch 241/254  loss 0.967  scene_loss 0.967  object_loss 0  teacher_entropy 0.3  1.7 min, checkpoint saved
+
+SSL epoch 242/254
+    step   100/578  loss 1.0096 (scene 1.0096, object 0.0000)  lr 1.96e-06  teacher entropy 0.308  18s
+    step   200/578  loss 1.0258 (scene 1.0258, object 0.0000)  lr 1.93e-06  teacher entropy 0.314  36s
+    step   300/578  loss 1.0232 (scene 1.0232, object 0.0000)  lr 1.91e-06  teacher entropy 0.313  53s
+    step   400/578  loss 1.0089 (scene 1.0089, object 0.0000)  lr 1.88e-06  teacher entropy 0.309  71s
+    step   500/578  loss 0.9846 (scene 0.9846, object 0.0000)  lr 1.86e-06  teacher entropy 0.300  89s
+    step   578/578  loss 0.9782 (scene 0.9782, object 0.0000)  lr 1.84e-06  teacher entropy 0.299  102s
+  epoch 242/254  loss 0.9782  scene_loss 0.9782  object_loss 0  teacher_entropy 0.2987  1.7 min, checkpoint saved
+
+SSL epoch 243/254
+    step   100/578  loss 0.9627 (scene 0.9627, object 0.0000)  lr 1.81e-06  teacher entropy 0.297  18s
+    step   200/578  loss 0.9880 (scene 0.9880, object 0.0000)  lr 1.79e-06  teacher entropy 0.310  36s
+    step   300/578  loss 0.9929 (scene 0.9929, object 0.0000)  lr 1.77e-06  teacher entropy 0.311  53s
+    step   400/578  loss 0.9771 (scene 0.9771, object 0.0000)  lr 1.74e-06  teacher entropy 0.305  71s
+    step   500/578  loss 0.9868 (scene 0.9868, object 0.0000)  lr 1.72e-06  teacher entropy 0.303  88s
+    step   578/578  loss 0.9866 (scene 0.9866, object 0.0000)  lr 1.70e-06  teacher entropy 0.303  102s
+  epoch 243/254  loss 0.9866  scene_loss 0.9866  object_loss 0  teacher_entropy 0.3027  1.7 min, checkpoint saved
+
+SSL epoch 244/254
+    step   100/578  loss 0.9452 (scene 0.9452, object 0.0000)  lr 1.68e-06  teacher entropy 0.288  18s
+    step   200/578  loss 0.9698 (scene 0.9698, object 0.0000)  lr 1.66e-06  teacher entropy 0.294  36s
+    step   300/578  loss 0.9786 (scene 0.9786, object 0.0000)  lr 1.64e-06  teacher entropy 0.298  53s
+    step   400/578  loss 0.9842 (scene 0.9842, object 0.0000)  lr 1.62e-06  teacher entropy 0.305  71s
+    step   500/578  loss 0.9844 (scene 0.9844, object 0.0000)  lr 1.60e-06  teacher entropy 0.308  88s
+    step   578/578  loss 0.9830 (scene 0.9830, object 0.0000)  lr 1.58e-06  teacher entropy 0.307  102s
+  epoch 244/254  loss 0.983  scene_loss 0.983  object_loss 0  teacher_entropy 0.3069  1.7 min, checkpoint saved
+
+SSL epoch 245/254
+    step   100/578  loss 0.9652 (scene 0.9652, object 0.0000)  lr 1.56e-06  teacher entropy 0.310  18s
+    step   200/578  loss 0.9665 (scene 0.9665, object 0.0000)  lr 1.54e-06  teacher entropy 0.302  36s
+    step   300/578  loss 0.9787 (scene 0.9787, object 0.0000)  lr 1.52e-06  teacher entropy 0.308  53s
+    step   400/578  loss 0.9770 (scene 0.9770, object 0.0000)  lr 1.50e-06  teacher entropy 0.308  71s
+    step   500/578  loss 0.9804 (scene 0.9804, object 0.0000)  lr 1.49e-06  teacher entropy 0.305  89s
+    step   578/578  loss 0.9805 (scene 0.9805, object 0.0000)  lr 1.47e-06  teacher entropy 0.305  102s
+  epoch 245/254  loss 0.9805  scene_loss 0.9805  object_loss 0  teacher_entropy 0.3048  1.7 min, checkpoint saved
+
+SSL epoch 246/254
+    step   100/578  loss 0.9536 (scene 0.9536, object 0.0000)  lr 1.45e-06  teacher entropy 0.304  18s
+    step   200/578  loss 0.9614 (scene 0.9614, object 0.0000)  lr 1.44e-06  teacher entropy 0.302  36s
+    step   300/578  loss 0.9746 (scene 0.9746, object 0.0000)  lr 1.42e-06  teacher entropy 0.303  54s
+    step   400/578  loss 0.9758 (scene 0.9758, object 0.0000)  lr 1.40e-06  teacher entropy 0.307  71s
+    step   500/578  loss 0.9727 (scene 0.9727, object 0.0000)  lr 1.39e-06  teacher entropy 0.306  89s
+    step   578/578  loss 0.9753 (scene 0.9753, object 0.0000)  lr 1.37e-06  teacher entropy 0.306  103s
+  epoch 246/254  loss 0.9753  scene_loss 0.9753  object_loss 0  teacher_entropy 0.3063  1.7 min, checkpoint saved
+
+SSL epoch 247/254
+    step   100/578  loss 1.0014 (scene 1.0014, object 0.0000)  lr 1.36e-06  teacher entropy 0.321  18s
+    step   200/578  loss 0.9764 (scene 0.9764, object 0.0000)  lr 1.34e-06  teacher entropy 0.303  36s
+    step   300/578  loss 0.9923 (scene 0.9923, object 0.0000)  lr 1.33e-06  teacher entropy 0.306  54s
+    step   400/578  loss 0.9843 (scene 0.9843, object 0.0000)  lr 1.31e-06  teacher entropy 0.302  71s
+    step   500/578  loss 0.9839 (scene 0.9839, object 0.0000)  lr 1.30e-06  teacher entropy 0.304  89s
+    step   578/578  loss 0.9804 (scene 0.9804, object 0.0000)  lr 1.29e-06  teacher entropy 0.304  103s
+  epoch 247/254  loss 0.9804  scene_loss 0.9804  object_loss 0  teacher_entropy 0.3043  1.7 min, checkpoint saved
+
+SSL epoch 248/254
+    step   100/578  loss 0.9520 (scene 0.9520, object 0.0000)  lr 1.27e-06  teacher entropy 0.297  18s
+    step   200/578  loss 0.9444 (scene 0.9444, object 0.0000)  lr 1.26e-06  teacher entropy 0.292  36s
+    step   300/578  loss 0.9631 (scene 0.9631, object 0.0000)  lr 1.25e-06  teacher entropy 0.299  54s
+    step   400/578  loss 0.9718 (scene 0.9718, object 0.0000)  lr 1.23e-06  teacher entropy 0.301  71s
+    step   500/578  loss 0.9731 (scene 0.9731, object 0.0000)  lr 1.22e-06  teacher entropy 0.300  89s
+    step   578/578  loss 0.9768 (scene 0.9768, object 0.0000)  lr 1.21e-06  teacher entropy 0.305  103s
+  epoch 248/254  loss 0.9768  scene_loss 0.9768  object_loss 0  teacher_entropy 0.3046  1.7 min, checkpoint saved
+
+SSL epoch 249/254
+    step   100/578  loss 1.0048 (scene 1.0048, object 0.0000)  lr 1.20e-06  teacher entropy 0.306  18s
+    step   200/578  loss 0.9905 (scene 0.9905, object 0.0000)  lr 1.19e-06  teacher entropy 0.307  36s
+    step   300/578  loss 0.9814 (scene 0.9814, object 0.0000)  lr 1.18e-06  teacher entropy 0.304  54s
+    step   400/578  loss 0.9763 (scene 0.9763, object 0.0000)  lr 1.16e-06  teacher entropy 0.301  71s
+    step   500/578  loss 0.9704 (scene 0.9704, object 0.0000)  lr 1.15e-06  teacher entropy 0.301  89s
+    step   578/578  loss 0.9692 (scene 0.9692, object 0.0000)  lr 1.15e-06  teacher entropy 0.300  103s
+  epoch 249/254  loss 0.9692  scene_loss 0.9692  object_loss 0  teacher_entropy 0.3005  1.7 min, checkpoint saved
+
+SSL epoch 250/254
+    step   100/578  loss 0.9808 (scene 0.9808, object 0.0000)  lr 1.14e-06  teacher entropy 0.306  18s
+    step   200/578  loss 0.9611 (scene 0.9611, object 0.0000)  lr 1.13e-06  teacher entropy 0.305  36s
+    step   300/578  loss 0.9800 (scene 0.9800, object 0.0000)  lr 1.12e-06  teacher entropy 0.308  53s
+    step   400/578  loss 0.9659 (scene 0.9659, object 0.0000)  lr 1.11e-06  teacher entropy 0.304  71s
+    step   500/578  loss 0.9567 (scene 0.9567, object 0.0000)  lr 1.10e-06  teacher entropy 0.301  89s
+    step   578/578  loss 0.9576 (scene 0.9576, object 0.0000)  lr 1.09e-06  teacher entropy 0.301  103s
+  epoch 250/254  loss 0.9576  scene_loss 0.9576  object_loss 0  teacher_entropy 0.3014  1.7 min, checkpoint saved
+
+SSL epoch 251/254
+    step   100/578  loss 0.9367 (scene 0.9367, object 0.0000)  lr 1.09e-06  teacher entropy 0.283  18s
+    step   200/578  loss 0.9711 (scene 0.9711, object 0.0000)  lr 1.08e-06  teacher entropy 0.296  36s
+    step   300/578  loss 0.9779 (scene 0.9779, object 0.0000)  lr 1.07e-06  teacher entropy 0.301  54s
+    step   400/578  loss 0.9751 (scene 0.9751, object 0.0000)  lr 1.06e-06  teacher entropy 0.303  71s
+    step   500/578  loss 0.9715 (scene 0.9715, object 0.0000)  lr 1.06e-06  teacher entropy 0.302  89s
+    step   578/578  loss 0.9657 (scene 0.9657, object 0.0000)  lr 1.05e-06  teacher entropy 0.301  103s
+  epoch 251/254  loss 0.9657  scene_loss 0.9657  object_loss 0  teacher_entropy 0.3009  1.7 min, checkpoint saved
+
+SSL epoch 252/254
+    step   100/578  loss 1.0218 (scene 1.0218, object 0.0000)  lr 1.05e-06  teacher entropy 0.318  18s
+    step   200/578  loss 0.9990 (scene 0.9990, object 0.0000)  lr 1.04e-06  teacher entropy 0.308  36s
+    step   300/578  loss 0.9831 (scene 0.9831, object 0.0000)  lr 1.04e-06  teacher entropy 0.303  54s
+    step   400/578  loss 0.9724 (scene 0.9724, object 0.0000)  lr 1.03e-06  teacher entropy 0.302  71s
+    step   500/578  loss 0.9751 (scene 0.9751, object 0.0000)  lr 1.03e-06  teacher entropy 0.302  89s
+    step   578/578  loss 0.9759 (scene 0.9759, object 0.0000)  lr 1.02e-06  teacher entropy 0.302  103s
+  epoch 252/254  loss 0.9759  scene_loss 0.9759  object_loss 0  teacher_entropy 0.3023  1.7 min, checkpoint saved
+
+SSL epoch 253/254
+    step   100/578  loss 0.9450 (scene 0.9450, object 0.0000)  lr 1.02e-06  teacher entropy 0.295  18s
+    step   200/578  loss 0.9540 (scene 0.9540, object 0.0000)  lr 1.02e-06  teacher entropy 0.295  36s
+    step   300/578  loss 0.9561 (scene 0.9561, object 0.0000)  lr 1.01e-06  teacher entropy 0.296  54s
+    step   400/578  loss 0.9565 (scene 0.9565, object 0.0000)  lr 1.01e-06  teacher entropy 0.296  71s
+    step   500/578  loss 0.9661 (scene 0.9661, object 0.0000)  lr 1.01e-06  teacher entropy 0.297  89s
+    step   578/578  loss 0.9697 (scene 0.9697, object 0.0000)  lr 1.01e-06  teacher entropy 0.299  103s
+  epoch 253/254  loss 0.9697  scene_loss 0.9697  object_loss 0  teacher_entropy 0.2988  1.7 min, checkpoint saved
+
+SSL epoch 254/254
+    step   100/578  loss 0.9899 (scene 0.9899, object 0.0000)  lr 1.00e-06  teacher entropy 0.303  18s
+    step   200/578  loss 0.9886 (scene 0.9886, object 0.0000)  lr 1.00e-06  teacher entropy 0.311  36s
+    step   300/578  loss 0.9793 (scene 0.9793, object 0.0000)  lr 1.00e-06  teacher entropy 0.304  54s
+    step   400/578  loss 0.9681 (scene 0.9681, object 0.0000)  lr 1.00e-06  teacher entropy 0.303  71s
+    step   500/578  loss 0.9678 (scene 0.9678, object 0.0000)  lr 1.00e-06  teacher entropy 0.303  89s
+    step   578/578  loss 0.9720 (scene 0.9720, object 0.0000)  lr 1.00e-06  teacher entropy 0.304  103s
+  epoch 254/254  loss 0.972  scene_loss 0.972  object_loss 0  teacher_entropy 0.3039  1.7 min, checkpoint saved
+
+done: 434.84 min, 9,395,968 images, 146,812 steps; exported /ihome/ageorge/nik96/mobilenetv2_SAR_SSL/PoolComposition/outputs/ssl/20261126-202056_dino_sea_ssl_mobilenetv2_split2_seed1/backbone_epoch254.pth
+==============================================================================
+                                JOB STATISTICS                                
+==============================================================================
+
+           JobId: 4802606
+      SubmitTime: 2026-11-26T18:26:43
+         EndTime: 2026-11-27T19:50:19
+         RunTime: 07:19:14
+       AllocTRES: cpu=10,mem=64G,node=1,billing=8,gres/gpu=1
+       Partition: a100
+        NodeList: gpu-n41
+         Command: /ihome/ageorge/nik96/mobilenetv2_SAR_SSL/SARDet/crc/ssl.sbatch
+
+==============================================================================
+ For more information use the command:
+   - `sacct -M gpu -j 4802606 -S 2026-11-26T18:26:43 -E 2026-11-27T19:50:19`
+
+ To control the output of the above command:
+   - Add `--format=<field1,field2,etc>` with fields of interest
+   - See the list of all possible fields by running: `sacct --helpformat`
+==============================================================================
