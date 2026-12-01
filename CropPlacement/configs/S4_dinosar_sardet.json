@@ -1,0 +1,59 @@
+{
+  "run_name": "S4_dinosar_sardet_ssl_mobilenetv2",
+  "method": "dino_published_placed",
+  "_note": "Row S4 (approved 2026-12-01): published DINO, crops placed on up to 5 DINOSAR content-map peaks. Pool: SARDet-100K official train scenes (94,034), original pictures; 100 epochs x 1,469 steps = 146,900 steps. Crops: main_dino.py's RandomResizedCrop recipe (CropPlacement/crop_data.py); dino / optim sections equal to every earlier DINO run (RegionSSL, FAIR_chips). Only 'placement' / 'spots_file' differ between rows of a pool.",
+  "pool": "sardet",
+  "dino_views": {
+    "local_crops_number": 8,
+    "blur_p": [
+      1.0,
+      0.1,
+      0.5
+    ]
+  },
+  "crops": {
+    "placement": "spots",
+    "spots_file": "dinosar_sardet.npz",
+    "global_crops_scale": [
+      0.4,
+      1.0
+    ],
+    "local_crops_scale": [
+      0.05,
+      0.4
+    ],
+    "crop_ratio": [
+      0.75,
+      1.3333333333333333
+    ],
+    "global_crop_size": 224,
+    "local_crop_size": 96,
+    "spot_offset_range": [
+      0.25,
+      0.75
+    ],
+    "_note": "global / local scale, ratio and sizes = main_dino.py defaults; spot_offset_range: where the spot sits inside the crop (25-75 % of its width / height)"
+  },
+  "dino": {
+    "out_dim": 4096,
+    "use_bn_in_head": false,
+    "norm_last_layer": true,
+    "momentum_teacher": 0.9995,
+    "warmup_teacher_temp": 0.04,
+    "teacher_temp": 0.04,
+    "warmup_teacher_temp_epochs": 0,
+    "student_temp": 0.1,
+    "center_momentum": 0.9
+  },
+  "optim": {
+    "optimizer": "adamw",
+    "lr": 0.0005,
+    "min_lr": 1e-06,
+    "warmup_epochs": 10,
+    "weight_decay": 0.04,
+    "weight_decay_end": 0.04,
+    "clip_grad": 3.0,
+    "freeze_last_layer": 1,
+    "use_fp16": true
+  }
+}

@@ -191,7 +191,8 @@ def run(method_cls, experiment_dir, config_path=None, resume_dir=None, smoke=Fal
             "export_rule": getattr(method, "export_rule", "final epoch"), "views_per_image": n_views,
             "view_plan": plan, "cost": {}}).start()
         with preserved_rng():
-            record.update(view_box_coverage=pool.view_coverage(rows))
+            # a dataset with its own crop recipe (CropPlacement) reports its own diagnostic; the pool's describes the suite recipe
+            record.update(view_box_coverage=dataset.view_coverage() if hasattr(dataset, "view_coverage") else pool.view_coverage(rows))
         with open(run_dir / "history.csv", "w", newline="", encoding="utf-8") as f:
             csv.writer(f).writerow(["epoch"] + method.history_columns + ["seconds"])
     else:
