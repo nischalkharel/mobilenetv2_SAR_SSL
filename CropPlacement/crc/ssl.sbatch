@@ -23,6 +23,22 @@ source CropPlacement/crc/env.sh
 SEED=$((SAR_SPLIT - 1))
 RUN_NAME=$(python -c "import json; print(json.load(open('$CFG'))['run_name'])")
 POOL=$(python -c "import json; print(json.load(open('$CFG'))['pool'])")
+# the spot file must exist and match the sha256 in its summary (the file that was measured)
+SPOTCHECK=$(python - "$CFG" <<'EOF'
+import hashlib, json, sys
+from pathlib import Path
+f = json.load(open(sys.argv[1]))["crops"]["spots_file"]
+if not f:
+    print("ready"); sys.exit()
+p = Path("CropPlacement/outputs/spots") / f
+s = p.with_name(p.stem + "_summary.json")
+if not p.exists() or not s.exists():
+    print(f"spot file {p} or its summary is missing"); sys.exit()
+print("ready" if hashlib.sha256(p.read_bytes()).hexdigest() == json.load(open(s))["sha256"] else f"{p} does not match the sha256 in its summary")
+EOF
+)
+if [ "$SPOTCHECK" != ready ]; then echo "ERROR: $SPOTCHECK" >&2; exit 1; fi
+echo "spot file check: $SPOTCHECK"
 
 UNFINISHED=""; NEWEST_STATUS=""
 for d in $(ls -td $DIR/outputs/ssl/*_${RUN_NAME}_split${SAR_SPLIT}_seed${SEED} 2>/dev/null); do

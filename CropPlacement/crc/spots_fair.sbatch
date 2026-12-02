@@ -21,6 +21,7 @@ stage_fair
 python CropPlacement/make_spots.py --finder brightness --pool fair_tiles --workers "$SLURM_CPUS_PER_TASK"
 python CropPlacement/make_spots.py --finder dinosar --pool fair_tiles --workers "$SLURM_CPUS_PER_TASK"
 python CropPlacement/make_spots.py --finder sarmae --pool fair_tiles --device cuda
-python CropPlacement/measure.py --pool fair_tiles --workers "$SLURM_CPUS_PER_TASK"
-ls -la CropPlacement/outputs/spots CropPlacement/outputs/measure
-crc-job-stats
+# the measurement is a record, not a prerequisite: if it fails, the job still succeeds so F2-F4 (afterok) start
+python CropPlacement/measure.py --pool fair_tiles --workers "$SLURM_CPUS_PER_TASK" || echo "WARNING: measure.py failed; the spot files are complete. Rerun it by hand."
+ls -la CropPlacement/outputs/spots CropPlacement/outputs/measure || true
+crc-job-stats || true

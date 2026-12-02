@@ -69,11 +69,11 @@ exact files that were measured; launch.sh refuses a file whose sha256 differs fr
 ```
 cd /ihome/ageorge/nik96/mobilenetv2_SAR_SSL && git pull
 cd /ihome/ageorge/nik96/mobilenetv2_SAR_SSL && crc-quota
-cd /ihome/ageorge/nik96/mobilenetv2_SAR_SSL && DRY=1 bash CropPlacement/crc/launch.sh ssl
-cd /ihome/ageorge/nik96/mobilenetv2_SAR_SSL && bash CropPlacement/crc/launch.sh ssl
-cd /ihome/ageorge/nik96/mobilenetv2_SAR_SSL && bash CropPlacement/crc/launch.sh spots
+cd /ihome/ageorge/nik96/mobilenetv2_SAR_SSL && DRY=1 bash CropPlacement/crc/launch.sh
+cd /ihome/ageorge/nik96/mobilenetv2_SAR_SSL && bash CropPlacement/crc/launch.sh
 squeue -M gpu -u $USER
 ```
-`launch.sh ssl` submits S1-S4 and F1 at once (F2-F4 report "not ready" until the FAIR spot job has finished); run it again
-after the spot job to submit F2-F4. Every chain checks /ihome has 5 GB free before each part (launch.sh wants 15 GB).
+One command submits everything: the FAIR-CSAR spot job (the FAIR pictures live on CRC only), S1-S4 and F1 at once, and F2-F4
+with --dependency=afterok on the spot job, so they start by themselves when the FAIR spot files exist. Each SSL job checks
+its spot file against the sha256 in the file's summary and /ihome for 5 GB free before each part (the launch wants 15 GB).
 Run folders: CropPlacement/outputs/ssl/<stamp>_<run_name>_split<s>_seed<s-1>/.
