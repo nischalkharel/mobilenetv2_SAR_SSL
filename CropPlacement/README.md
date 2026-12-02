@@ -46,7 +46,7 @@ added after looking at example pictures (sea scenes: ship 378 vs speckle 17-22),
 |---|---|
 | brightness | the picture's intensity |
 | dinosar | DINOSAR's ratio-gradient content map (GradientRegions/content_map.py) on the original picture |
-| sarmae | SARMAE ViT-B/16 last-block CLS attention (TeacherRegions/teacher_saliency.py, zoom 2) on the 512-px frame, resized to the original |
+| sarmae | SARMAE ViT-B/16 last-block CLS attention (TeacherRegions/teacher_saliency.py, zoom 2) on the 512-px frame, reflect-padded by 112 px before the windows are cut (edge fix, see make_spots.py), resized to the original |
 
 Spot files: outputs/spots/<finder>_<pool>.npz (+ _summary.json with sha256, rule, counts). Committed, so CRC trains on the
 exact files that were measured; launch.sh refuses a file whose sha256 differs from its summary.

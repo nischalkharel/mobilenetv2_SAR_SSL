@@ -4,13 +4,14 @@
   "rows": [
    "S1_dino_sardet",
    "S2_brightness_sardet",
+   "S3_sarmae_sardet",
    "S4_dinosar_sardet"
   ],
   "pictures": 94034,
   "seed": 0,
   "epoch": 0,
-  "seconds": 460,
-  "written": "2026-12-01T20:47:42",
+  "seconds": 458,
+  "written": "2026-12-02T14:10:03",
   "categories": {
    "object_centre": "object in the middle",
    "object_whole": "whole object, off-center",
@@ -28,6 +29,10 @@
    "brightness": {
     "file": "C:\\Users\\nisch\\Documents\\SHREC\\2026_2027\\mobilenetv2_SAR_SSL\\CropPlacement\\outputs\\spots\\brightness_sardet.npz",
     "sha256": "8586eaf488d9d30829bf90ea15d5d9035b8594cf47fc693d06f4de63d639441c"
+   },
+   "sarmae": {
+    "file": "C:\\Users\\nisch\\Documents\\SHREC\\2026_2027\\mobilenetv2_SAR_SSL\\CropPlacement\\outputs\\spots\\sarmae_sardet.npz",
+    "sha256": "f858336326452850c312f045bbd1daff2476f968c7c63daf7ecf2ba7e1a99466"
    },
    "dinosar": {
     "file": "C:\\Users\\nisch\\Documents\\SHREC\\2026_2027\\mobilenetv2_SAR_SSL\\CropPlacement\\outputs\\spots\\dinosar_sardet.npz",
@@ -110,6 +115,65 @@
     "crops": {
      "placement": "spots",
      "spots_file": "brightness_sardet.npz",
+     "global_crops_scale": [
+      0.4,
+      1.0
+     ],
+     "local_crops_scale": [
+      0.05,
+      0.4
+     ],
+     "crop_ratio": [
+      0.75,
+      1.3333333333333333
+     ],
+     "global_crop_size": 224,
+     "local_crop_size": 96,
+     "spot_offset_range": [
+      0.25,
+      0.75
+     ],
+     "_note": "global / local scale, ratio and sizes = main_dino.py defaults; spot_offset_range: where the spot sits inside the crop (25-75 % of its width / height)"
+    },
+    "dino": {
+     "out_dim": 4096,
+     "use_bn_in_head": false,
+     "norm_last_layer": true,
+     "momentum_teacher": 0.9995,
+     "warmup_teacher_temp": 0.04,
+     "teacher_temp": 0.04,
+     "warmup_teacher_temp_epochs": 0,
+     "student_temp": 0.1,
+     "center_momentum": 0.9
+    },
+    "optim": {
+     "optimizer": "adamw",
+     "lr": 0.0005,
+     "min_lr": 1e-06,
+     "warmup_epochs": 10,
+     "weight_decay": 0.04,
+     "weight_decay_end": 0.04,
+     "clip_grad": 3.0,
+     "freeze_last_layer": 1,
+     "use_fp16": true
+    }
+   },
+   "S3_sarmae_sardet": {
+    "run_name": "S3_sarmae_sardet_ssl_mobilenetv2",
+    "method": "dino_published_placed",
+    "_note": "Row S3 (approved 2026-12-01): published DINO, crops placed on up to 5 SARMAE attention peaks. Pool: SARDet-100K official train scenes (94,034), original pictures; 100 epochs x 1,469 steps = 146,900 steps. Crops: main_dino.py's RandomResizedCrop recipe (CropPlacement/crop_data.py); dino / optim sections equal to every earlier DINO run (RegionSSL, FAIR_chips). Only 'placement' / 'spots_file' differ between rows of a pool.",
+    "pool": "sardet",
+    "dino_views": {
+     "local_crops_number": 8,
+     "blur_p": [
+      1.0,
+      0.1,
+      0.5
+     ]
+    },
+    "crops": {
+     "placement": "spots",
+     "spots_file": "sarmae_sardet.npz",
      "global_crops_scale": [
       0.4,
       1.0
@@ -451,6 +515,122 @@
       }
      }
     },
+    "S3_sarmae_sardet": {
+     "global": {
+      "crops": 188068,
+      "share": {
+       "object_centre": 0.05564476678648148,
+       "object_whole": 0.754147436033775,
+       "object_part": 0.06157347342450603,
+       "bright_no_object": 0.05652210902439543,
+       "background": 0.07211221473084203
+      },
+      "sensitivity": {
+       "8": {
+        "object_centre": 0.05564476678648148,
+        "object_whole": 0.754147436033775,
+        "object_part": 0.06157347342450603,
+        "bright_no_object": 0.07743475764085331,
+        "background": 0.05119956611438416
+       },
+       "16": {
+        "object_centre": 0.05564476678648148,
+        "object_whole": 0.754147436033775,
+        "object_part": 0.06157347342450603,
+        "bright_no_object": 0.05652210902439543,
+        "background": 0.07211221473084203
+       },
+       "32": {
+        "object_centre": 0.05564476678648148,
+        "object_whole": 0.754147436033775,
+        "object_part": 0.06157347342450603,
+        "bright_no_object": 0.03807665312546526,
+        "background": 0.09055767062977221
+       }
+      },
+      "side_px": {
+       "q5": 168.0,
+       "q50": 215.0,
+       "q95": 483.0
+      }
+     },
+     "local": {
+      "crops": 752272,
+      "share": {
+       "object_centre": 0.0946266775847034,
+       "object_whole": 0.40724764446902184,
+       "object_part": 0.0822681157879065,
+       "bright_no_object": 0.14333113554671714,
+       "background": 0.2725264266116511
+      },
+      "sensitivity": {
+       "8": {
+        "object_centre": 0.0946266775847034,
+        "object_whole": 0.40724764446902184,
+        "object_part": 0.0822681157879065,
+        "bright_no_object": 0.20124635770040625,
+        "background": 0.214611204457962
+       },
+       "16": {
+        "object_centre": 0.0946266775847034,
+        "object_whole": 0.40724764446902184,
+        "object_part": 0.0822681157879065,
+        "bright_no_object": 0.14333113554671714,
+        "background": 0.2725264266116511
+       },
+       "32": {
+        "object_centre": 0.0946266775847034,
+        "object_whole": 0.40724764446902184,
+        "object_part": 0.0822681157879065,
+        "bright_no_object": 0.09374800604036838,
+        "background": 0.32210955611799985
+       }
+      },
+      "side_px": {
+       "q5": 69.0,
+       "q50": 133.0,
+       "q95": 308.0
+      }
+     },
+     "all": {
+      "crops": 940340,
+      "share": {
+       "object_centre": 0.08683029542505902,
+       "object_whole": 0.47662760278197247,
+       "object_part": 0.0781291873152264,
+       "bright_no_object": 0.1259693302422528,
+       "background": 0.2324435842354893
+      },
+      "sensitivity": {
+       "8": {
+        "object_centre": 0.08683029542505902,
+        "object_whole": 0.47662760278197247,
+        "object_part": 0.0781291873152264,
+        "bright_no_object": 0.17648403768849566,
+        "background": 0.18192887678924644
+       },
+       "16": {
+        "object_centre": 0.08683029542505902,
+        "object_whole": 0.47662760278197247,
+        "object_part": 0.0781291873152264,
+        "bright_no_object": 0.1259693302422528,
+        "background": 0.2324435842354893
+       },
+       "32": {
+        "object_centre": 0.08683029542505902,
+        "object_whole": 0.47662760278197247,
+        "object_part": 0.0781291873152264,
+        "bright_no_object": 0.08261373545738776,
+        "background": 0.27579917902035433
+       }
+      },
+      "side_px": {
+       "q5": 72.0,
+       "q50": 146.0,
+       "q95": 379.0
+      }
+     }
+    },
     "S4_dinosar_sardet": {
      "global": {
       "crops": 188068,
@@ -581,6 +761,20 @@
      "spots": 214489,
      "spots_on_labeled_object": 0.4178582584654691,
      "labeled_objects_with_a_spot": 0.43337919731291036,
+     "labeled_objects": 197686
+    },
+    "sarmae": {
+     "pictures_by_spot_count": {
+      "0": 18,
+      "1": 3922,
+      "2": 3223,
+      "3": 2879,
+      "4": 3210,
+      "5": 80782
+     },
+     "spots": 435755,
+     "spots_on_labeled_object": 0.1911624651466994,
+     "labeled_objects_with_a_spot": 0.380001618728691,
      "labeled_objects": 197686
     },
     "dinosar": {
@@ -835,6 +1029,122 @@
       }
      }
     },
+    "S3_sarmae_sardet": {
+     "global": {
+      "crops": 73996,
+      "share": {
+       "object_centre": 0.03869128060976269,
+       "object_whole": 0.7704605654359695,
+       "object_part": 0.06212497972863398,
+       "bright_no_object": 0.026825774366181956,
+       "background": 0.10189739985945186
+      },
+      "sensitivity": {
+       "8": {
+        "object_centre": 0.03869128060976269,
+        "object_whole": 0.7704605654359695,
+        "object_part": 0.06212497972863398,
+        "bright_no_object": 0.04781339531866587,
+        "background": 0.08090977890696795
+       },
+       "16": {
+        "object_centre": 0.03869128060976269,
+        "object_whole": 0.7704605654359695,
+        "object_part": 0.06212497972863398,
+        "bright_no_object": 0.026825774366181956,
+        "background": 0.10189739985945186
+       },
+       "32": {
+        "object_centre": 0.03869128060976269,
+        "object_whole": 0.7704605654359695,
+        "object_part": 0.06212497972863398,
+        "bright_no_object": 0.013392615817071194,
+        "background": 0.11533055840856263
+       }
+      },
+      "side_px": {
+       "q5": 167.0,
+       "q50": 211.0,
+       "q95": 648.0
+      }
+     },
+     "local": {
+      "crops": 295984,
+      "share": {
+       "object_centre": 0.09935334342396886,
+       "object_whole": 0.4372466079247527,
+       "object_part": 0.06735837072274177,
+       "bright_no_object": 0.05437456078706957,
+       "background": 0.3416671171414671
+      },
+      "sensitivity": {
+       "8": {
+        "object_centre": 0.09935334342396886,
+        "object_whole": 0.4372466079247527,
+        "object_part": 0.06735837072274177,
+        "bright_no_object": 0.09708970755175955,
+        "background": 0.2989519703767771
+       },
+       "16": {
+        "object_centre": 0.09935334342396886,
+        "object_whole": 0.4372466079247527,
+        "object_part": 0.06735837072274177,
+        "bright_no_object": 0.05437456078706957,
+        "background": 0.3416671171414671
+       },
+       "32": {
+        "object_centre": 0.09935334342396886,
+        "object_whole": 0.4372466079247527,
+        "object_part": 0.06735837072274177,
+        "bright_no_object": 0.028281934158603167,
+        "background": 0.36775974376993353
+       }
+      },
+      "side_px": {
+       "q5": 68.0,
+       "q50": 129.0,
+       "q95": 392.0
+      }
+     },
+     "all": {
+      "crops": 369980,
+      "share": {
+       "object_centre": 0.08722093086112763,
+       "object_whole": 0.5038893994269961,
+       "object_part": 0.06631169252392022,
+       "bright_no_object": 0.048864803502892046,
+       "background": 0.29371317368506406
+      },
+      "sensitivity": {
+       "8": {
+        "object_centre": 0.08722093086112763,
+        "object_whole": 0.5038893994269961,
+        "object_part": 0.06631169252392022,
+        "bright_no_object": 0.08723444510514082,
+        "background": 0.2553435320828153
+       },
+       "16": {
+        "object_centre": 0.08722093086112763,
+        "object_whole": 0.5038893994269961,
+        "object_part": 0.06631169252392022,
+        "bright_no_object": 0.048864803502892046,
+        "background": 0.29371317368506406
+       },
+       "32": {
+        "object_centre": 0.08722093086112763,
+        "object_whole": 0.5038893994269961,
+        "object_part": 0.06631169252392022,
+        "bright_no_object": 0.025304070490296773,
+        "background": 0.3172739066976593
+       }
+      },
+      "side_px": {
+       "q5": 70.0,
+       "q50": 141.0,
+       "q95": 432.0
+      }
+     }
+    },
     "S4_dinosar_sardet": {
      "global": {
       "crops": 73996,
@@ -965,6 +1275,20 @@
      "spots": 58515,
      "spots_on_labeled_object": 0.7150132444672306,
      "labeled_objects_with_a_spot": 0.7409063486993861,
+     "labeled_objects": 56358
+    },
+    "sarmae": {
+     "pictures_by_spot_count": {
+      "0": 10,
+      "1": 2956,
+      "2": 2239,
+      "3": 1838,
+      "4": 1924,
+      "5": 28031
+     },
+     "spots": 160799,
+     "spots_on_labeled_object": 0.2237078588797194,
+     "labeled_objects_with_a_spot": 0.6014762766599241,
      "labeled_objects": 56358
     },
     "dinosar": {
@@ -1219,6 +1543,122 @@
       }
      }
     },
+    "S3_sarmae_sardet": {
+     "global": {
+      "crops": 114072,
+      "share": {
+       "object_centre": 0.0666421207658321,
+       "object_whole": 0.743565467424083,
+       "object_part": 0.06121572340276317,
+       "bright_no_object": 0.07578546882670593,
+       "background": 0.05279121958061575
+      },
+      "sensitivity": {
+       "8": {
+        "object_centre": 0.0666421207658321,
+        "object_whole": 0.743565467424083,
+        "object_part": 0.06121572340276317,
+        "bright_no_object": 0.09664948453608248,
+        "background": 0.031927203871239214
+       },
+       "16": {
+        "object_centre": 0.0666421207658321,
+        "object_whole": 0.743565467424083,
+        "object_part": 0.06121572340276317,
+        "bright_no_object": 0.07578546882670593,
+        "background": 0.05279121958061575
+       },
+       "32": {
+        "object_centre": 0.0666421207658321,
+        "object_whole": 0.743565467424083,
+        "object_part": 0.06121572340276317,
+        "bright_no_object": 0.05408864576758538,
+        "background": 0.07448804263973631
+       }
+      },
+      "side_px": {
+       "q5": 168.0,
+       "q50": 218.0,
+       "q95": 456.0
+      }
+     },
+     "local": {
+      "crops": 456288,
+      "share": {
+       "object_centre": 0.09156059330948875,
+       "object_whole": 0.3877879760151483,
+       "object_part": 0.09193973981345116,
+       "bright_no_object": 0.20103531103162914,
+       "background": 0.22767637983028263
+      },
+      "sensitivity": {
+       "8": {
+        "object_centre": 0.09156059330948875,
+        "object_whole": 0.3877879760151483,
+        "object_part": 0.09193973981345116,
+        "bright_no_object": 0.26881048811277086,
+        "background": 0.15990120274914088
+       },
+       "16": {
+        "object_centre": 0.09156059330948875,
+        "object_whole": 0.3877879760151483,
+        "object_part": 0.09193973981345116,
+        "bright_no_object": 0.20103531103162914,
+        "background": 0.22767637983028263
+       },
+       "32": {
+        "object_centre": 0.09156059330948875,
+        "object_whole": 0.3877879760151483,
+        "object_part": 0.09193973981345116,
+        "bright_no_object": 0.13621440844378988,
+        "background": 0.2924972824181219
+       }
+      },
+      "side_px": {
+       "q5": 70.0,
+       "q50": 137.0,
+       "q95": 298.0
+      }
+     },
+     "all": {
+      "crops": 570360,
+      "share": {
+       "object_centre": 0.08657689880075742,
+       "object_whole": 0.45894347429693527,
+       "object_part": 0.08579493653131355,
+       "bright_no_object": 0.1759853425906445,
+       "background": 0.19269934778034925
+      },
+      "sensitivity": {
+       "8": {
+        "object_centre": 0.08657689880075742,
+        "object_whole": 0.45894347429693527,
+        "object_part": 0.08579493653131355,
+        "bright_no_object": 0.2343782873974332,
+        "background": 0.13430640297356056
+       },
+       "16": {
+        "object_centre": 0.08657689880075742,
+        "object_whole": 0.45894347429693527,
+        "object_part": 0.08579493653131355,
+        "bright_no_object": 0.1759853425906445,
+        "background": 0.19269934778034925
+       },
+       "32": {
+        "object_centre": 0.08657689880075742,
+        "object_whole": 0.45894347429693527,
+        "object_part": 0.08579493653131355,
+        "bright_no_object": 0.11978925590854898,
+        "background": 0.24889543446244478
+       }
+      },
+      "side_px": {
+       "q5": 72.0,
+       "q50": 149.0,
+       "q95": 346.0
+      }
+     }
+    },
     "S4_dinosar_sardet": {
      "global": {
       "crops": 114072,
@@ -1349,6 +1789,20 @@
      "spots": 155974,
      "spots_on_labeled_object": 0.3063779860746022,
      "labeled_objects_with_a_spot": 0.310745216800634,
+     "labeled_objects": 141328
+    },
+    "sarmae": {
+     "pictures_by_spot_count": {
+      "0": 8,
+      "1": 966,
+      "2": 984,
+      "3": 1041,
+      "4": 1286,
+      "5": 52751
+     },
+     "spots": 274956,
+     "spots_on_labeled_object": 0.17212935887923886,
+     "labeled_objects_with_a_spot": 0.29168317672364996,
      "labeled_objects": 141328
     },
     "dinosar": {
@@ -1603,6 +2057,122 @@
       }
      }
     },
+    "S3_sarmae_sardet": {
+     "global": {
+      "crops": 1416,
+      "share": {
+       "object_centre": 0.06567796610169492,
+       "object_whole": 0.7690677966101694,
+       "object_part": 0.05014124293785311,
+       "bright_no_object": 0.04731638418079096,
+       "background": 0.06779661016949153
+      },
+      "sensitivity": {
+       "8": {
+        "object_centre": 0.06567796610169492,
+        "object_whole": 0.7690677966101694,
+        "object_part": 0.05014124293785311,
+        "bright_no_object": 0.06497175141242938,
+        "background": 0.05014124293785311
+       },
+       "16": {
+        "object_centre": 0.06567796610169492,
+        "object_whole": 0.7690677966101694,
+        "object_part": 0.05014124293785311,
+        "bright_no_object": 0.04731638418079096,
+        "background": 0.06779661016949153
+       },
+       "32": {
+        "object_centre": 0.06567796610169492,
+        "object_whole": 0.7690677966101694,
+        "object_part": 0.05014124293785311,
+        "bright_no_object": 0.0346045197740113,
+        "background": 0.08050847457627118
+       }
+      },
+      "side_px": {
+       "q5": 335.75,
+       "q50": 449.0,
+       "q95": 905.25
+      }
+     },
+     "local": {
+      "crops": 5664,
+      "share": {
+       "object_centre": 0.10416666666666667,
+       "object_whole": 0.4247881355932203,
+       "object_part": 0.08209745762711865,
+       "bright_no_object": 0.12570621468926554,
+       "background": 0.2632415254237288
+      },
+      "sensitivity": {
+       "8": {
+        "object_centre": 0.10416666666666667,
+        "object_whole": 0.4247881355932203,
+        "object_part": 0.08209745762711865,
+        "bright_no_object": 0.17231638418079095,
+        "background": 0.2166313559322034
+       },
+       "16": {
+        "object_centre": 0.10416666666666667,
+        "object_whole": 0.4247881355932203,
+        "object_part": 0.08209745762711865,
+        "bright_no_object": 0.12570621468926554,
+        "background": 0.2632415254237288
+       },
+       "32": {
+        "object_centre": 0.10416666666666667,
+        "object_whole": 0.4247881355932203,
+        "object_part": 0.08209745762711865,
+        "bright_no_object": 0.07680084745762712,
+        "background": 0.3121468926553672
+       }
+      },
+      "side_px": {
+       "q5": 141.0,
+       "q50": 286.0,
+       "q95": 596.0
+      }
+     },
+     "all": {
+      "crops": 7080,
+      "share": {
+       "object_centre": 0.09646892655367231,
+       "object_whole": 0.4936440677966102,
+       "object_part": 0.07570621468926554,
+       "bright_no_object": 0.11002824858757063,
+       "background": 0.22415254237288135
+      },
+      "sensitivity": {
+       "8": {
+        "object_centre": 0.09646892655367231,
+        "object_whole": 0.4936440677966102,
+        "object_part": 0.07570621468926554,
+        "bright_no_object": 0.15084745762711865,
+        "background": 0.18333333333333332
+       },
+       "16": {
+        "object_centre": 0.09646892655367231,
+        "object_whole": 0.4936440677966102,
+        "object_part": 0.07570621468926554,
+        "bright_no_object": 0.11002824858757063,
+        "background": 0.22415254237288135
+       },
+       "32": {
+        "object_centre": 0.09646892655367231,
+        "object_whole": 0.4936440677966102,
+        "object_part": 0.07570621468926554,
+        "bright_no_object": 0.06836158192090395,
+        "background": 0.26581920903954803
+       }
+      },
+      "side_px": {
+       "q5": 147.0,
+       "q50": 312.0,
+       "q95": 752.0499999999993
+      }
+     }
+    },
     "S4_dinosar_sardet": {
      "global": {
       "crops": 1416,
@@ -1733,6 +2303,20 @@
      "spots": 2141,
      "spots_on_labeled_object": 0.5198505371321812,
      "labeled_objects_with_a_spot": 0.41897533206831117,
+     "labeled_objects": 2635
+    },
+    "sarmae": {
+     "pictures_by_spot_count": {
+      "0": 0,
+      "1": 4,
+      "2": 7,
+      "3": 16,
+      "4": 16,
+      "5": 665
+     },
+     "spots": 3455,
+     "spots_on_labeled_object": 0.22489146164978294,
+     "labeled_objects_with_a_spot": 0.2857685009487666,
      "labeled_objects": 2635
     },
     "dinosar": {
@@ -1987,6 +2571,122 @@
       }
      }
     },
+    "S3_sarmae_sardet": {
+     "global": {
+      "crops": 7280,
+      "share": {
+       "object_centre": 0.010439560439560439,
+       "object_whole": 0.8445054945054945,
+       "object_part": 0.0228021978021978,
+       "bright_no_object": 0.04244505494505495,
+       "background": 0.0798076923076923
+      },
+      "sensitivity": {
+       "8": {
+        "object_centre": 0.010439560439560439,
+        "object_whole": 0.8445054945054945,
+        "object_part": 0.0228021978021978,
+        "bright_no_object": 0.08241758241758242,
+        "background": 0.03983516483516483
+       },
+       "16": {
+        "object_centre": 0.010439560439560439,
+        "object_whole": 0.8445054945054945,
+        "object_part": 0.0228021978021978,
+        "bright_no_object": 0.04244505494505495,
+        "background": 0.0798076923076923
+       },
+       "32": {
+        "object_centre": 0.010439560439560439,
+        "object_whole": 0.8445054945054945,
+        "object_part": 0.0228021978021978,
+        "bright_no_object": 0.02554945054945055,
+        "background": 0.0967032967032967
+       }
+      },
+      "side_px": {
+       "q5": 520.0,
+       "q50": 634.0,
+       "q95": 752.0
+      }
+     },
+     "local": {
+      "crops": 29120,
+      "share": {
+       "object_centre": 0.024690934065934065,
+       "object_whole": 0.5947458791208792,
+       "object_part": 0.025892857142857145,
+       "bright_no_object": 0.08719093406593406,
+       "background": 0.2674793956043956
+      },
+      "sensitivity": {
+       "8": {
+        "object_centre": 0.024690934065934065,
+        "object_whole": 0.5947458791208792,
+        "object_part": 0.025892857142857145,
+        "bright_no_object": 0.17352335164835164,
+        "background": 0.18114697802197802
+       },
+       "16": {
+        "object_centre": 0.024690934065934065,
+        "object_whole": 0.5947458791208792,
+        "object_part": 0.025892857142857145,
+        "bright_no_object": 0.08719093406593406,
+        "background": 0.2674793956043956
+       },
+       "32": {
+        "object_centre": 0.024690934065934065,
+        "object_whole": 0.5947458791208792,
+        "object_part": 0.025892857142857145,
+        "bright_no_object": 0.05377747252747253,
+        "background": 0.30089285714285713
+       }
+      },
+      "side_px": {
+       "q5": 207.0,
+       "q50": 380.0,
+       "q95": 494.0
+      }
+     },
+     "all": {
+      "crops": 36400,
+      "share": {
+       "object_centre": 0.02184065934065934,
+       "object_whole": 0.6446978021978022,
+       "object_part": 0.025274725274725275,
+       "bright_no_object": 0.07824175824175825,
+       "background": 0.22994505494505493
+      },
+      "sensitivity": {
+       "8": {
+        "object_centre": 0.02184065934065934,
+        "object_whole": 0.6446978021978022,
+        "object_part": 0.025274725274725275,
+        "bright_no_object": 0.1553021978021978,
+        "background": 0.1528846153846154
+       },
+       "16": {
+        "object_centre": 0.02184065934065934,
+        "object_whole": 0.6446978021978022,
+        "object_part": 0.025274725274725275,
+        "bright_no_object": 0.07824175824175825,
+        "background": 0.22994505494505493
+       },
+       "32": {
+        "object_centre": 0.02184065934065934,
+        "object_whole": 0.6446978021978022,
+        "object_part": 0.025274725274725275,
+        "bright_no_object": 0.04813186813186813,
+        "background": 0.26005494505494503
+       }
+      },
+      "side_px": {
+       "q5": 214.0,
+       "q50": 415.0,
+       "q95": 692.0
+      }
+     }
+    },
     "S4_dinosar_sardet": {
      "global": {
       "crops": 7280,
@@ -2117,6 +2817,20 @@
      "spots": 8226,
      "spots_on_labeled_object": 0.7935813274981766,
      "labeled_objects_with_a_spot": 0.5956442831215971,
+     "labeled_objects": 11020
+    },
+    "sarmae": {
+     "pictures_by_spot_count": {
+      "0": 0,
+      "1": 69,
+      "2": 126,
+      "3": 168,
+      "4": 181,
+      "5": 3096
+     },
+     "spots": 17029,
+     "spots_on_labeled_object": 0.2774091256092548,
+     "labeled_objects_with_a_spot": 0.42704174228675135,
      "labeled_objects": 11020
     },
     "dinosar": {
@@ -2371,6 +3085,122 @@
       }
      }
     },
+    "S3_sarmae_sardet": {
+     "global": {
+      "crops": 54318,
+      "share": {
+       "object_centre": 0.059225302846202,
+       "object_whole": 0.7422953716999889,
+       "object_part": 0.05940940388084981,
+       "bright_no_object": 0.043797636142715125,
+       "background": 0.09527228543024412
+      },
+      "sensitivity": {
+       "8": {
+        "object_centre": 0.059225302846202,
+        "object_whole": 0.7422953716999889,
+        "object_part": 0.05940940388084981,
+        "bright_no_object": 0.07608895761994182,
+        "background": 0.06298096395301742
+       },
+       "16": {
+        "object_centre": 0.059225302846202,
+        "object_whole": 0.7422953716999889,
+        "object_part": 0.05940940388084981,
+        "bright_no_object": 0.043797636142715125,
+        "background": 0.09527228543024412
+       },
+       "32": {
+        "object_centre": 0.059225302846202,
+        "object_whole": 0.7422953716999889,
+        "object_part": 0.05940940388084981,
+        "bright_no_object": 0.02338083140027247,
+        "background": 0.11568909017268678
+       }
+      },
+      "side_px": {
+       "q5": 167.0,
+       "q50": 207.0,
+       "q95": 367.0
+      }
+     },
+     "local": {
+      "crops": 217272,
+      "share": {
+       "object_centre": 0.09791873780330645,
+       "object_whole": 0.4145218896130196,
+       "object_part": 0.07986763135608822,
+       "bright_no_object": 0.07743289517287087,
+       "background": 0.33025884605471484
+      },
+      "sensitivity": {
+       "8": {
+        "object_centre": 0.09791873780330645,
+        "object_whole": 0.4145218896130196,
+        "object_part": 0.07986763135608822,
+        "bright_no_object": 0.14474943849184432,
+        "background": 0.2629423027357414
+       },
+       "16": {
+        "object_centre": 0.09791873780330645,
+        "object_whole": 0.4145218896130196,
+        "object_part": 0.07986763135608822,
+        "bright_no_object": 0.07743289517287087,
+        "background": 0.33025884605471484
+       },
+       "32": {
+        "object_centre": 0.09791873780330645,
+        "object_whole": 0.4145218896130196,
+        "object_part": 0.07986763135608822,
+        "bright_no_object": 0.03833904046540742,
+        "background": 0.3693527007621783
+       }
+      },
+      "side_px": {
+       "q5": 67.0,
+       "q50": 124.0,
+       "q95": 192.0
+      }
+     },
+     "all": {
+      "crops": 271590,
+      "share": {
+       "object_centre": 0.09018005081188556,
+       "object_whole": 0.4800765860304135,
+       "object_part": 0.07577598586104053,
+       "bright_no_object": 0.07070584336683972,
+       "background": 0.2832615339298207
+      },
+      "sensitivity": {
+       "8": {
+        "object_centre": 0.09018005081188556,
+        "object_whole": 0.4800765860304135,
+        "object_part": 0.07577598586104053,
+        "bright_no_object": 0.13101734231746381,
+        "background": 0.22295003497919658
+       },
+       "16": {
+        "object_centre": 0.09018005081188556,
+        "object_whole": 0.4800765860304135,
+        "object_part": 0.07577598586104053,
+        "bright_no_object": 0.07070584336683972,
+        "background": 0.2832615339298207
+       },
+       "32": {
+        "object_centre": 0.09018005081188556,
+        "object_whole": 0.4800765860304135,
+        "object_part": 0.07577598586104053,
+        "bright_no_object": 0.03534739865238043,
+        "background": 0.31861997864428
+       }
+      },
+      "side_px": {
+       "q5": 69.0,
+       "q50": 136.0,
+       "q95": 242.0
+      }
+     }
+    },
     "S4_dinosar_sardet": {
      "global": {
       "crops": 54318,
@@ -2501,6 +3331,20 @@
      "spots": 62453,
      "spots_on_labeled_object": 0.4964533329063456,
      "labeled_objects_with_a_spot": 0.5019156438597681,
+     "labeled_objects": 58988
+    },
+    "sarmae": {
+     "pictures_by_spot_count": {
+      "0": 8,
+      "1": 870,
+      "2": 911,
+      "3": 919,
+      "4": 1051,
+      "5": 23400
+     },
+     "spots": 126653,
+     "spots_on_labeled_object": 0.2272429393697741,
+     "labeled_objects_with_a_spot": 0.4252220790669289,
      "labeled_objects": 58988
     },
     "dinosar": {
@@ -2755,6 +3599,122 @@
       }
      }
     },
+    "S3_sarmae_sardet": {
+     "global": {
+      "crops": 29328,
+      "share": {
+       "object_centre": 0.05322558647026732,
+       "object_whole": 0.7580810147299509,
+       "object_part": 0.0484860883797054,
+       "bright_no_object": 0.12029459901800327,
+       "background": 0.019912711402073104
+      },
+      "sensitivity": {
+       "8": {
+        "object_centre": 0.05322558647026732,
+        "object_whole": 0.7580810147299509,
+        "object_part": 0.0484860883797054,
+        "bright_no_object": 0.13597926895799237,
+        "background": 0.004228041462084015
+       },
+       "16": {
+        "object_centre": 0.05322558647026732,
+        "object_whole": 0.7580810147299509,
+        "object_part": 0.0484860883797054,
+        "bright_no_object": 0.12029459901800327,
+        "background": 0.019912711402073104
+       },
+       "32": {
+        "object_centre": 0.05322558647026732,
+        "object_whole": 0.7580810147299509,
+        "object_part": 0.0484860883797054,
+        "bright_no_object": 0.0878341516639389,
+        "background": 0.05237315875613748
+       }
+      },
+      "side_px": {
+       "q5": 167.0,
+       "q50": 204.0,
+       "q95": 241.0
+      }
+     },
+     "local": {
+      "crops": 117312,
+      "share": {
+       "object_centre": 0.04800020458265139,
+       "object_whole": 0.37240861974904527,
+       "object_part": 0.0722432487725041,
+       "bright_no_object": 0.33711811238406986,
+       "background": 0.17022981451172942
+      },
+      "sensitivity": {
+       "8": {
+        "object_centre": 0.04800020458265139,
+        "object_whole": 0.37240861974904527,
+        "object_part": 0.0722432487725041,
+        "bright_no_object": 0.43022879159847244,
+        "background": 0.0771191352973268
+       },
+       "16": {
+        "object_centre": 0.04800020458265139,
+        "object_whole": 0.37240861974904527,
+        "object_part": 0.0722432487725041,
+        "bright_no_object": 0.33711811238406986,
+        "background": 0.17022981451172942
+       },
+       "32": {
+        "object_centre": 0.04800020458265139,
+        "object_whole": 0.37240861974904527,
+        "object_part": 0.0722432487725041,
+        "bright_no_object": 0.2181959219858156,
+        "background": 0.2891520049099836
+       }
+      },
+      "side_px": {
+       "q5": 67.0,
+       "q50": 121.0,
+       "q95": 158.0
+      }
+     },
+     "all": {
+      "crops": 146640,
+      "share": {
+       "object_centre": 0.049045280960174575,
+       "object_whole": 0.4495430987452264,
+       "object_part": 0.06749181669394436,
+       "bright_no_object": 0.2937534097108565,
+       "background": 0.14016639388979815
+      },
+      "sensitivity": {
+       "8": {
+        "object_centre": 0.049045280960174575,
+        "object_whole": 0.4495430987452264,
+        "object_part": 0.06749181669394436,
+        "bright_no_object": 0.3713788870703764,
+        "background": 0.06254091653027823
+       },
+       "16": {
+        "object_centre": 0.049045280960174575,
+        "object_whole": 0.4495430987452264,
+        "object_part": 0.06749181669394436,
+        "bright_no_object": 0.2937534097108565,
+        "background": 0.14016639388979815
+       },
+       "32": {
+        "object_centre": 0.049045280960174575,
+        "object_whole": 0.4495430987452264,
+        "object_part": 0.06749181669394436,
+        "bright_no_object": 0.19212356792144025,
+        "background": 0.2417962356792144
+       }
+      },
+      "side_px": {
+       "q5": 69.0,
+       "q50": 133.0,
+       "q95": 222.0
+      }
+     }
+    },
     "S4_dinosar_sardet": {
      "global": {
       "crops": 29328,
@@ -2885,6 +3845,20 @@
      "spots": 23482,
      "spots_on_labeled_object": 0.13563580614939102,
      "labeled_objects_with_a_spot": 0.05370109044259141,
+     "labeled_objects": 38975
+    },
+    "sarmae": {
+     "pictures_by_spot_count": {
+      "0": 0,
+      "1": 44,
+      "2": 46,
+      "3": 80,
+      "4": 151,
+      "5": 14343
+     },
+     "spots": 72695,
+     "spots_on_labeled_object": 0.040704312538689044,
+     "labeled_objects_with_a_spot": 0.05652341244387428,
      "labeled_objects": 38975
     },
     "dinosar": {
@@ -3139,6 +4113,122 @@
       }
      }
     },
+    "S3_sarmae_sardet": {
+     "global": {
+      "crops": 1590,
+      "share": {
+       "object_centre": 0.17295597484276728,
+       "object_whole": 0.6993710691823899,
+       "object_part": 0.055345911949685536,
+       "bright_no_object": 0.05220125786163522,
+       "background": 0.02012578616352201
+      },
+      "sensitivity": {
+       "8": {
+        "object_centre": 0.17295597484276728,
+        "object_whole": 0.6993710691823899,
+        "object_part": 0.055345911949685536,
+        "bright_no_object": 0.061635220125786164,
+        "background": 0.010691823899371069
+       },
+       "16": {
+        "object_centre": 0.17295597484276728,
+        "object_whole": 0.6993710691823899,
+        "object_part": 0.055345911949685536,
+        "bright_no_object": 0.05220125786163522,
+        "background": 0.02012578616352201
+       },
+       "32": {
+        "object_centre": 0.17295597484276728,
+        "object_whole": 0.6993710691823899,
+        "object_part": 0.055345911949685536,
+        "bright_no_object": 0.03459119496855346,
+        "background": 0.03773584905660377
+       }
+      },
+      "side_px": {
+       "q5": 145.0,
+       "q50": 178.0,
+       "q95": 211.0
+      }
+     },
+     "local": {
+      "crops": 6360,
+      "share": {
+       "object_centre": 0.21509433962264152,
+       "object_whole": 0.4056603773584906,
+       "object_part": 0.09433962264150944,
+       "bright_no_object": 0.11981132075471698,
+       "background": 0.1650943396226415
+      },
+      "sensitivity": {
+       "8": {
+        "object_centre": 0.21509433962264152,
+        "object_whole": 0.4056603773584906,
+        "object_part": 0.09433962264150944,
+        "bright_no_object": 0.1661949685534591,
+        "background": 0.11871069182389937
+       },
+       "16": {
+        "object_centre": 0.21509433962264152,
+        "object_whole": 0.4056603773584906,
+        "object_part": 0.09433962264150944,
+        "bright_no_object": 0.11981132075471698,
+        "background": 0.1650943396226415
+       },
+       "32": {
+        "object_centre": 0.21509433962264152,
+        "object_whole": 0.4056603773584906,
+        "object_part": 0.09433962264150944,
+        "bright_no_object": 0.07342767295597484,
+        "background": 0.21147798742138366
+       }
+      },
+      "side_px": {
+       "q5": 58.0,
+       "q50": 106.0,
+       "q95": 138.0
+      }
+     },
+     "all": {
+      "crops": 7950,
+      "share": {
+       "object_centre": 0.20666666666666667,
+       "object_whole": 0.46440251572327046,
+       "object_part": 0.08654088050314465,
+       "bright_no_object": 0.10628930817610063,
+       "background": 0.13610062893081762
+      },
+      "sensitivity": {
+       "8": {
+        "object_centre": 0.20666666666666667,
+        "object_whole": 0.46440251572327046,
+        "object_part": 0.08654088050314465,
+        "bright_no_object": 0.14528301886792452,
+        "background": 0.09710691823899371
+       },
+       "16": {
+        "object_centre": 0.20666666666666667,
+        "object_whole": 0.46440251572327046,
+        "object_part": 0.08654088050314465,
+        "bright_no_object": 0.10628930817610063,
+        "background": 0.13610062893081762
+       },
+       "32": {
+        "object_centre": 0.20666666666666667,
+        "object_whole": 0.46440251572327046,
+        "object_part": 0.08654088050314465,
+        "bright_no_object": 0.06566037735849056,
+        "background": 0.17672955974842766
+       }
+      },
+      "side_px": {
+       "q5": 60.0,
+       "q50": 116.0,
+       "q95": 194.0
+      }
+     }
+    },
     "S4_dinosar_sardet": {
      "global": {
       "crops": 1590,
@@ -3269,6 +4359,20 @@
      "spots": 3378,
      "spots_on_labeled_object": 0.57400828892836,
      "labeled_objects_with_a_spot": 0.24336090552895082,
+     "labeled_objects": 6891
+    },
+    "sarmae": {
+     "pictures_by_spot_count": {
+      "0": 0,
+      "1": 44,
+      "2": 19,
+      "3": 16,
+      "4": 20,
+      "5": 696
+     },
+     "spots": 3690,
+     "spots_on_labeled_object": 0.4002710027100271,
+     "labeled_objects_with_a_spot": 0.18429836017994486,
      "labeled_objects": 6891
     },
     "dinosar": {
@@ -3523,6 +4627,122 @@
       }
      }
     },
+    "S3_sarmae_sardet": {
+     "global": {
+      "crops": 27162,
+      "share": {
+       "object_centre": 0.08434577718871954,
+       "object_whole": 0.7275973786908181,
+       "object_part": 0.08228407333775127,
+       "bright_no_object": 0.09726824239746705,
+       "background": 0.008504528385244091
+      },
+      "sensitivity": {
+       "8": {
+        "object_centre": 0.08434577718871954,
+        "object_whole": 0.7275973786908181,
+        "object_part": 0.08228407333775127,
+        "bright_no_object": 0.10282747956704219,
+        "background": 0.0029452912156689493
+       },
+       "16": {
+        "object_centre": 0.08434577718871954,
+        "object_whole": 0.7275973786908181,
+        "object_part": 0.08228407333775127,
+        "bright_no_object": 0.09726824239746705,
+        "background": 0.008504528385244091
+       },
+       "32": {
+        "object_centre": 0.08434577718871954,
+        "object_whole": 0.7275973786908181,
+        "object_part": 0.08228407333775127,
+        "bright_no_object": 0.08320447684264781,
+        "background": 0.022568293940063325
+       }
+      },
+      "side_px": {
+       "q5": 333.0,
+       "q50": 408.0,
+       "q95": 483.0
+      }
+     },
+     "local": {
+      "crops": 108648,
+      "share": {
+       "object_centre": 0.1200666372137545,
+       "object_whole": 0.33067336720418233,
+       "object_part": 0.13850231941683233,
+       "bright_no_object": 0.31395883955526105,
+       "background": 0.09679883660996981
+      },
+      "sensitivity": {
+       "8": {
+        "object_centre": 0.1200666372137545,
+        "object_whole": 0.33067336720418233,
+        "object_part": 0.13850231941683233,
+        "bright_no_object": 0.3585247772623518,
+        "background": 0.05223289890287902
+       },
+       "16": {
+        "object_centre": 0.1200666372137545,
+        "object_whole": 0.33067336720418233,
+        "object_part": 0.13850231941683233,
+        "bright_no_object": 0.31395883955526105,
+        "background": 0.09679883660996981
+       },
+       "32": {
+        "object_centre": 0.1200666372137545,
+        "object_whole": 0.33067336720418233,
+        "object_part": 0.13850231941683233,
+        "bright_no_object": 0.2533318606877255,
+        "background": 0.15742581547750534
+       }
+      },
+      "side_px": {
+       "q5": 133.0,
+       "q50": 243.0,
+       "q95": 317.0
+      }
+     },
+     "all": {
+      "crops": 135810,
+      "share": {
+       "object_centre": 0.11292246520874752,
+       "object_whole": 0.4100581695015095,
+       "object_part": 0.12725867020101614,
+       "bright_no_object": 0.27062072012370225,
+       "background": 0.07913997496502467
+      },
+      "sensitivity": {
+       "8": {
+        "object_centre": 0.11292246520874752,
+        "object_whole": 0.4100581695015095,
+        "object_part": 0.12725867020101614,
+        "bright_no_object": 0.30738531772328986,
+        "background": 0.042375377365437006
+       },
+       "16": {
+        "object_centre": 0.11292246520874752,
+        "object_whole": 0.4100581695015095,
+        "object_part": 0.12725867020101614,
+        "bright_no_object": 0.27062072012370225,
+        "background": 0.07913997496502467
+       },
+       "32": {
+        "object_centre": 0.11292246520874752,
+        "object_whole": 0.4100581695015095,
+        "object_part": 0.12725867020101614,
+        "bright_no_object": 0.21930638391870996,
+        "background": 0.13045431117001693
+       }
+      },
+      "side_px": {
+       "q5": 138.0,
+       "q50": 265.0,
+       "q95": 444.0
+      }
+     }
+    },
     "S4_dinosar_sardet": {
      "global": {
       "crops": 27162,
@@ -3653,6 +4873,20 @@
      "spots": 63120,
      "spots_on_labeled_object": 0.1458808618504436,
      "labeled_objects_with_a_spot": 0.3014899862519972,
+     "labeled_objects": 26913
+    },
+    "sarmae": {
+     "pictures_by_spot_count": {
+      "0": 0,
+      "1": 7,
+      "2": 8,
+      "3": 26,
+      "4": 58,
+      "5": 13482
+     },
+     "spots": 67743,
+     "spots_on_labeled_object": 0.18596755384320152,
+     "labeled_objects_with_a_spot": 0.4144093932300375,
      "labeled_objects": 26913
     },
     "dinosar": {
@@ -3907,6 +5141,122 @@
       }
      }
     },
+    "S3_sarmae_sardet": {
+     "global": {
+      "crops": 1674,
+      "share": {
+       "object_centre": 0.15412186379928317,
+       "object_whole": 0.8315412186379928,
+       "object_part": 0.006571087216248507,
+       "bright_no_object": 0.007765830346475508,
+       "background": 0.0
+      },
+      "sensitivity": {
+       "8": {
+        "object_centre": 0.15412186379928317,
+        "object_whole": 0.8315412186379928,
+        "object_part": 0.006571087216248507,
+        "bright_no_object": 0.007765830346475508,
+        "background": 0.0
+       },
+       "16": {
+        "object_centre": 0.15412186379928317,
+        "object_whole": 0.8315412186379928,
+        "object_part": 0.006571087216248507,
+        "bright_no_object": 0.007765830346475508,
+        "background": 0.0
+       },
+       "32": {
+        "object_centre": 0.15412186379928317,
+        "object_whole": 0.8315412186379928,
+        "object_part": 0.006571087216248507,
+        "bright_no_object": 0.005376344086021506,
+        "background": 0.0023894862604540022
+       }
+      },
+      "side_px": {
+       "q5": 332.0,
+       "q50": 408.0,
+       "q95": 483.0
+      }
+     },
+     "local": {
+      "crops": 6696,
+      "share": {
+       "object_centre": 0.06854838709677419,
+       "object_whole": 0.6995221027479092,
+       "object_part": 0.07093787335722819,
+       "bright_no_object": 0.07243130227001195,
+       "background": 0.08856033452807646
+      },
+      "sensitivity": {
+       "8": {
+        "object_centre": 0.06854838709677419,
+        "object_whole": 0.6995221027479092,
+        "object_part": 0.07093787335722819,
+        "bright_no_object": 0.1081242532855436,
+        "background": 0.0528673835125448
+       },
+       "16": {
+        "object_centre": 0.06854838709677419,
+        "object_whole": 0.6995221027479092,
+        "object_part": 0.07093787335722819,
+        "bright_no_object": 0.07243130227001195,
+        "background": 0.08856033452807646
+       },
+       "32": {
+        "object_centre": 0.06854838709677419,
+        "object_whole": 0.6995221027479092,
+        "object_part": 0.07093787335722819,
+        "bright_no_object": 0.03509557945041816,
+        "background": 0.12589605734767026
+       }
+      },
+      "side_px": {
+       "q5": 132.0,
+       "q50": 244.0,
+       "q95": 317.0
+      }
+     },
+     "all": {
+      "crops": 8370,
+      "share": {
+       "object_centre": 0.08566308243727598,
+       "object_whole": 0.725925925925926,
+       "object_part": 0.05806451612903226,
+       "bright_no_object": 0.05949820788530466,
+       "background": 0.07084826762246117
+      },
+      "sensitivity": {
+       "8": {
+        "object_centre": 0.08566308243727598,
+        "object_whole": 0.725925925925926,
+        "object_part": 0.05806451612903226,
+        "bright_no_object": 0.08805256869772998,
+        "background": 0.04229390681003584
+       },
+       "16": {
+        "object_centre": 0.08566308243727598,
+        "object_whole": 0.725925925925926,
+        "object_part": 0.05806451612903226,
+        "bright_no_object": 0.05949820788530466,
+        "background": 0.07084826762246117
+       },
+       "32": {
+        "object_centre": 0.08566308243727598,
+        "object_whole": 0.725925925925926,
+        "object_part": 0.05806451612903226,
+        "bright_no_object": 0.02915173237753883,
+        "background": 0.101194743130227
+       }
+      },
+      "side_px": {
+       "q5": 137.0,
+       "q50": 268.0,
+       "q95": 448.0
+      }
+     }
+    },
     "S4_dinosar_sardet": {
      "global": {
       "crops": 1674,
@@ -4037,6 +5387,20 @@
      "spots": 3541,
      "spots_on_labeled_object": 0.6918949449308105,
      "labeled_objects_with_a_spot": 0.2537391486246209,
+     "labeled_objects": 9561
+    },
+    "sarmae": {
+     "pictures_by_spot_count": {
+      "0": 0,
+      "1": 1,
+      "2": 0,
+      "3": 0,
+      "4": 6,
+      "5": 830
+     },
+     "spots": 4175,
+     "spots_on_labeled_object": 0.3623952095808383,
+     "labeled_objects_with_a_spot": 0.15835163685806924,
      "labeled_objects": 9561
     },
     "dinosar": {
@@ -4291,6 +5655,122 @@
       }
      }
     },
+    "S3_sarmae_sardet": {
+     "global": {
+      "crops": 1832,
+      "share": {
+       "object_centre": 0.07914847161572053,
+       "object_whole": 0.8122270742358079,
+       "object_part": 0.025655021834061136,
+       "bright_no_object": 0.016921397379912665,
+       "background": 0.06604803493449782
+      },
+      "sensitivity": {
+       "8": {
+        "object_centre": 0.07914847161572053,
+        "object_whole": 0.8122270742358079,
+        "object_part": 0.025655021834061136,
+        "bright_no_object": 0.026746724890829694,
+        "background": 0.056222707423580785
+       },
+       "16": {
+        "object_centre": 0.07914847161572053,
+        "object_whole": 0.8122270742358079,
+        "object_part": 0.025655021834061136,
+        "bright_no_object": 0.016921397379912665,
+        "background": 0.06604803493449782
+       },
+       "32": {
+        "object_centre": 0.07914847161572053,
+        "object_whole": 0.8122270742358079,
+        "object_part": 0.025655021834061136,
+        "bright_no_object": 0.012008733624454149,
+        "background": 0.07096069868995633
+       }
+      },
+      "side_px": {
+       "q5": 230.0,
+       "q50": 298.0,
+       "q95": 383.0
+      }
+     },
+     "local": {
+      "crops": 7328,
+      "share": {
+       "object_centre": 0.10562227074235808,
+       "object_whole": 0.5732805676855895,
+       "object_part": 0.06427401746724891,
+       "bright_no_object": 0.06782205240174673,
+       "background": 0.18900109170305676
+      },
+      "sensitivity": {
+       "8": {
+        "object_centre": 0.10562227074235808,
+        "object_whole": 0.5732805676855895,
+        "object_part": 0.06427401746724891,
+        "bright_no_object": 0.09757096069868995,
+        "background": 0.15925218340611352
+       },
+       "16": {
+        "object_centre": 0.10562227074235808,
+        "object_whole": 0.5732805676855895,
+        "object_part": 0.06427401746724891,
+        "bright_no_object": 0.06782205240174673,
+        "background": 0.18900109170305676
+       },
+       "32": {
+        "object_centre": 0.10562227074235808,
+        "object_whole": 0.5732805676855895,
+        "object_part": 0.06427401746724891,
+        "bright_no_object": 0.045715065502183405,
+        "background": 0.2111080786026201
+       }
+      },
+      "side_px": {
+       "q5": 101.0,
+       "q50": 185.0,
+       "q95": 257.0
+      }
+     },
+     "all": {
+      "crops": 9160,
+      "share": {
+       "object_centre": 0.10032751091703057,
+       "object_whole": 0.6210698689956332,
+       "object_part": 0.05655021834061135,
+       "bright_no_object": 0.05764192139737991,
+       "background": 0.16441048034934497
+      },
+      "sensitivity": {
+       "8": {
+        "object_centre": 0.10032751091703057,
+        "object_whole": 0.6210698689956332,
+        "object_part": 0.05655021834061135,
+        "bright_no_object": 0.08340611353711791,
+        "background": 0.13864628820960698
+       },
+       "16": {
+        "object_centre": 0.10032751091703057,
+        "object_whole": 0.6210698689956332,
+        "object_part": 0.05655021834061135,
+        "bright_no_object": 0.05764192139737991,
+        "background": 0.16441048034934497
+       },
+       "32": {
+        "object_centre": 0.10032751091703057,
+        "object_whole": 0.6210698689956332,
+        "object_part": 0.05655021834061135,
+        "bright_no_object": 0.03897379912663756,
+        "background": 0.18307860262008735
+       }
+      },
+      "side_px": {
+       "q5": 104.0,
+       "q50": 204.0,
+       "q95": 330.0
+      }
+     }
+    },
     "S4_dinosar_sardet": {
      "global": {
       "crops": 1832,
@@ -4421,6 +5901,20 @@
      "spots": 1775,
      "spots_on_labeled_object": 0.8332394366197183,
      "labeled_objects_with_a_spot": 0.7368421052631579,
+     "labeled_objects": 1995
+    },
+    "sarmae": {
+     "pictures_by_spot_count": {
+      "0": 2,
+      "1": 83,
+      "2": 103,
+      "3": 85,
+      "4": 74,
+      "5": 569
+     },
+     "spots": 3685,
+     "spots_on_labeled_object": 0.36010854816824966,
+     "labeled_objects_with_a_spot": 0.6385964912280702,
      "labeled_objects": 1995
     },
     "dinosar": {
@@ -4675,6 +6169,122 @@
       }
      }
     },
+    "S3_sarmae_sardet": {
+     "global": {
+      "crops": 63468,
+      "share": {
+       "object_centre": 0.04016197138715573,
+       "object_whole": 0.7607928404865444,
+       "object_part": 0.06795550513644671,
+       "bright_no_object": 0.02486292304783513,
+       "background": 0.10622675994201802
+      },
+      "sensitivity": {
+       "8": {
+        "object_centre": 0.04016197138715573,
+        "object_whole": 0.7607928404865444,
+        "object_part": 0.06795550513644671,
+        "bright_no_object": 0.0440694523224302,
+        "background": 0.08702023066742295
+       },
+       "16": {
+        "object_centre": 0.04016197138715573,
+        "object_whole": 0.7607928404865444,
+        "object_part": 0.06795550513644671,
+        "bright_no_object": 0.02486292304783513,
+        "background": 0.10622675994201802
+       },
+       "32": {
+        "object_centre": 0.04016197138715573,
+        "object_whole": 0.7607928404865444,
+        "object_part": 0.06795550513644671,
+        "bright_no_object": 0.011564883090691373,
+        "background": 0.11952479989916179
+       }
+      },
+      "side_px": {
+       "q5": 167.0,
+       "q50": 204.0,
+       "q95": 241.0
+      }
+     },
+     "local": {
+      "crops": 253872,
+      "share": {
+       "object_centre": 0.10762904140669313,
+       "object_whole": 0.415532236717716,
+       "object_part": 0.07187480305035608,
+       "bright_no_object": 0.04863080607550262,
+       "background": 0.3563331127497322
+      },
+      "sensitivity": {
+       "8": {
+        "object_centre": 0.10762904140669313,
+        "object_whole": 0.415532236717716,
+        "object_part": 0.07187480305035608,
+        "bright_no_object": 0.08663027037247116,
+        "background": 0.3183336484527636
+       },
+       "16": {
+        "object_centre": 0.10762904140669313,
+        "object_whole": 0.415532236717716,
+        "object_part": 0.07187480305035608,
+        "bright_no_object": 0.04863080607550262,
+        "background": 0.3563331127497322
+       },
+       "32": {
+        "object_centre": 0.10762904140669313,
+        "object_whole": 0.415532236717716,
+        "object_part": 0.07187480305035608,
+        "bright_no_object": 0.023771822020545785,
+        "background": 0.38119209680468896
+       }
+      },
+      "side_px": {
+       "q5": 66.0,
+       "q50": 121.0,
+       "q95": 158.0
+      }
+     },
+     "all": {
+      "crops": 317340,
+      "share": {
+       "object_centre": 0.09413562740278565,
+       "object_whole": 0.4845843574714817,
+       "object_part": 0.0710909434675742,
+       "bright_no_object": 0.043877229469969116,
+       "background": 0.3063118421881893
+      },
+      "sensitivity": {
+       "8": {
+        "object_centre": 0.09413562740278565,
+        "object_whole": 0.4845843574714817,
+        "object_part": 0.0710909434675742,
+        "bright_no_object": 0.07811810676246297,
+        "background": 0.2720709648956955
+       },
+       "16": {
+        "object_centre": 0.09413562740278565,
+        "object_whole": 0.4845843574714817,
+        "object_part": 0.0710909434675742,
+        "bright_no_object": 0.043877229469969116,
+        "background": 0.3063118421881893
+       },
+       "32": {
+        "object_centre": 0.09413562740278565,
+        "object_whole": 0.4845843574714817,
+        "object_part": 0.0710909434675742,
+        "bright_no_object": 0.021330434234574903,
+        "background": 0.3288586374235835
+       }
+      },
+      "side_px": {
+       "q5": 69.0,
+       "q50": 133.0,
+       "q95": 222.0
+      }
+     }
+    },
     "S4_dinosar_sardet": {
      "global": {
       "crops": 63468,
@@ -4805,6 +6415,20 @@
      "spots": 46373,
      "spots_on_labeled_object": 0.7055614258296854,
      "labeled_objects_with_a_spot": 0.8012675641151616,
+     "labeled_objects": 40708
+    },
+    "sarmae": {
+     "pictures_by_spot_count": {
+      "0": 8,
+      "1": 2800,
+      "2": 2003,
+      "3": 1569,
+      "4": 1653,
+      "5": 23701
+     },
+     "spots": 136630,
+     "spots_on_labeled_object": 0.2133060089292249,
+     "labeled_objects_with_a_spot": 0.6673135501621303,
      "labeled_objects": 40708
     },
     "dinosar": {
