@@ -43,18 +43,35 @@ def dinosar_map(gray: Image.Image) -> np.ndarray:
 
 
 class SarmaeMap:
-    """SARMAE CLS attention (TeacherRegions/teacher_saliency.py, zoom 2) on the 512-px frame, resized to the original."""
+    """SARMAE CLS attention (TeacherRegions/teacher_saliency.py, zoom 2) on the 512-px frame, resized to the original.
+
+    Edge fix (2026-12-01): SARMAE's CLS attention is higher on the border patches of every window it sees (about 1.1-1.3x
+    the window average at the edge rows, 0.95x inside; 2,560 windows of 40 pictures). Inside a picture each place is seen
+    at many window positions and this averages out, but the picture's own edge strip is always at a window border, so the
+    first full spot file had 32 % of its spots within 8 px of the edge (11 % expected by area; brightness 13 %, DINOSAR
+    11 %). Fix: reflect-pad the frame by one window (EDGE_PAD = 112 frame px = one zoom-2 window) before tiling, so the
+    picture's edge strip is seen at as many window positions as its inside, then cut the padding off and rescale to
+    [0, 1]. Spots within 8 px of the edge on the same 300 pictures (10.6 % expected by area): no pad 32.2 %, half-window
+    pad (56 px) 19.8 %, one-window pad (112 px) 15.5 %; brightness 13.4 %, DINOSAR map 13.7 % (some edge excess is real
+    content cut by the picture border, and mirroring doubles it). Cost: about 2x the unpadded time (about twice the windows). The shared
+    TeacherRegions code is unchanged."""
+    EDGE_PAD = 112
 
     def __init__(self, device):
         sys.path.insert(0, str(REPO / "TeacherRegions"))
         import teacher_saliency as T
         self.T = T
         self.model, self.info = T.load_teacher(T.DEFAULT_CKPT, device)
+        self.info = dict(self.info, zoom=2, map="cls", edge_pad_frame_px=self.EDGE_PAD, edge_pad_mode="reflect")
         self.device = device
 
     def __call__(self, gray: Image.Image, pool, row) -> np.ndarray:
         frame = pool.load_for_proposal(row)                       # the 512-px frame the teacher was run on before
-        m = self.T.saliency(self.model, frame, self.device, zoom=2)["cls"]
+        W, H = frame.size
+        P = self.EDGE_PAD
+        padded = Image.fromarray(np.pad(np.asarray(frame), ((P, P), (P, P)), mode="reflect"))
+        m = self.T.saliency(self.model, padded, self.device, zoom=2)["cls"][P:P + H, P:P + W]
+        m = (m - m.min()) / (m.max() - m.min()) if m.max() > m.min() else np.zeros_like(m)
         return np.asarray(Image.fromarray(m.astype(np.float32)).resize(gray.size, Image.BILINEAR), dtype=np.float32)
 
 

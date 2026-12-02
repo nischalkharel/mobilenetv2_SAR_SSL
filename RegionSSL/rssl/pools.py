@@ -41,7 +41,7 @@ def sha256_of_file(path: Path) -> str:
 
 class SARDetPool:
     name = "sardet"
-    dataset = "SARDet-100K (official train + val scenes, the suite's SSL pool)"
+    dataset = "SARDet-100K (official train scenes only, 94,034; the suite's SSL pool)"
     input_size = 512
     propose_size = 512
     region_scale = 1.0
