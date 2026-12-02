@@ -9,6 +9,7 @@ FAIR-CSAR pictures live on CRC only: run the fair_tiles files there (crc/spots.s
 """
 import argparse
 import os
+import pickle
 import sys
 import time
 from multiprocessing import Pool
@@ -99,6 +100,7 @@ def main():
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--workers", type=int, default=16)
     ap.add_argument("--device", default="cuda")
+    ap.add_argument("--save-every", type=int, default=1000, help="sarmae only: save progress every N pictures; a rerun continues from there")
     a = ap.parse_args()
     pool = get_pool(a.pool)
     rows = pool.rows()
@@ -110,12 +112,30 @@ def main():
     if a.finder == "sarmae":
         f = SarmaeMap(a.device)
         extra["teacher"] = f.info
+        # progress file: used again only when it was made with the same teacher, map settings, spot rule and pictures
+        part = out_path.with_suffix(".partial.pkl")
+        key = {"teacher": {k: v for k, v in f.info.items() if k != "file"}, "rule": S.RULE, "pool": a.pool, "names": [rows[i]["file_name"] for i in idx]}
+        before = 0.0
+        if part.exists():
+            saved = pickle.loads(part.read_bytes())
+            if saved["key"] != key:
+                raise SystemExit(f"{part} was made with other settings; delete it to start over")
+            per, why_all, before = saved["per"], saved["why_all"], saved["seconds"]
+            print(f"continuing after {len(per):,} pictures", flush=True)
         for n, i in enumerate(idx, 1):
             r = rows[i]
+            if r["file_name"] in per:
+                continue
             gray = load_original(pool, r)
             per[r["file_name"]], why_all[r["file_name"]] = S.find_spots(f(gray, pool, r))
-            if n % 2000 == 0 or n == len(idx):
-                print(f"  {n:,}/{len(idx):,} pictures, {time.time() - t0:.0f} s", flush=True)
+            if n % a.save_every == 0 and n < len(idx):
+                tmp = part.with_suffix(".tmp")
+                part.parent.mkdir(parents=True, exist_ok=True)
+                tmp.write_bytes(pickle.dumps({"key": key, "per": per, "why_all": why_all, "seconds": before + time.time() - t0}))
+                os.replace(tmp, part)
+            if n % min(a.save_every, 1000) == 0 or n == len(idx):
+                print(f"  {n:,}/{len(idx):,} pictures, {before + time.time() - t0:.0f} s", flush=True)
+        t0 -= before
     else:
         with Pool(a.workers, initializer=init, initargs=(a.finder, a.pool)) as p:
             for n, (name, out, why) in enumerate(p.imap_unordered(work, idx, chunksize=64), 1):
@@ -125,6 +145,7 @@ def main():
     tot = {k: int(sum(w[k] for w in why_all.values())) for k in next(iter(why_all.values()))}
     extra.update(candidates_and_drops=tot, seconds=round(time.time() - t0))
     s = S.save(out_path, per, extra)
+    out_path.with_suffix(".partial.pkl").unlink(missing_ok=True)
     print(f"wrote {out_path}: {s['spots_total']:,} spots on {s['images']:,} pictures; by spot count {s['images_by_spot_count']}; "
           f"candidates and drops {tot}", flush=True)
 
