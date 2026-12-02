@@ -1,0 +1,91 @@
+host gpu-n34.crc.pitt.edu  job 4833987  start Mon Nov 30 06:17:04 AM EST 2026
+repo /ihome/ageorge/nik96/mobilenetv2_SAR_SSL/SARDet  commit a5b35f1e  branch SmokeTest_Mobilenet_with_DINO  split 2
+NVIDIA A100-PCIE-40GB, 40960 MiB, 595.91.07
+python /ix/ageorge/nik96/envs/sarssl/bin/python 3.13.16 | torch 2.10.0+cu128 | torchvision 0.25.0+cu128 | cuda True
+split 2; output root (inside each experiment folder)
+  ok       SARDET100K_ROOT                /ix/ageorge/nik96/data/SARDet_100K
+  ok       IMAGES_DIR                     /ix/ageorge/nik96/data/SARDet_100K/JPEGImages
+  ok       train.json                     /ix/ageorge/nik96/data/SARDet_100K/Annotations/train.json
+  ok       val.json                       /ix/ageorge/nik96/data/SARDet_100K/Annotations/val.json
+  ok       test.json                      /ix/ageorge/nik96/data/SARDet_100K/test.json
+  ok       mapping.json                   /ix/ageorge/nik96/data/SARDet_100K/mapping.json
+  ok       MOBILENETV2_IMAGENET_WEIGHTS   /ix/ageorge/nik96/data/mobilenet_v2_imagenet1k_v2.pth
+  ok       METADATA_CSV                   /ihome/ageorge/nik96/mobilenetv2_SAR_SSL/SARDet/data/image_metadata.csv
+  ok       SPLIT_DIR                      /ihome/ageorge/nik96/mobilenetv2_SAR_SSL/SARDet/data/split2
+  ok       VAL_SELECT_CSV                 /ihome/ageorge/nik96/mobilenetv2_SAR_SSL/SARDet/data/val_select.csv
+host gpu-n34.crc.pitt.edu  job 4833987  start Mon Nov 30 06:18:29 AM EST 2026
+repo /ihome/ageorge/nik96/mobilenetv2_SAR_SSL/SARDet  commit a5b35f1e  branch SmokeTest_Mobilenet_with_DINO
+NVIDIA A100-PCIE-40GB, 40960 MiB, 595.91.07
+python /ix/ageorge/nik96/envs/sarssl/bin/python 3.13.16 | torch 2.10.0+cu128 | torchvision 0.25.0+cu128 | cuda available True
+Submitted batch job 4841827 on cluster gpu
+staging ATRNet SOC-40 from /ix/ageorge/nik96/data/ATRNet-STAR/Ground_Range/../Ground_Range_SOC40.tar -> /scratch/slurm-4833987/ATRNet-STAR/Ground_Range ...
+staged in 32 s: 97375 chips
+ATRNET_GROUND_RANGE=/scratch/slurm-4833987/ATRNet-STAR/Ground_Range
+region file folder: /ihome/ageorge/nik96/mobilenetv2_SAR_SSL/GradientRegions/outputs/regions_atrnet
+
+REGIONDINO_OBJECT SSL run: regiondino_o_gradient_atr_ssl_mobilenetv2
+  output folder : /ihome/ageorge/nik96/mobilenetv2_SAR_SSL/GradientRegions/outputs/ssl/20261130-061935_regiondino_o_gradient_atr_ssl_mobilenetv2_split2_seed1
+  device        : cuda
+  SSL images    : 65427 (no labels)
+  batch         : 64 images x 18 views ({'pool': 'atrnet', 'input_size': 224, 'scene': [], 'object': [('obj_global', 3, 1.0), ('obj_global', 3, 0.1), ('obj_local', 12, 0.5)], 'objects_per_image': 3, 'obj_global_size': 96, 'obj_local_size': 64})
+  steps         : 1022 per epoch, 100 epochs
+  seed          : 1 (split 2)
+  RegionDINO    : mode object; pool atrnet; 3 objects per image, each 2 object-global (96px, zoom [1.4, 2.2]) + 4 object-local (64px, zoom [0.5, 1.0]); regions: felz, min 12px, sampling sqrt_area; object loss weight only term
+  DINO          : out_dim 4096, teacher momentum 0.9995 -> 1, teacher temp 0.04, student temp 0.1, center momentum 0.9
+  optimizer     : AdamW peak lr 0.000125 (= 0.0005 x 64/256), warm-up 10 epochs, cosine to 1e-06, wd 0.04, clip 3.0, fp16 on
+
+SSL epoch 1/100
+  measured speed: 0.125 s/step -> 2.1 min per epoch, about 3.54 h until epoch 100
+    step   100/1022  loss 8.4480 (scene 0.0000, object 8.4480)  lr 1.21e-06  teacher entropy 7.346  59s
+    step   200/1022  loss 8.4518 (scene 0.0000, object 8.4518)  lr 2.43e-06  teacher entropy 7.353  71s
+    step   300/1022  loss 8.4479 (scene 0.0000, object 8.4479)  lr 3.66e-06  teacher entropy 7.353  84s
+    step   400/1022  loss 8.4412 (scene 0.0000, object 8.4412)  lr 4.88e-06  teacher entropy 7.353  96s
+    step   500/1022  loss 8.4333 (scene 0.0000, object 8.4333)  lr 6.10e-06  teacher entropy 7.353  109s
+    step   600/1022  loss 8.4250 (scene 0.0000, object 8.4250)  lr 7.33e-06  teacher entropy 7.353  121s
+    step   700/1022  loss 8.4160 (scene 0.0000, object 8.4160)  lr 8.55e-06  teacher entropy 7.353  134s
+    step   800/1022  loss 8.4060 (scene 0.0000, object 8.4060)  lr 9.77e-06  teacher entropy 7.353  146s
+    step   900/1022  loss 8.3950 (scene 0.0000, object 8.3950)  lr 1.10e-05  teacher entropy 7.352  159s
+    step  1000/1022  loss 8.3834 (scene 0.0000, object 8.3834)  lr 1.22e-05  teacher entropy 7.350  171s
+    step  1022/1022  loss 8.3807 (scene 0.0000, object 8.3807)  lr 1.25e-05  teacher entropy 7.349  174s
+  epoch   1/100  loss 8.381  scene_loss 0  object_loss 8.381  teacher_entropy 7.349  2.9 min, checkpoint saved
+
+SSL epoch 2/100
+    step   100/1022  loss 8.2313 (scene 0.0000, object 8.2313)  lr 1.37e-05  teacher entropy 7.312  13s
+    step   200/1022  loss 8.2144 (scene 0.0000, object 8.2144)  lr 1.49e-05  teacher entropy 7.305  25s
+    step   300/1022  loss 8.1955 (scene 0.0000, object 8.1955)  lr 1.62e-05  teacher entropy 7.300  38s
+    step   400/1022  loss 8.1766 (scene 0.0000, object 8.1766)  lr 1.74e-05  teacher entropy 7.296  50s
+    step   500/1022  loss 8.1561 (scene 0.0000, object 8.1561)  lr 1.86e-05  teacher entropy 7.293  63s
+    step   600/1022  loss 8.1359 (scene 0.0000, object 8.1359)  lr 1.98e-05  teacher entropy 7.291  75s
+    step   700/1022  loss 8.1161 (scene 0.0000, object 8.1161)  lr 2.11e-05  teacher entropy 7.289  88s
+    step   800/1022  loss 8.0964 (scene 0.0000, object 8.0964)  lr 2.23e-05  teacher entropy 7.288  100s
+    step   900/1022  loss 8.0763 (scene 0.0000, object 8.0763)  lr 2.35e-05  teacher entropy 7.285  113s
+    step  1000/1022  loss 8.0562 (scene 0.0000, object 8.0562)  lr 2.47e-05  teacher entropy 7.281  125s
+    step  1022/1022  loss 8.0515 (scene 0.0000, object 8.0515)  lr 2.50e-05  teacher entropy 7.280  128s
+  epoch   2/100  loss 8.052  scene_loss 0  object_loss 8.052  teacher_entropy 7.28  2.1 min, checkpoint saved
+
+SSL epoch 3/100
+    step   100/1022  loss 7.8199 (scene 0.0000, object 7.8199)  lr 2.62e-05  teacher entropy 7.219  14s
+    step   200/1022  loss 7.7972 (scene 0.0000, object 7.7972)  lr 2.74e-05  teacher entropy 7.203  26s
+    step   300/1022  loss 7.7733 (scene 0.0000, object 7.7733)  lr 2.87e-05  teacher entropy 7.184  39s
+    step   400/1022  loss 7.7469 (scene 0.0000, object 7.7469)  lr 2.99e-05  teacher entropy 7.163  51s
+    step   500/1022  loss 7.7207 (scene 0.0000, object 7.7207)  lr 3.11e-05  teacher entropy 7.140  64s
+    step   600/1022  loss 7.6927 (scene 0.0000, object 7.6927)  lr 3.23e-05  teacher entropy 7.114  76s
+    step   700/1022  loss 7.6638 (scene 0.0000, object 7.6638)  lr 3.36e-05  teacher entropy 7.087  89s
+    step   800/1022  loss 7.6332 (scene 0.0000, object 7.6332)  lr 3.48e-05  teacher entropy 7.056  101s
+    step   900/1022  loss 7.6011 (scene 0.0000, object 7.6011)  lr 3.60e-05  teacher entropy 7.023  114s
+    step  1000/1022  loss 7.5667 (scene 0.0000, object 7.5667)  lr 3.72e-05  teacher entropy 6.988  126s
+    step  1022/1022  loss 7.5586 (scene 0.0000, object 7.5586)  lr 3.75e-05  teacher entropy 6.980  129s
+  epoch   3/100  loss 7.559  scene_loss 0  object_loss 7.559  teacher_entropy 6.98  2.2 min, checkpoint saved
+
+SSL epoch 4/100
+    step   100/1022  loss 7.1486 (scene 0.0000, object 7.1486)  lr 3.87e-05  teacher entropy 6.544  19s
+    step   200/1022  loss 7.1038 (scene 0.0000, object 7.1038)  lr 3.99e-05  teacher entropy 6.491  32s
+    step   300/1022  loss 7.0505 (scene 0.0000, object 7.0505)  lr 4.12e-05  teacher entropy 6.432  44s
+    step   400/1022  loss 7.0011 (scene 0.0000, object 7.0011)  lr 4.24e-05  teacher entropy 6.373  57s
+    step   500/1022  loss 6.9462 (scene 0.0000, object 6.9462)  lr 4.36e-05  teacher entropy 6.310  69s
+    step   600/1022  loss 6.8917 (scene 0.0000, object 6.8917)  lr 4.48e-05  teacher entropy 6.246  82s
+    step   700/1022  loss 6.8380 (scene 0.0000, object 6.8380)  lr 4.61e-05  teacher entropy 6.183  94s
+    step   800/1022  loss 6.7822 (scene 0.0000, object 6.7822)  lr 4.73e-05  teacher entropy 6.117  107s
+    step   900/1022  loss 6.7249 (scene 0.0000, object 6.7249)  lr 4.85e-05  teacher entropy 6.050  119s
+    step  1000/1022  loss 6.6651 (scene 0.0000, object 6.6651)  lr 4.97e-05  teacher entropy 5.980  132s
+    step  1022/1022  loss 6.6517 (scene 0.0000, object 6.6517)  lr 5.00e-05  teacher entropy 5.964  134s

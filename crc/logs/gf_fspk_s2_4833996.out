@@ -1,0 +1,225 @@
+host gpu-n45.crc.pitt.edu  job 4833996  start Mon Nov 30 05:25:15 AM EST 2026
+repo /ihome/ageorge/nik96/mobilenetv2_SAR_SSL/SARDet  commit a5b35f1e  branch SmokeTest_Mobilenet_with_DINO  split 2
+NVIDIA A100-PCIE-40GB, 40960 MiB, 595.91.07
+python /ix/ageorge/nik96/envs/sarssl/bin/python 3.13.16 | torch 2.10.0+cu128 | torchvision 0.25.0+cu128 | cuda True
+split 2; output root (inside each experiment folder)
+  ok       SARDET100K_ROOT                /ix/ageorge/nik96/data/SARDet_100K
+  ok       IMAGES_DIR                     /ix/ageorge/nik96/data/SARDet_100K/JPEGImages
+  ok       train.json                     /ix/ageorge/nik96/data/SARDet_100K/Annotations/train.json
+  ok       val.json                       /ix/ageorge/nik96/data/SARDet_100K/Annotations/val.json
+  ok       test.json                      /ix/ageorge/nik96/data/SARDet_100K/test.json
+  ok       mapping.json                   /ix/ageorge/nik96/data/SARDet_100K/mapping.json
+  ok       MOBILENETV2_IMAGENET_WEIGHTS   /ix/ageorge/nik96/data/mobilenet_v2_imagenet1k_v2.pth
+  ok       METADATA_CSV                   /ihome/ageorge/nik96/mobilenetv2_SAR_SSL/SARDet/data/image_metadata.csv
+  ok       SPLIT_DIR                      /ihome/ageorge/nik96/mobilenetv2_SAR_SSL/SARDet/data/split2
+  ok       VAL_SELECT_CSV                 /ihome/ageorge/nik96/mobilenetv2_SAR_SSL/SARDet/data/val_select.csv
+  ok       FAIR_CSAR_ROOT                 /ix/ageorge/nik96/data/FAIR_CSAR/extracted
+  ok       trainval annotations           /ix/ageorge/nik96/data/FAIR_CSAR/extracted/trainval/Annotations
+  ok       test annotations               /ix/ageorge/nik96/data/FAIR_CSAR/extracted/test/Annotations
+  ok       trainval PNGs                  /ix/ageorge/nik96/data/FAIR_CSAR/extracted/trainval/PNGImages
+  ok       test PNGs                      /ix/ageorge/nik96/data/FAIR_CSAR/extracted/test/PNGImages
+  ok       CHIPS_ROOT                     /ix/ageorge/nik96/data/FAIR_chips
+  ok       SSL_POOL_CSV                   /ihome/ageorge/nik96/mobilenetv2_SAR_SSL/FAIR_chips/data/ssl_pool.csv
+  ok       MOBILENETV2_IMAGENET_WEIGHTS   /ix/ageorge/nik96/data/mobilenet_v2_imagenet1k_v2.pth
+Submitted batch job 4841224 on cluster gpu
+FAIR-CSAR staged in 74 s: 14665 PNGs
+FAIR_CSAR_ROOT=/scratch/slurm-4833996/FAIR_CSAR/extracted
+shared SSL keys overridden by this config: {'epochs': 500}
+
+SPARK SSL run: fair_spark_tiles500_ssl_mobilenetv2
+  output folder : /ihome/ageorge/nik96/mobilenetv2_SAR_SSL/FAIR_chips/outputs/ssl/20261130-052649_fair_spark_tiles500_ssl_mobilenetv2_split2_seed1
+  device        : cuda
+  SSL images    : 19036 (no labels)
+  batch         : 64 images x 1 views ({'pool': 'fair_tiles', 'input_size': 512, 'scene': [('global', 1, 0.0)], 'object': [], 'objects_per_image': 0, 'obj_global_size': None, 'obj_local_size': None})
+  steps         : 297 per epoch, 500 epochs
+  seed          : 1 (split 2)
+  SparK         : 7 x 7 patches of 32 px, 20 visible per image (mask ratio 0.6 -> 0.592 hidden); densify norm bn; decoder width 768; target the SAR channel, normalised per patch, loss on hidden patches only
+  encoder maps  : [(2, 24, 56, 56), (2, 32, 28, 28), (2, 96, 14, 14), (2, 1280, 7, 7)]
+  parameters    : encoder (MobileNetV2 features, exported) 2,223,872, decoder (LightDecoder) 23,183,065, densify norms + projections 1,395,152, mask tokens 1,432, total 26,803,521
+  optimizer     : LAMB betas (0.9, 0.95), global grad norm clipped at 5.0; peak lr 5e-05 (= 0.0002 x 64/256) after 12.5 warm-up epochs from 2.50e-07, cosine to 5.00e-08; weight decay 0.04 -> 0.2 (cosine); no decay on biases, 1-D tensors and mask tokens
+  precision     : {'autocast': None, 'dtype': 'float32', 'cudnn_allow_tf32': False, 'matmul_allow_tf32': False}
+
+SSL epoch 1/500
+  measured speed: 0.387 s/step -> 1.9 min per epoch, about 15.95 h until epoch 500
+    step   100/297  loss 1.0042  grad norm 0.161  feature cosine 0.280  lr 1.58e-06  wd 0.040  66s
+    step   200/297  loss 1.0041  grad norm 0.160  feature cosine 0.280  lr 2.92e-06  wd 0.040  105s
+    step   297/297  loss 1.0040  grad norm 0.158  feature cosine 0.280  lr 4.22e-06  wd 0.040  143s
+  epoch   1/500  loss 1.004  feature_cosine 0.2801  feature_std 0.02329  grad_norm 0.158  2.5 min, checkpoint saved
+
+SSL epoch 2/500
+    step   100/297  loss 1.0037  grad norm 0.147  feature cosine 0.279  lr 5.56e-06  wd 0.040  40s
+    step   200/297  loss 1.0035  grad norm 0.145  feature cosine 0.280  lr 6.90e-06  wd 0.040  79s
+    step   297/297  loss 1.0033  grad norm 0.140  feature cosine 0.280  lr 8.20e-06  wd 0.040  117s
+  epoch   2/500  loss 1.003  feature_cosine 0.2796  feature_std 0.02329  grad_norm 0.1403  2.0 min, checkpoint saved
+
+SSL epoch 3/500
+    step   100/297  loss 1.0025  grad norm 0.120  feature cosine 0.280  lr 9.54e-06  wd 0.040  40s
+    step   200/297  loss 1.0023  grad norm 0.113  feature cosine 0.280  lr 1.09e-05  wd 0.040  80s
+    step   297/297  loss 1.0020  grad norm 0.107  feature cosine 0.279  lr 1.22e-05  wd 0.040  118s
+  epoch   3/500  loss 1.002  feature_cosine 0.2795  feature_std 0.02329  grad_norm 0.1067  2.0 min, checkpoint saved
+
+SSL epoch 4/500
+    step   100/297  loss 1.0010  grad norm 0.079  feature cosine 0.280  lr 1.35e-05  wd 0.040  40s
+    step   200/297  loss 1.0007  grad norm 0.073  feature cosine 0.280  lr 1.49e-05  wd 0.040  80s
+    step   297/297  loss 1.0005  grad norm 0.067  feature cosine 0.280  lr 1.62e-05  wd 0.040  118s
+  epoch   4/500  loss 1  feature_cosine 0.28  feature_std 0.02329  grad_norm 0.06678  2.0 min, checkpoint saved
+
+SSL epoch 5/500
+    step   100/297  loss 0.9996  grad norm 0.045  feature cosine 0.281  lr 1.75e-05  wd 0.040  40s
+    step   200/297  loss 0.9994  grad norm 0.040  feature cosine 0.281  lr 1.88e-05  wd 0.040  80s
+    step   297/297  loss 0.9992  grad norm 0.038  feature cosine 0.281  lr 2.01e-05  wd 0.040  118s
+  epoch   5/500  loss 0.9992  feature_cosine 0.2808  feature_std 0.02327  grad_norm 0.03834  2.0 min, checkpoint saved
+
+SSL epoch 6/500
+    step   100/297  loss 0.9982  grad norm 0.036  feature cosine 0.281  lr 2.15e-05  wd 0.040  40s
+    step   200/297  loss 0.9978  grad norm 0.040  feature cosine 0.281  lr 2.28e-05  wd 0.040  80s
+    step   297/297  loss 0.9974  grad norm 0.045  feature cosine 0.281  lr 2.41e-05  wd 0.040  118s
+  epoch   6/500  loss 0.9974  feature_cosine 0.2807  feature_std 0.02325  grad_norm 0.04465  2.0 min, checkpoint saved
+
+SSL epoch 7/500
+    step   100/297  loss 0.9952  grad norm 0.064  feature cosine 0.281  lr 2.55e-05  wd 0.040  40s
+    step   200/297  loss 0.9945  grad norm 0.067  feature cosine 0.280  lr 2.68e-05  wd 0.040  80s
+    step   297/297  loss 0.9937  grad norm 0.073  feature cosine 0.280  lr 2.81e-05  wd 0.040  118s
+  epoch   7/500  loss 0.9937  feature_cosine 0.2799  feature_std 0.02318  grad_norm 0.07256  2.0 min, checkpoint saved
+
+SSL epoch 8/500
+    step   100/297  loss 0.9905  grad norm 0.091  feature cosine 0.276  lr 2.94e-05  wd 0.040  40s
+    step   200/297  loss 0.9896  grad norm 0.097  feature cosine 0.276  lr 3.08e-05  wd 0.040  80s
+    step   297/297  loss 0.9887  grad norm 0.100  feature cosine 0.275  lr 3.21e-05  wd 0.040  118s
+  epoch   8/500  loss 0.9887  feature_cosine 0.2751  feature_std 0.02311  grad_norm 0.1  2.0 min, checkpoint saved
+
+SSL epoch 9/500
+    step   100/297  loss 0.9851  grad norm 0.110  feature cosine 0.271  lr 3.34e-05  wd 0.040  40s
+    step   200/297  loss 0.9844  grad norm 0.110  feature cosine 0.269  lr 3.48e-05  wd 0.040  80s
+    step   297/297  loss 0.9838  grad norm 0.111  feature cosine 0.268  lr 3.61e-05  wd 0.040  118s
+  epoch   9/500  loss 0.9838  feature_cosine 0.2676  feature_std 0.02297  grad_norm 0.1108  2.0 min, checkpoint saved
+
+SSL epoch 10/500
+    step   100/297  loss 0.9809  grad norm 0.119  feature cosine 0.263  lr 3.74e-05  wd 0.040  40s
+    step   200/297  loss 0.9803  grad norm 0.119  feature cosine 0.263  lr 3.87e-05  wd 0.040  80s
+    step   297/297  loss 0.9797  grad norm 0.120  feature cosine 0.262  lr 4.00e-05  wd 0.040  118s
+  epoch  10/500  loss 0.9797  feature_cosine 0.262  feature_std 0.0227  grad_norm 0.12  2.0 min, checkpoint saved
+
+SSL epoch 11/500
+    step   100/297  loss 0.9770  grad norm 0.124  feature cosine 0.259  lr 4.14e-05  wd 0.040  40s
+    step   200/297  loss 0.9765  grad norm 0.127  feature cosine 0.259  lr 4.27e-05  wd 0.040  80s
+    step   297/297  loss 0.9762  grad norm 0.132  feature cosine 0.258  lr 4.40e-05  wd 0.040  118s
+  epoch  11/500  loss 0.9762  feature_cosine 0.2582  feature_std 0.02237  grad_norm 0.1325  2.0 min, checkpoint saved
+
+SSL epoch 12/500
+    step   100/297  loss 0.9737  grad norm 0.137  feature cosine 0.258  lr 4.54e-05  wd 0.040  40s
+    step   200/297  loss 0.9734  grad norm 0.143  feature cosine 0.258  lr 4.67e-05  wd 0.040  80s
+    step   297/297  loss 0.9731  grad norm 0.144  feature cosine 0.258  lr 4.80e-05  wd 0.040  118s
+  epoch  12/500  loss 0.9731  feature_cosine 0.2576  feature_std 0.02213  grad_norm 0.1438  2.0 min, checkpoint saved
+
+SSL epoch 13/500
+    step   100/297  loss 0.9714  grad norm 0.159  feature cosine 0.257  lr 4.93e-05  wd 0.040  40s
+    step   200/297  loss 0.9710  grad norm 0.163  feature cosine 0.257  lr 5.00e-05  wd 0.040  80s
+    step   297/297  loss 0.9704  grad norm 0.160  feature cosine 0.257  lr 5.00e-05  wd 0.040  118s
+  epoch  13/500  loss 0.9704  feature_cosine 0.2571  feature_std 0.0219  grad_norm 0.1605  2.0 min, checkpoint saved
+
+SSL epoch 14/500
+    step   100/297  loss 0.9687  grad norm 0.172  feature cosine 0.258  lr 5.00e-05  wd 0.040  41s
+    step   200/297  loss 0.9683  grad norm 0.169  feature cosine 0.257  lr 5.00e-05  wd 0.040  81s
+    step   297/297  loss 0.9678  grad norm 0.165  feature cosine 0.258  lr 5.00e-05  wd 0.040  119s
+  epoch  14/500  loss 0.9678  feature_cosine 0.2576  feature_std 0.02173  grad_norm 0.1647  2.0 min, checkpoint saved
+
+SSL epoch 15/500
+    step   100/297  loss 0.9666  grad norm 0.167  feature cosine 0.257  lr 5.00e-05  wd 0.040  45s
+    step   200/297  loss 0.9661  grad norm 0.170  feature cosine 0.257  lr 5.00e-05  wd 0.040  84s
+    step   297/297  loss 0.9658  grad norm 0.174  feature cosine 0.257  lr 5.00e-05  wd 0.040  122s
+  epoch  15/500  loss 0.9658  feature_cosine 0.2572  feature_std 0.02162  grad_norm 0.1744  2.0 min, checkpoint saved
+
+SSL epoch 16/500
+    step   100/297  loss 0.9646  grad norm 0.166  feature cosine 0.257  lr 5.00e-05  wd 0.040  40s
+    step   200/297  loss 0.9645  grad norm 0.170  feature cosine 0.256  lr 5.00e-05  wd 0.040  79s
+    step   297/297  loss 0.9641  grad norm 0.177  feature cosine 0.256  lr 5.00e-05  wd 0.040  117s
+  epoch  16/500  loss 0.9641  feature_cosine 0.2557  feature_std 0.02159  grad_norm 0.1772  2.0 min, checkpoint saved
+
+SSL epoch 17/500
+    step   100/297  loss 0.9626  grad norm 0.193  feature cosine 0.255  lr 5.00e-05  wd 0.040  43s
+    step   200/297  loss 0.9627  grad norm 0.181  feature cosine 0.255  lr 5.00e-05  wd 0.040  82s
+    step   297/297  loss 0.9623  grad norm 0.186  feature cosine 0.255  lr 5.00e-05  wd 0.040  121s
+  epoch  17/500  loss 0.9623  feature_cosine 0.255  feature_std 0.02158  grad_norm 0.1861  2.0 min, checkpoint saved
+
+SSL epoch 18/500
+    step   100/297  loss 0.9618  grad norm 0.179  feature cosine 0.255  lr 5.00e-05  wd 0.040  42s
+    step   200/297  loss 0.9611  grad norm 0.178  feature cosine 0.255  lr 5.00e-05  wd 0.040  81s
+    step   297/297  loss 0.9607  grad norm 0.191  feature cosine 0.254  lr 5.00e-05  wd 0.041  119s
+  epoch  18/500  loss 0.9607  feature_cosine 0.2542  feature_std 0.02159  grad_norm 0.1913  2.0 min, checkpoint saved
+
+SSL epoch 19/500
+    step   100/297  loss 0.9592  grad norm 0.193  feature cosine 0.254  lr 5.00e-05  wd 0.041  40s
+    step   200/297  loss 0.9594  grad norm 0.186  feature cosine 0.253  lr 5.00e-05  wd 0.041  80s
+    step   297/297  loss 0.9594  grad norm 0.182  feature cosine 0.252  lr 5.00e-05  wd 0.041  118s
+  epoch  19/500  loss 0.9594  feature_cosine 0.2521  feature_std 0.02161  grad_norm 0.1817  2.0 min, checkpoint saved
+
+SSL epoch 20/500
+    step   100/297  loss 0.9586  grad norm 0.165  feature cosine 0.252  lr 5.00e-05  wd 0.041  40s
+    step   200/297  loss 0.9584  grad norm 0.169  feature cosine 0.251  lr 5.00e-05  wd 0.041  80s
+    step   297/297  loss 0.9582  grad norm 0.176  feature cosine 0.251  lr 5.00e-05  wd 0.041  118s
+  epoch  20/500  loss 0.9582  feature_cosine 0.2513  feature_std 0.02163  grad_norm 0.1759  2.0 min, checkpoint saved
+
+SSL epoch 21/500
+    step   100/297  loss 0.9574  grad norm 0.207  feature cosine 0.251  lr 5.00e-05  wd 0.041  41s
+    step   200/297  loss 0.9571  grad norm 0.193  feature cosine 0.251  lr 5.00e-05  wd 0.041  81s
+    step   297/297  loss 0.9570  grad norm 0.185  feature cosine 0.250  lr 5.00e-05  wd 0.041  119s
+  epoch  21/500  loss 0.957  feature_cosine 0.2504  feature_std 0.02162  grad_norm 0.1851  2.0 min, checkpoint saved
+
+SSL epoch 22/500
+    step   100/297  loss 0.9571  grad norm 0.171  feature cosine 0.250  lr 5.00e-05  wd 0.041  42s
+    step   200/297  loss 0.9563  grad norm 0.173  feature cosine 0.251  lr 5.00e-05  wd 0.041  81s
+    step   297/297  loss 0.9563  grad norm 0.173  feature cosine 0.250  lr 5.00e-05  wd 0.041  119s
+  epoch  22/500  loss 0.9563  feature_cosine 0.2503  feature_std 0.02162  grad_norm 0.1733  2.0 min, checkpoint saved
+
+SSL epoch 23/500
+    step   100/297  loss 0.9563  grad norm 0.168  feature cosine 0.248  lr 4.99e-05  wd 0.041  41s
+    step   200/297  loss 0.9551  grad norm 0.177  feature cosine 0.248  lr 4.99e-05  wd 0.041  81s
+    step   297/297  loss 0.9550  grad norm 0.186  feature cosine 0.248  lr 4.99e-05  wd 0.041  119s
+  epoch  23/500  loss 0.955  feature_cosine 0.2478  feature_std 0.02165  grad_norm 0.1857  2.0 min, checkpoint saved
+
+SSL epoch 24/500
+    step   100/297  loss 0.9550  grad norm 0.162  feature cosine 0.248  lr 4.99e-05  wd 0.041  40s
+    step   200/297  loss 0.9544  grad norm 0.168  feature cosine 0.248  lr 4.99e-05  wd 0.041  80s
+    step   297/297  loss 0.9541  grad norm 0.178  feature cosine 0.248  lr 4.99e-05  wd 0.041  118s
+  epoch  24/500  loss 0.9541  feature_cosine 0.2484  feature_std 0.02161  grad_norm 0.1781  2.0 min, checkpoint saved
+
+SSL epoch 25/500
+    step   100/297  loss 0.9533  grad norm 0.183  feature cosine 0.248  lr 4.99e-05  wd 0.041  40s
+    step   200/297  loss 0.9532  grad norm 0.175  feature cosine 0.248  lr 4.99e-05  wd 0.041  79s
+    step   297/297  loss 0.9532  grad norm 0.182  feature cosine 0.248  lr 4.99e-05  wd 0.041  118s
+  epoch  25/500  loss 0.9532  feature_cosine 0.2476  feature_std 0.02157  grad_norm 0.182  2.0 min, checkpoint saved
+
+SSL epoch 26/500
+    step   100/297  loss 0.9524  grad norm 0.190  feature cosine 0.248  lr 4.99e-05  wd 0.041  40s
+    step   200/297  loss 0.9526  grad norm 0.182  feature cosine 0.247  lr 4.99e-05  wd 0.041  79s
+    step   297/297  loss 0.9526  grad norm 0.178  feature cosine 0.247  lr 4.99e-05  wd 0.041  118s
+  epoch  26/500  loss 0.9526  feature_cosine 0.247  feature_std 0.0216  grad_norm 0.1777  2.0 min, checkpoint saved
+
+SSL epoch 27/500
+    step   100/297  loss 0.9517  grad norm 0.173  feature cosine 0.245  lr 4.99e-05  wd 0.041  40s
+    step   200/297  loss 0.9519  grad norm 0.175  feature cosine 0.246  lr 4.99e-05  wd 0.041  80s
+    step   297/297  loss 0.9518  grad norm 0.175  feature cosine 0.246  lr 4.99e-05  wd 0.041  118s
+  epoch  27/500  loss 0.9518  feature_cosine 0.2458  feature_std 0.02157  grad_norm 0.1745  2.0 min, checkpoint saved
+
+SSL epoch 28/500
+    step   100/297  loss 0.9515  grad norm 0.166  feature cosine 0.246  lr 4.99e-05  wd 0.041  40s
+    step   200/297  loss 0.9516  grad norm 0.175  feature cosine 0.245  lr 4.99e-05  wd 0.041  80s
+    step   297/297  loss 0.9515  grad norm 0.173  feature cosine 0.245  lr 4.99e-05  wd 0.041  119s
+  epoch  28/500  loss 0.9515  feature_cosine 0.2451  feature_std 0.02158  grad_norm 0.1728  2.0 min, checkpoint saved
+
+SSL epoch 29/500
+    step   100/297  loss 0.9511  grad norm 0.165  feature cosine 0.246  lr 4.99e-05  wd 0.041  41s
+    step   200/297  loss 0.9508  grad norm 0.177  feature cosine 0.245  lr 4.99e-05  wd 0.041  80s
+    step   297/297  loss 0.9505  grad norm 0.174  feature cosine 0.245  lr 4.99e-05  wd 0.041  118s
+  epoch  29/500  loss 0.9505  feature_cosine 0.245  feature_std 0.0216  grad_norm 0.1742  2.0 min, checkpoint saved
+
+SSL epoch 30/500
+    step   100/297  loss 0.9491  grad norm 0.174  feature cosine 0.246  lr 4.99e-05  wd 0.041  41s
+    step   200/297  loss 0.9493  grad norm 0.170  feature cosine 0.246  lr 4.98e-05  wd 0.041  80s
+    step   297/297  loss 0.9494  grad norm 0.171  feature cosine 0.246  lr 4.98e-05  wd 0.041  118s
+  epoch  30/500  loss 0.9494  feature_cosine 0.2458  feature_std 0.02159  grad_norm 0.1712  2.0 min, checkpoint saved
+
+SSL epoch 31/500
+    step   100/297  loss 0.9486  grad norm 0.187  feature cosine 0.246  lr 4.98e-05  wd 0.041  40s
+    step   200/297  loss 0.9488  grad norm 0.182  feature cosine 0.245  lr 4.98e-05  wd 0.041  80s
