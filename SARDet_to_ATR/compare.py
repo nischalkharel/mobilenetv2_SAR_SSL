@@ -28,6 +28,7 @@ ROOTS = {
 }
 NAME_RE = re.compile(r"^\d{8}-\d{6}_(?P<name>.+?)(?:_(?P<budget>labeled_set_1pct|labeled_set_10pct))?(?:_split(?P<split>[23]))?_seed(?P<seed>\d+)$")
 BUDGETS = ["1pct", "3pct", "10pct"]
+CP_PLACE = {1: "random places", 2: "brightness-rule spots", 3: "SARMAE spots", 4: "DINOSAR-map spots"}   # CropPlacement rows
 
 
 def row_key(folder: Path):
@@ -79,6 +80,9 @@ def row_key(folder: Path):
               "XI_regiondino_o_teacher_random_atrssl_mobilenetv2": "XI RegionDINO object-only on ATRNet, teacher-size random windows (control)",
               "XI_regiondino_o_gradient_atrssl_mobilenetv2": "XI RegionDINO object-only on ATRNet, gradient regions",
               "XI_regiondino_o_gradient_random_atrssl_mobilenetv2": "XI RegionDINO object-only on ATRNet, gradient-size random windows (control)",
+              # CropPlacement: published DINO, only the crop positions differ
+              **{f"XA_cp_S{k}_sardetssl_mobilenetv2": f"CP published DINO on SARDet, crops at {p}" for k, p in CP_PLACE.items()},
+              **{f"XF_cp_F{k}_fairssl_mobilenetv2": f"CP published DINO on FAIR-CSAR, crops at {p}" for k, p in CP_PLACE.items()},
               "XC_dino_mixed_mobilenetv2": "XC DINO on mixed pool", "XC_lejepa_mixed_mobilenetv2": "XC LeJEPA on mixed pool",
               "XC_spark_mixed_mobilenetv2": "XC SparK on mixed pool"}.get(name)
     if method is None:
@@ -134,7 +138,8 @@ def main():
               "Reference = the same method's ATRNet-SSL row (A1/A2/A3) for DINO/LeJEPA/SparK; = XA DINO on SARDet for the XA RegionDINO rows and the SARDet-subset DINO rows; "
               "= A1 for XI DINO (suite recipe) and = XI DINO for the XI RegionDINO rows (same engine, same pool, only the object views differ).", "",
               "| method | budget | vs reference (s1 / s2 / s3) | mean | vs A0 (s1 / s2 / s3) | mean |", "|---|---|---|---|---|---|"]
-    pairs = {"XA DINO on SARDet": "A1 DINO on ATRNet", "XA LeJEPA on SARDet": "A2 LeJEPA on ATRNet", "XA SparK on SARDet": "A3 SparK on ATRNet",
+    pairs = {**{f"CP published DINO on {d}, crops at {CP_PLACE[k]}": f"CP published DINO on {d}, crops at {CP_PLACE[1]}" for d in ("SARDet", "FAIR-CSAR") for k in (2, 3, 4)},
+             "XA DINO on SARDet": "A1 DINO on ATRNet", "XA LeJEPA on SARDet": "A2 LeJEPA on ATRNet", "XA SparK on SARDet": "A3 SparK on ATRNet",
              "XA RegionDINO scene+object on SARDet": "XA DINO on SARDet", "XA RegionDINO scene+object, random windows (control)": "XA DINO on SARDet",
              "XA RegionDINO object-only on SARDet": "XA DINO on SARDet", "XA RegionDINO object-only, random windows (control)": "XA DINO on SARDet",
              "XA RegionDINO object-only, teacher regions": "XA DINO on SARDet",

@@ -245,3 +245,16 @@ SETTINGS = [
 
 # families in display order, with the plain name of each
 FAMILIES = [("base", "no SSL"), ("dino", "DINO"), ("lejepa", "LeJEPA"), ("spark", "SparK"), ("cond", "CondDINO"), ("region", "RegionDINO")]
+
+# ---- CropPlacement (2026-12-02): published DINO, unchanged; only the positions of its crops differ. Same eight rows on every test. ----
+_CP_PLACE = {1: "published DINO, random crops", 2: "published DINO, brightness-rule crops", 3: "published DINO, SARMAE crops", 4: "published DINO, DINOSAR-map crops"}
+_CP_POOL = {"S": ("sardet", "SARDet", "XA", "SARDet-100K scenes"), "F": ("fair_tiles", "FAIR-CSAR", "XF", "FAIR-CSAR 1 m tiles, 500 epochs")}
+_CP_CLASS_LABEL = {1: "random places", 2: "brightness-rule spots", 3: "SARMAE spots", 4: "DINOSAR-map spots"}   # = SARDet_to_ATR/compare.py CP_PLACE
+for _r, (_ssl, _d, _, _long) in _CP_POOL.items():
+    for _k, _l in _CP_PLACE.items():
+        _f = dict(label=_l, family="dino" if _k == 1 else "region", ssl=_ssl,
+                  note=f"DINO exactly as published (2 large + 8 small crops), SSL on {_long}; row {_r}{_k}. Only the crop positions differ between the four rows.")
+        CLASSIFICATION[f"CP published DINO on {_d}, crops at {_CP_CLASS_LABEL[_k]}"] = dict(_f, id=f"x_cp_{_r}{_k}", ref="a0" if _k == 1 else f"x_cp_{_r}1")
+        CHIPS[f"cp_{_r}{_k}"] = dict(_f, id=f"c_cp_{_r}{_k}", ref="c_base" if _k == 1 else f"c_cp_{_r}1")
+        FAIR_CHIPS[f"cp_{_r}{_k}"] = dict(_f, id=f"f_cp_{_r}{_k}", ref="f_base" if _k == 1 else f"f_cp_{_r}1")
+        DETECTION[f"CropPlacement {_r}{_k}"] = dict(_f, id=f"d_cp_{_r}{_k}", ref="d_base" if _k == 1 else f"d_cp_{_r}1")

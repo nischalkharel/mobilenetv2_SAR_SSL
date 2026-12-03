@@ -102,6 +102,8 @@ def det_registry_key(method):
         return "CondDINO_SARDet (permuted)" if "perm" in variant else "CondDINO_SARDet"
     if exp.startswith("RegionDINO") or exp in ("TeacherRegions", "GradientRegions"):
         return f"{exp} (random)" if "random" in variant else exp
+    if exp == "CropPlacement":                 # 'CropPlacement:S2_brightness_sardet_ssl_mobilenetv2' -> 'CropPlacement S2'
+        return "CropPlacement " + variant.split("_")[0]
     if exp == "ViewScale":                     # 'ViewScale:viewscale_e128_ssl_mobilenetv2' -> 'ViewScale e128'
         return "ViewScale " + variant.split("_")[1]
     return exp

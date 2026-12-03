@@ -36,7 +36,9 @@ METHODS = ("dino", "lejepa", "spark", "regiondino_so", "regiondino_so_random", "
            "fair_dino_tiles500", "fair_ro_tiles500", "fair_ror_tiles500", "fair_rot_tiles500", "fair_rotr_tiles500", "fair_rog_tiles500", "fair_rogr_tiles500",
            # grid fill (2026-11-29): LeJEPA / SparK on FAIR-CSAR (XF_...), the finders on the ATRNet pool (XI_...)
            "fair_lejepa_tiles500", "fair_spark_tiles500",
-           "atr_regiondino_o_teacher", "atr_regiondino_o_teacher_random", "atr_regiondino_o_gradient", "atr_regiondino_o_gradient_random")
+           "atr_regiondino_o_teacher", "atr_regiondino_o_teacher_random", "atr_regiondino_o_gradient", "atr_regiondino_o_gradient_random",
+           # CropPlacement: published DINO, only the crop positions differ (run names XA_cp_S<k>_sardetssl_... / XF_cp_F<k>_fairssl_...)
+           "cp_S1", "cp_S2", "cp_S3", "cp_S4", "cp_F1", "cp_F2", "cp_F3", "cp_F4")
 
 
 def main():
@@ -60,6 +62,12 @@ def main():
         cfg["run_name"] = cfg["run_name"].replace("XA_fair_", "XF_").replace("_sardetssl_", "_fairssl_")
         cfg["cross_dataset"] = {"ssl_dataset": "FAIR-CSAR-V1.0 SL trainval tiles (FAIR_chips pool fair_tiles, 500 epochs)", "downstream_dataset": "ATRNet-STAR SOC-40",
                                 "arm": "F (SSL on FAIR-CSAR scenes, a second scene archive)", "ssl_method": args.method}
+    elif args.method.startswith("cp_"):      # CropPlacement rows: S = SSL on SARDet-100K, F = SSL on the FAIR-CSAR tiles
+        fair = args.method.startswith("cp_F")
+        if fair:
+            cfg["run_name"] = cfg["run_name"].replace("XA_cp_", "XF_cp_").replace("_sardetssl_", "_fairssl_")
+        cfg["cross_dataset"] = {"ssl_dataset": "FAIR-CSAR-V1.0 SL trainval tiles (500 epochs)" if fair else "SARDet-100K official train scenes (100 epochs)",
+                                "downstream_dataset": "ATRNet-STAR SOC-40", "arm": "CropPlacement (published DINO, only the crop positions differ)", "ssl_method": args.method}
     elif args.method.startswith("dino_"):    # PoolComposition: plain DINO on a fixed subset of the SARDet pool (run names XA_dino_<subset>_sardetssl_...)
         subset = args.method.removeprefix("dino_")
         cfg["cross_dataset"] = {"ssl_dataset": f"SARDet-100K, {subset} subset only (PoolComposition/data/pool_{subset}.csv, matched steps)",
