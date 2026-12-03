@@ -32,6 +32,10 @@
 | XI RegionDINO scene+object on ATRNet, random windows (control) | 33.4 / 34.1 / 34.3 | 33.9 (0.4) | 55.3 / 56.1 / 53.1 | 54.8 (1.6) | 76.6 / 77.2 / 77.4 | 77.1 (0.4) |
 | XI RegionDINO scene+object on ATRNet | 33.6 / 33.2 / 34.6 | 33.8 (0.7) | 55.2 / 56.2 / 56.0 | 55.8 (0.5) | 77.3 / 77.5 / 76.5 | 77.1 (0.5) |
 | XI RegionDINO object-only on ATRNet, random windows (control) | 30.3 / 29.2 / 30.9 | 30.1 (0.9) | 53.4 / 53.7 / 51.9 | 53.0 (1.0) | 75.9 / 76.3 / 76.2 | 76.1 (0.2) |
+| XI RegionDINO object-only on ATRNet, teacher regions | 28.8 / 28.4 / 29.1 | 28.8 (0.4) | 51.1 / 52.1 / 51.8 | 51.7 (0.5) | 74.5 / 74.6 / 72.9 | 74.0 (1.0) |
+| XI RegionDINO object-only on ATRNet, teacher-size random windows (control) | 22.7 / 23.6 / 24.4 | 23.6 (0.8) | 48.1 / 48.5 / 47.5 | 48.0 (0.5) | 74.2 / 73.8 / 73.7 | 73.9 (0.2) |
+| XI RegionDINO object-only on ATRNet, gradient regions | 32.2 / 31.6 / 31.8 | 31.9 (0.3) | 53.1 / 53.2 / 53.1 | 53.1 (0.1) | 74.9 / 74.3 / 74.6 | 74.6 (0.3) |
+| XI RegionDINO object-only on ATRNet, gradient-size random windows (control) | 24.6 / 25.3 / - | 24.9 (0.5) | 49.6 / 49.0 / - | 49.3 (0.4) | 74.2 / 75.3 / - | 74.7 (0.8) |
 | XI RegionDINO object-only on ATRNet | 30.5 / 32.9 / 32.6 | 32.0 (1.3) | 54.1 / 55.0 / 54.3 | 54.5 (0.5) | 75.5 / 75.9 / 75.8 | 75.7 (0.2) |
 | XF DINO on FAIR-CSAR | 22.5 / 22.6 / 22.6 | 22.6 (0.1) | 48.0 / 47.6 / 46.8 | 47.5 (0.6) | 74.2 / 74.7 / 73.6 | 74.2 (0.5) |
 | XF RegionDINO object-only on FAIR-CSAR, teacher regions | 26.3 / 26.7 / 26.1 | 26.4 (0.3) | 50.7 / 49.2 / 49.0 | 49.6 (0.9) | 74.3 / 74.4 / 74.4 | 74.4 (0.1) |
@@ -42,6 +46,8 @@
 | XA RegionDINO object-only, gradient regions | 27.5 / 25.1 / 27.2 | 26.6 (1.3) | 49.5 / 50.2 / 50.1 | 49.9 (0.4) | 74.2 / 74.1 / 74.3 | 74.2 (0.1) |
 | XA RegionDINO object-only, gradient-size random windows (control) | 19.6 / 20.1 / 20.6 | 20.1 (0.5) | 44.3 / 45.0 / 44.1 | 44.5 (0.5) | 72.7 / 73.2 / 70.9 | 72.3 (1.2) |
 | XF RegionDINO object-only on FAIR-CSAR, gradient-size random windows (control) | 23.4 / 23.2 / 23.9 | 23.5 (0.4) | 48.3 / 46.2 / 47.5 | 47.3 (1.1) | 74.1 / 74.0 / 73.4 | 73.8 (0.4) |
+| XF LeJEPA on FAIR-CSAR | 21.4 / 22.1 / 22.6 | 22.1 (0.6) | 44.7 / 43.2 / 42.7 | 43.5 (1.1) | 69.6 / 69.9 / 70.1 | 69.9 (0.2) |
+| XF SparK on FAIR-CSAR | 20.3 / 23.1 / - | 21.7 (2.0) | 46.9 / 47.7 / - | 47.3 (0.5) | 73.8 / 74.0 / - | 73.9 (0.1) |
 
 ## Paired differences per split (test accuracy points): SARDet-SSL minus its reference, and minus A0
 

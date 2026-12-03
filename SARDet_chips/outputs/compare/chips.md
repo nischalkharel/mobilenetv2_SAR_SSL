@@ -26,6 +26,18 @@ Mean per-class accuracy on test_clean, % (headline); per split and mean (sd). Th
 | RegionDINO object-only, gradient-size random windows (control) | 85.9 / 81.4 / 78.3 | 81.9 (3.9) | 92.9 / 93.3 / 89.4 | 91.8 (2.2) | 96.7 / 97.7 / 96.2 | 96.9 (0.8) |
 | SSL on FAIR-CSAR tiles: gradient regions | 83.9 / 78.4 / 79.5 | 80.6 (2.9) | 92.8 / 91.0 / 89.7 | 91.2 (1.5) | 96.5 / 98.0 / 96.4 | 97.0 (0.9) |
 | SSL on FAIR-CSAR tiles: gradient-size random windows (control) | 81.8 / 81.4 / 78.9 | 80.7 (1.6) | 92.5 / 91.8 / 90.5 | 91.6 (1.0) | 96.4 / 98.1 / 96.6 | 97.0 (1.0) |
+| SSL on ATRNet-STAR chips: DINO | 85.1 / 77.9 / 81.9 | 81.6 (3.6) | 91.5 / 92.1 / 90.6 | 91.4 (0.8) | 95.8 / 97.9 / 97.1 | 96.9 (1.1) |
+| SSL on ATRNet-STAR chips: LeJEPA | 82.0 / 76.9 / 80.1 | 79.7 (2.6) | 91.2 / 90.3 / 89.6 | 90.4 (0.8) | 95.6 / 97.7 / 95.6 | 96.3 (1.2) |
+| SSL on ATRNet-STAR chips: SparK | 83.2 / 79.7 / 80.3 | 81.1 (1.8) | 90.6 / 90.2 / 88.4 | 89.7 (1.2) | 95.6 / 97.5 / 96.7 | 96.6 (0.9) |
+| SSL on ATRNet-STAR chips: DINO, RegionSSL engine | 85.0 / 78.4 / 77.7 | 80.4 (4.0) | 91.0 / 91.8 / 89.8 | 90.8 (1.0) | 96.3 / 96.7 / 96.3 | 96.4 (0.2) |
+| SSL on ATRNet-STAR chips: RegionDINO object-only | 86.0 / 80.2 / 79.9 | 82.0 (3.4) | 91.7 / 90.2 / 87.9 | 90.0 (1.9) | 96.0 / 98.1 / 96.2 | 96.8 (1.1) |
+| SSL on ATRNet-STAR chips: random windows (control) | 84.9 / 79.1 / 79.3 | 81.1 (3.3) | 91.2 / 91.3 / 89.5 | 90.7 (1.0) | 95.8 / 97.9 / 97.2 | 97.0 (1.0) |
+| SSL on ATRNet-STAR chips: RegionDINO object-only, teacher (SARMAE) regions | 83.6 / 77.8 / 80.8 | 80.7 (2.9) | 92.2 / 91.5 / 90.5 | 91.4 (0.9) | 96.6 / 98.4 / 97.0 | 97.3 (0.9) |
+| SSL on ATRNet-STAR chips: teacher-size random windows (control) | 84.4 / 79.7 / 80.8 | 81.7 (2.5) | 92.4 / 91.9 / 88.6 | 91.0 (2.0) | 96.2 / 97.8 / 96.9 | 97.0 (0.8) |
+| SSL on ATRNet-STAR chips: RegionDINO object-only, gradient (DINOSAR content map) regions | 85.2 / 81.7 / 80.4 | 82.5 (2.5) | 91.6 / 90.9 / 89.9 | 90.8 (0.8) | 96.3 / 97.6 / 96.8 | 96.9 (0.6) |
+| SSL on ATRNet-STAR chips: gradient-size random windows (control) | 81.7 / 78.4 / - | 80.0 (2.3) | 92.1 / 90.6 / - | 91.4 (1.1) | 95.3 / 97.6 / - | 96.5 (1.6) |
+| SSL on FAIR-CSAR tiles: LeJEPA | 82.3 / 81.1 / 79.2 | 80.9 (1.6) | 92.7 / 92.1 / 90.1 | 91.6 (1.4) | 96.5 / 98.1 / 95.9 | 96.8 (1.1) |
+| SSL on FAIR-CSAR tiles: SparK | 82.7 / 76.6 / - | 79.7 (4.3) | 91.0 / 90.0 / - | 90.5 (0.7) | 96.0 / 97.9 / - | 97.0 (1.3) |
 
 ## Overall accuracy, test_clean
 
@@ -50,6 +62,18 @@ Mean per-class accuracy on test_clean, % (headline); per split and mean (sd). Th
 | RegionDINO object-only, gradient-size random windows (control) | 93.4 / 92.3 / 90.9 | 92.2 (1.2) | 96.7 / 96.8 / 95.8 | 96.4 (0.6) | 98.9 / 99.2 / 98.6 | 98.9 (0.3) |
 | SSL on FAIR-CSAR tiles: gradient regions | 93.3 / 91.5 / 92.5 | 92.4 (0.9) | 96.5 / 96.4 / 96.0 | 96.3 (0.2) | 98.5 / 99.2 / 98.8 | 98.8 (0.4) |
 | SSL on FAIR-CSAR tiles: gradient-size random windows (control) | 91.7 / 92.4 / 91.5 | 91.9 (0.5) | 96.9 / 96.0 / 96.3 | 96.4 (0.4) | 98.7 / 99.1 / 98.9 | 98.9 (0.2) |
+| SSL on ATRNet-STAR chips: DINO | 93.9 / 90.9 / 92.0 | 92.3 (1.5) | 96.0 / 97.0 / 95.5 | 96.2 (0.8) | 98.6 / 99.2 / 99.0 | 98.9 (0.3) |
+| SSL on ATRNet-STAR chips: LeJEPA | 92.8 / 90.8 / 92.5 | 92.0 (1.1) | 96.5 / 95.6 / 95.3 | 95.8 (0.6) | 98.6 / 99.2 / 98.2 | 98.7 (0.5) |
+| SSL on ATRNet-STAR chips: SparK | 91.9 / 91.1 / 91.9 | 91.6 (0.5) | 96.5 / 96.3 / 95.7 | 96.2 (0.4) | 98.6 / 99.1 / 98.3 | 98.7 (0.4) |
+| SSL on ATRNet-STAR chips: DINO, RegionSSL engine | 93.4 / 90.6 / 91.8 | 91.9 (1.4) | 96.7 / 96.2 / 95.6 | 96.2 (0.5) | 98.6 / 99.1 / 98.4 | 98.7 (0.3) |
+| SSL on ATRNet-STAR chips: RegionDINO object-only | 92.5 / 91.8 / 91.7 | 92.0 (0.4) | 97.1 / 96.2 / 94.5 | 96.0 (1.4) | 98.9 / 99.1 / 98.3 | 98.8 (0.4) |
+| SSL on ATRNet-STAR chips: random windows (control) | 93.6 / 91.1 / 92.1 | 92.3 (1.3) | 96.4 / 96.3 / 96.2 | 96.3 (0.1) | 98.3 / 98.7 / 99.0 | 98.7 (0.3) |
+| SSL on ATRNet-STAR chips: RegionDINO object-only, teacher (SARMAE) regions | 93.1 / 90.6 / 92.2 | 92.0 (1.2) | 96.9 / 96.6 / 96.5 | 96.7 (0.2) | 98.9 / 99.2 / 98.8 | 99.0 (0.2) |
+| SSL on ATRNet-STAR chips: teacher-size random windows (control) | 93.2 / 91.2 / 91.9 | 92.1 (1.0) | 97.4 / 96.5 / 95.5 | 96.5 (1.0) | 98.5 / 99.1 / 98.8 | 98.8 (0.3) |
+| SSL on ATRNet-STAR chips: RegionDINO object-only, gradient (DINOSAR content map) regions | 94.1 / 91.8 / 92.4 | 92.8 (1.2) | 97.2 / 96.5 / 96.4 | 96.7 (0.5) | 98.9 / 99.0 / 98.8 | 98.9 (0.1) |
+| SSL on ATRNet-STAR chips: gradient-size random windows (control) | 93.4 / 91.6 / - | 92.5 (1.3) | 96.5 / 96.4 / - | 96.5 (0.1) | 98.5 / 99.1 / - | 98.8 (0.4) |
+| SSL on FAIR-CSAR tiles: LeJEPA | 91.9 / 91.9 / 91.6 | 91.8 (0.2) | 97.4 / 96.4 / 96.2 | 96.7 (0.6) | 98.9 / 99.0 / 98.3 | 98.8 (0.4) |
+| SSL on FAIR-CSAR tiles: SparK | 92.1 / 91.2 / - | 91.7 (0.6) | 95.9 / 96.4 / - | 96.1 (0.4) | 98.6 / 99.1 / - | 98.9 (0.3) |
 
 ## Mean per-class accuracy, full test
 
@@ -74,6 +98,18 @@ Mean per-class accuracy on test_clean, % (headline); per split and mean (sd). Th
 | RegionDINO object-only, gradient-size random windows (control) | 85.8 / 81.0 / 78.3 | 81.7 (3.8) | 92.7 / 93.1 / 89.2 | 91.7 (2.1) | 96.6 / 97.7 / 96.2 | 96.8 (0.8) |
 | SSL on FAIR-CSAR tiles: gradient regions | 83.8 / 78.1 / 79.5 | 80.5 (3.0) | 92.6 / 90.8 / 89.5 | 90.9 (1.6) | 96.3 / 98.1 / 96.3 | 96.9 (1.0) |
 | SSL on FAIR-CSAR tiles: gradient-size random windows (control) | 81.7 / 81.0 / 78.9 | 80.5 (1.4) | 92.2 / 91.6 / 90.4 | 91.4 (0.9) | 96.3 / 98.1 / 96.6 | 97.0 (1.0) |
+| SSL on ATRNet-STAR chips: DINO | 85.0 / 77.5 / 81.9 | 81.5 (3.8) | 91.2 / 91.7 / 90.5 | 91.1 (0.6) | 95.8 / 97.9 / 97.0 | 96.9 (1.1) |
+| SSL on ATRNet-STAR chips: LeJEPA | 82.0 / 76.7 / 80.1 | 79.6 (2.7) | 91.0 / 90.1 / 89.5 | 90.2 (0.8) | 95.6 / 97.7 / 95.6 | 96.3 (1.2) |
+| SSL on ATRNet-STAR chips: SparK | 83.0 / 79.4 / 80.0 | 80.8 (1.9) | 90.4 / 90.1 / 88.3 | 89.6 (1.1) | 95.4 / 97.4 / 96.6 | 96.5 (1.0) |
+| SSL on ATRNet-STAR chips: DINO, RegionSSL engine | 85.0 / 78.1 / 77.8 | 80.3 (4.1) | 90.7 / 91.5 / 89.7 | 90.6 (0.9) | 96.1 / 96.6 / 96.2 | 96.3 (0.2) |
+| SSL on ATRNet-STAR chips: RegionDINO object-only | 85.8 / 79.9 / 79.7 | 81.8 (3.4) | 91.4 / 89.9 / 87.8 | 89.7 (1.8) | 95.9 / 98.1 / 96.0 | 96.7 (1.2) |
+| SSL on ATRNet-STAR chips: random windows (control) | 84.7 / 78.8 / 79.0 | 80.8 (3.3) | 91.0 / 91.1 / 89.3 | 90.5 (1.0) | 95.7 / 97.9 / 97.1 | 96.9 (1.1) |
+| SSL on ATRNet-STAR chips: RegionDINO object-only, teacher (SARMAE) regions | 83.5 / 77.6 / 80.8 | 80.6 (3.0) | 91.9 / 91.2 / 90.4 | 91.2 (0.7) | 96.4 / 98.4 / 96.9 | 97.2 (1.0) |
+| SSL on ATRNet-STAR chips: teacher-size random windows (control) | 84.3 / 79.6 / 80.7 | 81.5 (2.5) | 92.0 / 91.6 / 88.5 | 90.7 (1.9) | 96.0 / 97.8 / 96.8 | 96.9 (0.9) |
+| SSL on ATRNet-STAR chips: RegionDINO object-only, gradient (DINOSAR content map) regions | 85.1 / 81.5 / 80.4 | 82.3 (2.4) | 91.3 / 90.7 / 89.8 | 90.6 (0.8) | 96.1 / 97.6 / 96.7 | 96.8 (0.7) |
+| SSL on ATRNet-STAR chips: gradient-size random windows (control) | 81.6 / 78.1 / - | 79.8 (2.5) | 91.8 / 90.3 / - | 91.0 (1.1) | 95.2 / 97.5 / - | 96.4 (1.7) |
+| SSL on FAIR-CSAR tiles: LeJEPA | 82.2 / 80.9 / 79.2 | 80.8 (1.5) | 92.5 / 92.0 / 89.8 | 91.4 (1.4) | 96.2 / 98.1 / 95.9 | 96.7 (1.2) |
+| SSL on FAIR-CSAR tiles: SparK | 82.5 / 76.4 / - | 79.4 (4.3) | 90.7 / 89.7 / - | 90.2 (0.7) | 95.8 / 97.9 / - | 96.8 (1.5) |
 
 ## Overall accuracy, full test
 
@@ -98,6 +134,18 @@ Mean per-class accuracy on test_clean, % (headline); per split and mean (sd). Th
 | RegionDINO object-only, gradient-size random windows (control) | 93.3 / 92.0 / 90.8 | 92.0 (1.3) | 96.6 / 96.7 / 95.7 | 96.3 (0.6) | 98.9 / 99.1 / 98.6 | 98.9 (0.3) |
 | SSL on FAIR-CSAR tiles: gradient regions | 93.2 / 91.3 / 92.4 | 92.3 (0.9) | 96.4 / 96.2 / 95.9 | 96.2 (0.2) | 98.5 / 99.2 / 98.8 | 98.8 (0.4) |
 | SSL on FAIR-CSAR tiles: gradient-size random windows (control) | 91.6 / 92.2 / 91.3 | 91.7 (0.4) | 96.7 / 95.9 / 96.2 | 96.3 (0.4) | 98.7 / 99.1 / 98.8 | 98.9 (0.2) |
+| SSL on ATRNet-STAR chips: DINO | 93.8 / 90.6 / 91.9 | 92.1 (1.6) | 95.9 / 96.8 / 95.5 | 96.1 (0.7) | 98.5 / 99.2 / 98.9 | 98.9 (0.3) |
+| SSL on ATRNet-STAR chips: LeJEPA | 92.7 / 90.6 / 92.3 | 91.9 (1.1) | 96.4 / 95.5 / 95.3 | 95.7 (0.6) | 98.5 / 99.2 / 98.2 | 98.6 (0.5) |
+| SSL on ATRNet-STAR chips: SparK | 91.7 / 90.9 / 91.8 | 91.5 (0.5) | 96.4 / 96.2 / 95.7 | 96.1 (0.4) | 98.5 / 99.1 / 98.3 | 98.6 (0.4) |
+| SSL on ATRNet-STAR chips: DINO, RegionSSL engine | 93.3 / 90.4 / 91.6 | 91.8 (1.5) | 96.6 / 96.1 / 95.6 | 96.1 (0.5) | 98.5 / 99.0 / 98.3 | 98.6 (0.3) |
+| SSL on ATRNet-STAR chips: RegionDINO object-only | 92.4 / 91.6 / 91.6 | 91.9 (0.5) | 97.0 / 96.1 / 94.4 | 95.8 (1.3) | 98.8 / 99.1 / 98.3 | 98.7 (0.4) |
+| SSL on ATRNet-STAR chips: random windows (control) | 93.5 / 90.9 / 91.9 | 92.1 (1.3) | 96.3 / 96.2 / 96.1 | 96.2 (0.1) | 98.3 / 98.7 / 98.9 | 98.6 (0.3) |
+| SSL on ATRNet-STAR chips: RegionDINO object-only, teacher (SARMAE) regions | 92.9 / 90.4 / 92.0 | 91.8 (1.3) | 96.8 / 96.4 / 96.5 | 96.6 (0.2) | 98.9 / 99.2 / 98.7 | 98.9 (0.2) |
+| SSL on ATRNet-STAR chips: teacher-size random windows (control) | 93.0 / 91.0 / 91.7 | 91.9 (1.0) | 97.3 / 96.3 / 95.4 | 96.3 (1.0) | 98.4 / 99.1 / 98.8 | 98.8 (0.3) |
+| SSL on ATRNet-STAR chips: RegionDINO object-only, gradient (DINOSAR content map) regions | 93.9 / 91.6 / 92.3 | 92.6 (1.2) | 97.1 / 96.4 / 96.3 | 96.6 (0.5) | 98.8 / 99.0 / 98.8 | 98.9 (0.1) |
+| SSL on ATRNet-STAR chips: gradient-size random windows (control) | 93.2 / 91.3 / - | 92.3 (1.3) | 96.4 / 96.2 / - | 96.3 (0.1) | 98.4 / 99.0 / - | 98.7 (0.4) |
+| SSL on FAIR-CSAR tiles: LeJEPA | 91.8 / 91.7 / 91.4 | 91.6 (0.2) | 97.3 / 96.3 / 96.1 | 96.6 (0.6) | 98.8 / 99.0 / 98.3 | 98.7 (0.4) |
+| SSL on FAIR-CSAR tiles: SparK | 92.0 / 91.0 / - | 91.5 (0.7) | 95.7 / 96.2 / - | 96.0 (0.4) | 98.5 / 99.1 / - | 98.8 (0.4) |
 
 ## Paired differences, mean per-class accuracy on test_clean (points): method minus its reference, same split and budget
 
@@ -159,6 +207,42 @@ Reference: no SSL for DINO / LeJEPA / SparK; plain DINO for the RegionDINO rows 
 | SSL on FAIR-CSAR tiles: gradient-size random windows (control) | 1pct | -2.1 / +3.0 / -0.6 | +0.1 | -1.0 / +0.9 / -0.6 | -0.3 |
 | SSL on FAIR-CSAR tiles: gradient-size random windows (control) | 3pct | -0.3 / +0.8 / +0.8 | +0.4 | -0.1 / +0.3 / +0.3 | +0.2 |
 | SSL on FAIR-CSAR tiles: gradient-size random windows (control) | 10pct | -0.1 / +0.1 / +0.2 | +0.1 | +0.1 / +0.5 / +1.0 | +0.5 |
+| SSL on ATRNet-STAR chips: DINO | 1pct | +2.2 / -2.6 / +2.3 | +0.6 | +2.2 / -2.6 / +2.3 | +0.6 |
+| SSL on ATRNet-STAR chips: DINO | 3pct | -1.0 / +0.6 / +0.3 | -0.0 | -1.0 / +0.6 / +0.3 | -0.0 |
+| SSL on ATRNet-STAR chips: DINO | 10pct | -0.4 / +0.3 / +1.5 | +0.4 | -0.4 / +0.3 / +1.5 | +0.4 |
+| SSL on ATRNet-STAR chips: LeJEPA | 1pct | -0.9 / -3.6 / +0.6 | -1.3 | -0.9 / -3.6 / +0.6 | -1.3 |
+| SSL on ATRNet-STAR chips: LeJEPA | 3pct | -1.3 / -1.2 / -0.6 | -1.0 | -1.3 / -1.2 / -0.6 | -1.0 |
+| SSL on ATRNet-STAR chips: LeJEPA | 10pct | -0.6 / +0.0 / -0.0 | -0.2 | -0.6 / +0.0 / -0.0 | -0.2 |
+| SSL on ATRNet-STAR chips: SparK | 1pct | +0.3 / -0.8 / +0.7 | +0.1 | +0.3 / -0.8 / +0.7 | +0.1 |
+| SSL on ATRNet-STAR chips: SparK | 3pct | -1.9 / -1.3 / -1.8 | -1.7 | -1.9 / -1.3 / -1.8 | -1.7 |
+| SSL on ATRNet-STAR chips: SparK | 10pct | -0.6 / -0.2 / +1.1 | +0.1 | -0.6 / -0.2 / +1.1 | +0.1 |
+| SSL on ATRNet-STAR chips: DINO, RegionSSL engine | 1pct | +2.2 / -2.1 / -1.8 | -0.6 | +2.2 / -2.1 / -1.8 | -0.6 |
+| SSL on ATRNet-STAR chips: DINO, RegionSSL engine | 3pct | -1.6 / +0.3 / -0.5 | -0.6 | -1.6 / +0.3 / -0.5 | -0.6 |
+| SSL on ATRNet-STAR chips: DINO, RegionSSL engine | 10pct | +0.0 / -0.9 / +0.7 | -0.1 | +0.0 / -0.9 / +0.7 | -0.1 |
+| SSL on ATRNet-STAR chips: RegionDINO object-only | 1pct | +0.9 / +1.7 / +2.2 | +1.6 | +3.1 / -0.3 / +0.3 | +1.0 |
+| SSL on ATRNet-STAR chips: RegionDINO object-only | 3pct | +0.8 / -1.6 / -1.8 | -0.9 | -0.8 / -1.3 / -2.3 | -1.5 |
+| SSL on ATRNet-STAR chips: RegionDINO object-only | 10pct | -0.2 / +1.3 / -0.1 | +0.3 | -0.2 / +0.4 / +0.6 | +0.3 |
+| SSL on ATRNet-STAR chips: random windows (control) | 1pct | -0.2 / +0.7 / +1.6 | +0.7 | +2.0 / -1.4 / -0.2 | +0.1 |
+| SSL on ATRNet-STAR chips: random windows (control) | 3pct | +0.3 / -0.5 / -0.3 | -0.2 | -1.3 / -0.2 / -0.8 | -0.8 |
+| SSL on ATRNet-STAR chips: random windows (control) | 10pct | -0.4 / +1.2 / +0.9 | +0.5 | -0.4 / +0.2 / +1.6 | +0.5 |
+| SSL on ATRNet-STAR chips: RegionDINO object-only, teacher (SARMAE) regions | 1pct | -2.3 / -2.4 / +0.9 | -1.3 | +0.8 / -2.7 / +1.2 | -0.2 |
+| SSL on ATRNet-STAR chips: RegionDINO object-only, teacher (SARMAE) regions | 3pct | +0.5 / +1.2 / +2.6 | +1.4 | -0.3 / -0.0 / +0.3 | -0.0 |
+| SSL on ATRNet-STAR chips: RegionDINO object-only, teacher (SARMAE) regions | 10pct | +0.6 / +0.3 / +0.8 | +0.6 | +0.4 / +0.7 / +1.3 | +0.8 |
+| SSL on ATRNet-STAR chips: teacher-size random windows (control) | 1pct | +0.8 / +1.9 / +0.1 | +0.9 | +1.6 / -0.8 / +1.3 | +0.7 |
+| SSL on ATRNet-STAR chips: teacher-size random windows (control) | 3pct | +0.1 / +0.4 / -1.9 | -0.4 | -0.2 / +0.4 / -1.6 | -0.5 |
+| SSL on ATRNet-STAR chips: teacher-size random windows (control) | 10pct | -0.4 / -0.6 / -0.1 | -0.4 | -0.0 / +0.1 / +1.3 | +0.5 |
+| SSL on ATRNet-STAR chips: RegionDINO object-only, gradient (DINOSAR content map) regions | 1pct | -0.8 / +1.6 / +0.5 | +0.4 | +2.3 / +1.3 / +0.9 | +1.5 |
+| SSL on ATRNet-STAR chips: RegionDINO object-only, gradient (DINOSAR content map) regions | 3pct | -0.2 / +0.7 / +2.0 | +0.8 | -1.0 / -0.5 / -0.3 | -0.6 |
+| SSL on ATRNet-STAR chips: RegionDINO object-only, gradient (DINOSAR content map) regions | 10pct | +0.3 / -0.5 / +0.6 | +0.2 | +0.1 / -0.0 / +1.2 | +0.4 |
+| SSL on ATRNet-STAR chips: gradient-size random windows (control) | 1pct | -3.5 / -3.4 / - | -3.5 | -1.2 / -2.1 / - | -1.7 |
+| SSL on ATRNet-STAR chips: gradient-size random windows (control) | 3pct | +0.6 / -0.3 / - | +0.1 | -0.4 / -0.9 / - | -0.6 |
+| SSL on ATRNet-STAR chips: gradient-size random windows (control) | 10pct | -1.0 / +0.0 / - | -0.5 | -0.9 / -0.0 / - | -0.5 |
+| SSL on FAIR-CSAR tiles: LeJEPA | 1pct | -0.5 / +0.6 / -0.3 | -0.1 | -0.5 / +0.6 / -0.3 | -0.1 |
+| SSL on FAIR-CSAR tiles: LeJEPA | 3pct | +0.2 / +0.6 / -0.2 | +0.2 | +0.2 / +0.6 / -0.2 | +0.2 |
+| SSL on FAIR-CSAR tiles: LeJEPA | 10pct | +0.2 / +0.5 / +0.3 | +0.3 | +0.2 / +0.5 / +0.3 | +0.3 |
+| SSL on FAIR-CSAR tiles: SparK | 1pct | -0.1 / -3.9 / - | -2.0 | -0.1 / -3.9 / - | -2.0 |
+| SSL on FAIR-CSAR tiles: SparK | 3pct | -1.5 / -1.5 / - | -1.5 | -1.5 / -1.5 / - | -1.5 |
+| SSL on FAIR-CSAR tiles: SparK | 10pct | -0.2 / +0.3 / - | +0.0 | -0.2 / +0.3 / - | +0.0 |
 
 ## Per-class accuracy on test_clean, mean of splits (%)
 
@@ -186,6 +270,18 @@ Reference: no SSL for DINO / LeJEPA / SparK; plain DINO for the RegionDINO rows 
 | RegionDINO object-only, gradient-size random windows (control) | 97.6 | 92.1 | 86.0 | 65.2 | 95.5 | 54.6 |
 | SSL on FAIR-CSAR tiles: gradient regions | 97.5 | 94.6 | 87.0 | 59.2 | 96.0 | 49.3 |
 | SSL on FAIR-CSAR tiles: gradient-size random windows (control) | 97.1 | 92.8 | 84.6 | 59.7 | 97.0 | 53.1 |
+| SSL on ATRNet-STAR chips: DINO | 96.3 | 94.7 | 85.1 | 65.4 | 95.3 | 52.9 |
+| SSL on ATRNet-STAR chips: LeJEPA | 96.8 | 94.4 | 82.2 | 62.4 | 95.9 | 46.3 |
+| SSL on ATRNet-STAR chips: SparK | 96.1 | 92.2 | 86.2 | 65.1 | 96.7 | 50.1 |
+| SSL on ATRNet-STAR chips: DINO, RegionSSL engine | 97.4 | 93.7 | 86.3 | 55.6 | 96.3 | 53.2 |
+| SSL on ATRNet-STAR chips: RegionDINO object-only | 96.1 | 94.0 | 87.2 | 65.7 | 94.6 | 54.5 |
+| SSL on ATRNet-STAR chips: random windows (control) | 97.6 | 92.8 | 85.0 | 62.5 | 96.5 | 52.1 |
+| SSL on ATRNet-STAR chips: RegionDINO object-only, teacher (SARMAE) regions | 96.9 | 93.0 | 84.9 | 66.1 | 94.7 | 48.7 |
+| SSL on ATRNet-STAR chips: teacher-size random windows (control) | 96.3 | 94.0 | 83.3 | 66.6 | 95.1 | 54.6 |
+| SSL on ATRNet-STAR chips: RegionDINO object-only, gradient (DINOSAR content map) regions | 96.8 | 94.9 | 85.5 | 67.8 | 95.4 | 54.3 |
+| SSL on ATRNet-STAR chips: gradient-size random windows (control) | 97.6 | 95.6 | 77.0 | 59.4 | 96.6 | 53.9 |
+| SSL on FAIR-CSAR tiles: LeJEPA | 97.0 | 93.0 | 81.7 | 62.6 | 95.8 | 55.3 |
+| SSL on FAIR-CSAR tiles: SparK | 96.5 | 94.0 | 79.2 | 61.7 | 96.1 | 50.4 |
 
 3pct:
 
@@ -210,6 +306,18 @@ Reference: no SSL for DINO / LeJEPA / SparK; plain DINO for the RegionDINO rows 
 | RegionDINO object-only, gradient-size random windows (control) | 98.7 | 98.0 | 95.4 | 85.0 | 94.1 | 79.9 |
 | SSL on FAIR-CSAR tiles: gradient regions | 98.2 | 97.0 | 93.9 | 87.0 | 97.2 | 73.8 |
 | SSL on FAIR-CSAR tiles: gradient-size random windows (control) | 98.6 | 96.6 | 94.6 | 88.6 | 95.9 | 75.3 |
+| SSL on ATRNet-STAR chips: DINO | 97.8 | 96.9 | 95.1 | 89.6 | 96.1 | 72.9 |
+| SSL on ATRNet-STAR chips: LeJEPA | 97.7 | 96.5 | 94.0 | 91.5 | 94.3 | 68.4 |
+| SSL on ATRNet-STAR chips: SparK | 98.1 | 97.3 | 92.3 | 91.9 | 94.8 | 64.0 |
+| SSL on ATRNet-STAR chips: DINO, RegionSSL engine | 98.1 | 96.5 | 93.9 | 90.6 | 96.0 | 70.0 |
+| SSL on ATRNet-STAR chips: RegionDINO object-only | 98.1 | 97.4 | 94.8 | 80.7 | 97.2 | 71.6 |
+| SSL on ATRNet-STAR chips: random windows (control) | 98.4 | 96.5 | 95.2 | 87.7 | 97.2 | 69.0 |
+| SSL on ATRNet-STAR chips: RegionDINO object-only, teacher (SARMAE) regions | 98.4 | 97.5 | 95.6 | 88.9 | 96.8 | 71.2 |
+| SSL on ATRNet-STAR chips: teacher-size random windows (control) | 98.1 | 97.5 | 94.4 | 88.6 | 97.1 | 70.2 |
+| SSL on ATRNet-STAR chips: RegionDINO object-only, gradient (DINOSAR content map) regions | 98.4 | 97.9 | 95.0 | 87.5 | 97.2 | 68.7 |
+| SSL on ATRNet-STAR chips: gradient-size random windows (control) | 97.7 | 98.1 | 95.6 | 86.1 | 97.2 | 73.5 |
+| SSL on FAIR-CSAR tiles: LeJEPA | 98.4 | 97.4 | 95.9 | 88.3 | 96.7 | 72.9 |
+| SSL on FAIR-CSAR tiles: SparK | 97.6 | 97.0 | 94.3 | 89.7 | 96.6 | 67.7 |
 
 10pct:
 
@@ -234,6 +342,18 @@ Reference: no SSL for DINO / LeJEPA / SparK; plain DINO for the RegionDINO rows 
 | RegionDINO object-only, gradient-size random windows (control) | 99.4 | 99.9 | 99.6 | 95.9 | 97.9 | 88.7 |
 | SSL on FAIR-CSAR tiles: gradient regions | 99.4 | 99.4 | 99.6 | 96.4 | 98.2 | 88.8 |
 | SSL on FAIR-CSAR tiles: gradient-size random windows (control) | 99.3 | 99.9 | 99.6 | 96.2 | 97.8 | 89.4 |
+| SSL on ATRNet-STAR chips: DINO | 99.5 | 99.6 | 99.4 | 96.5 | 98.1 | 88.7 |
+| SSL on ATRNet-STAR chips: LeJEPA | 99.3 | 99.0 | 99.5 | 96.2 | 98.2 | 85.5 |
+| SSL on ATRNet-STAR chips: SparK | 99.0 | 99.6 | 98.8 | 96.6 | 97.8 | 87.8 |
+| SSL on ATRNet-STAR chips: DINO, RegionSSL engine | 99.4 | 99.0 | 99.5 | 96.1 | 98.0 | 86.5 |
+| SSL on ATRNet-STAR chips: RegionDINO object-only | 99.4 | 99.1 | 99.8 | 96.2 | 98.2 | 87.8 |
+| SSL on ATRNet-STAR chips: random windows (control) | 99.3 | 99.3 | 99.5 | 97.1 | 96.9 | 89.8 |
+| SSL on ATRNet-STAR chips: RegionDINO object-only, teacher (SARMAE) regions | 99.3 | 99.7 | 99.7 | 96.2 | 98.4 | 90.5 |
+| SSL on ATRNet-STAR chips: teacher-size random windows (control) | 99.2 | 99.5 | 99.8 | 95.8 | 98.4 | 89.1 |
+| SSL on ATRNet-STAR chips: RegionDINO object-only, gradient (DINOSAR content map) regions | 99.5 | 99.6 | 99.5 | 96.8 | 97.6 | 88.5 |
+| SSL on ATRNet-STAR chips: gradient-size random windows (control) | 99.2 | 99.7 | 99.8 | 95.4 | 98.4 | 86.3 |
+| SSL on FAIR-CSAR tiles: LeJEPA | 99.1 | 99.8 | 99.6 | 96.7 | 97.3 | 88.6 |
+| SSL on FAIR-CSAR tiles: SparK | 99.4 | 99.4 | 99.6 | 95.8 | 98.3 | 89.3 |
 
 ## Per-source accuracy on test_clean, mean of splits (%)
 
@@ -261,6 +381,18 @@ Reference: no SSL for DINO / LeJEPA / SparK; plain DINO for the RegionDINO rows 
 | RegionDINO object-only, gradient-size random windows (control) | 86.9 | 95.0 | 88.3 | 82.6 | 97.8 | 95.3 | 86.0 | 91.0 | 99.6 |
 | SSL on FAIR-CSAR tiles: gradient regions | 82.4 | 94.9 | 90.0 | 80.5 | 97.2 | 97.2 | 87.0 | 90.8 | 99.6 |
 | SSL on FAIR-CSAR tiles: gradient-size random windows (control) | 82.3 | 94.2 | 89.9 | 81.2 | 98.3 | 95.3 | 84.6 | 91.1 | 99.4 |
+| SSL on ATRNet-STAR chips: DINO | 77.6 | 92.3 | 90.8 | 81.5 | 96.4 | 97.5 | 85.1 | 92.9 | 99.1 |
+| SSL on ATRNet-STAR chips: LeJEPA | 78.4 | 93.5 | 90.7 | 80.5 | 89.0 | 97.6 | 82.2 | 94.9 | 99.3 |
+| SSL on ATRNet-STAR chips: SparK | 60.3 | 93.5 | 88.1 | 82.6 | 95.8 | 95.7 | 86.2 | 89.2 | 99.3 |
+| SSL on ATRNet-STAR chips: DINO, RegionSSL engine | 80.7 | 94.6 | 90.2 | 79.0 | 96.2 | 96.6 | 86.3 | 94.3 | 99.6 |
+| SSL on ATRNet-STAR chips: RegionDINO object-only | 74.3 | 92.7 | 90.3 | 81.7 | 95.6 | 96.7 | 87.2 | 87.2 | 99.0 |
+| SSL on ATRNet-STAR chips: random windows (control) | 82.8 | 95.4 | 88.7 | 81.7 | 97.2 | 96.2 | 85.0 | 92.6 | 99.6 |
+| SSL on ATRNet-STAR chips: RegionDINO object-only, teacher (SARMAE) regions | 77.4 | 93.7 | 91.8 | 81.3 | 96.7 | 95.0 | 84.9 | 93.6 | 99.4 |
+| SSL on ATRNet-STAR chips: teacher-size random windows (control) | 68.9 | 93.1 | 90.1 | 82.8 | 97.2 | 96.5 | 83.3 | 89.1 | 99.3 |
+| SSL on ATRNet-STAR chips: RegionDINO object-only, gradient (DINOSAR content map) regions | 73.7 | 94.1 | 89.5 | 83.3 | 95.6 | 98.0 | 85.5 | 90.6 | 99.3 |
+| SSL on ATRNet-STAR chips: gradient-size random windows (control) | 89.3 | 95.2 | 92.5 | 80.5 | 96.5 | 97.7 | 77.0 | 88.5 | 99.6 |
+| SSL on FAIR-CSAR tiles: LeJEPA | 81.2 | 93.2 | 90.9 | 81.7 | 97.4 | 95.0 | 81.7 | 93.8 | 99.6 |
+| SSL on FAIR-CSAR tiles: SparK | 70.0 | 93.6 | 92.4 | 80.7 | 95.5 | 95.9 | 79.2 | 90.0 | 99.4 |
 
 3pct:
 
@@ -285,6 +417,18 @@ Reference: no SSL for DINO / LeJEPA / SparK; plain DINO for the RegionDINO rows 
 | RegionDINO object-only, gradient-size random windows (control) | 92.7 | 97.6 | 93.8 | 90.1 | 99.1 | 99.8 | 95.4 | 92.9 | 99.8 |
 | SSL on FAIR-CSAR tiles: gradient regions | 86.7 | 96.5 | 92.7 | 91.8 | 99.1 | 99.7 | 93.9 | 92.9 | 99.7 |
 | SSL on FAIR-CSAR tiles: gradient-size random windows (control) | 88.6 | 97.3 | 92.4 | 91.7 | 98.3 | 99.4 | 94.6 | 94.9 | 99.8 |
+| SSL on ATRNet-STAR chips: DINO | 87.6 | 95.5 | 93.9 | 92.0 | 98.9 | 98.8 | 95.1 | 89.7 | 99.6 |
+| SSL on ATRNet-STAR chips: LeJEPA | 83.5 | 95.5 | 92.5 | 91.0 | 95.9 | 99.4 | 94.0 | 94.2 | 99.6 |
+| SSL on ATRNet-STAR chips: SparK | 87.1 | 96.2 | 93.7 | 91.3 | 97.8 | 99.6 | 92.3 | 93.7 | 99.6 |
+| SSL on ATRNet-STAR chips: DINO, RegionSSL engine | 88.1 | 96.2 | 92.5 | 92.0 | 97.8 | 99.3 | 93.9 | 92.8 | 99.6 |
+| SSL on ATRNet-STAR chips: RegionDINO object-only | 87.1 | 96.0 | 93.3 | 89.4 | 98.9 | 99.9 | 94.8 | 94.9 | 99.7 |
+| SSL on ATRNet-STAR chips: random windows (control) | 85.0 | 97.1 | 91.9 | 91.9 | 98.8 | 99.5 | 95.2 | 95.7 | 99.7 |
+| SSL on ATRNet-STAR chips: RegionDINO object-only, teacher (SARMAE) regions | 89.0 | 96.5 | 93.8 | 92.1 | 98.7 | 99.8 | 95.6 | 94.7 | 99.7 |
+| SSL on ATRNet-STAR chips: teacher-size random windows (control) | 87.0 | 95.9 | 95.0 | 92.2 | 98.2 | 99.0 | 94.4 | 92.1 | 99.8 |
+| SSL on ATRNet-STAR chips: RegionDINO object-only, gradient (DINOSAR content map) regions | 89.3 | 96.9 | 94.1 | 91.7 | 99.1 | 99.9 | 95.0 | 93.7 | 99.8 |
+| SSL on ATRNet-STAR chips: gradient-size random windows (control) | 80.5 | 96.3 | 94.5 | 91.6 | 98.5 | 99.7 | 95.6 | 89.2 | 99.8 |
+| SSL on FAIR-CSAR tiles: LeJEPA | 91.5 | 96.3 | 94.6 | 91.8 | 98.2 | 99.4 | 95.9 | 96.3 | 99.8 |
+| SSL on FAIR-CSAR tiles: SparK | 73.8 | 96.1 | 93.8 | 92.3 | 98.4 | 98.9 | 94.3 | 90.5 | 99.7 |
 
 10pct:
 
@@ -309,3 +453,15 @@ Reference: no SSL for DINO / LeJEPA / SparK; plain DINO for the RegionDINO rows 
 | RegionDINO object-only, gradient-size random windows (control) | 97.8 | 98.5 | 99.1 | 96.5 | 99.6 | 100.0 | 99.6 | 98.5 | 99.9 |
 | SSL on FAIR-CSAR tiles: gradient regions | 99.3 | 98.4 | 98.5 | 96.8 | 99.3 | 99.8 | 99.6 | 97.8 | 99.9 |
 | SSL on FAIR-CSAR tiles: gradient-size random windows (control) | 99.0 | 98.2 | 99.3 | 96.5 | 99.3 | 100.0 | 99.6 | 97.5 | 99.9 |
+| SSL on ATRNet-STAR chips: DINO | 99.0 | 98.6 | 98.9 | 96.7 | 99.1 | 99.9 | 99.4 | 98.5 | 99.9 |
+| SSL on ATRNet-STAR chips: LeJEPA | 98.8 | 98.3 | 98.0 | 96.4 | 99.1 | 99.7 | 99.5 | 99.0 | 99.9 |
+| SSL on ATRNet-STAR chips: SparK | 97.9 | 97.3 | 99.2 | 96.5 | 99.3 | 99.7 | 98.8 | 99.3 | 99.8 |
+| SSL on ATRNet-STAR chips: DINO, RegionSSL engine | 98.1 | 98.5 | 97.8 | 96.4 | 99.2 | 99.9 | 99.5 | 97.6 | 99.9 |
+| SSL on ATRNet-STAR chips: RegionDINO object-only | 98.2 | 98.5 | 98.1 | 96.7 | 98.9 | 99.7 | 99.8 | 98.5 | 99.9 |
+| SSL on ATRNet-STAR chips: random windows (control) | 96.6 | 98.7 | 98.1 | 96.3 | 99.2 | 99.8 | 99.5 | 98.8 | 99.9 |
+| SSL on ATRNet-STAR chips: RegionDINO object-only, teacher (SARMAE) regions | 99.1 | 98.3 | 99.3 | 97.0 | 99.5 | 99.7 | 99.7 | 97.0 | 99.9 |
+| SSL on ATRNet-STAR chips: teacher-size random windows (control) | 98.5 | 98.0 | 98.8 | 96.7 | 99.4 | 99.8 | 99.8 | 97.0 | 99.9 |
+| SSL on ATRNet-STAR chips: RegionDINO object-only, gradient (DINOSAR content map) regions | 99.0 | 98.9 | 99.0 | 96.5 | 99.1 | 99.9 | 99.5 | 97.5 | 99.9 |
+| SSL on ATRNet-STAR chips: gradient-size random windows (control) | 97.2 | 98.1 | 99.2 | 96.4 | 99.2 | 99.8 | 99.8 | 95.9 | 99.9 |
+| SSL on FAIR-CSAR tiles: LeJEPA | 98.9 | 97.6 | 99.3 | 96.3 | 99.5 | 99.8 | 99.6 | 98.0 | 99.9 |
+| SSL on FAIR-CSAR tiles: SparK | 98.8 | 98.3 | 99.5 | 96.6 | 98.8 | 99.5 | 99.6 | 98.7 | 99.9 |

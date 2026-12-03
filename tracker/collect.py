@@ -9,6 +9,7 @@ the response-map CSVs. Writes:
     detection.json        SARDet-100K test mAP per method x budget x split, per-source and per-class tables
     maps.json             frozen-backbone response maps on ATRNet chips and on SARDet scenes
     runs.json             every SSL and fine-tune run folder: status, time, cost, loss curve
+    crops.json            crop-position runs: what the crops show, state of the SSL runs
     meta.json             when this was collected and at which commit
 """
 import argparse
@@ -305,6 +306,25 @@ def runs():
     return {"runs": out, "count": {"ssl": sum(r["kind"] == "ssl" for r in out), "finetune": sum(r["kind"] == "finetune" for r in out)}}
 
 
+# ---- crop-position runs (CropPlacement: same DINO, same crop sizes, only the crop positions differ) -----------
+def crops():
+    """What the training crops show (CropPlacement/outputs/measure) and the state of the 24 SSL runs, for results.html."""
+    out = {"pools": {}, "ssl": {}}
+    for pool in ("sardet", "fair_tiles"):
+        j = read_json(REPO / "CropPlacement" / "outputs" / "measure" / f"{pool}.json")
+        if not j:
+            continue
+        out["pools"][pool] = {"pictures": j["summary"]["all"]["pictures"], "categories": j["meta"]["categories"], "rows": [
+            {"id": k.split("_")[0], "finder": k.split("_")[1], "local": v["local"]["share"]} for k, v in j["summary"]["all"]["crops"].items()]}
+    for folder in sorted((REPO / "CropPlacement" / "outputs" / "ssl").glob("*")):
+        info = read_json(folder / "run_info.json")
+        if info is None or SKIP.search(folder.name):
+            continue
+        row = info["config"]["run_name"].split("_")[0]
+        out["ssl"].setdefault(row, {})[str(info["split"])] = {"status": info["status"], "steps": info["cost"].get("optimizer_steps"), "planned": info.get("total_steps")}
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--run-compare", action="store_true", help="re-run both compare scripts first (slow: reads every eval file)")
@@ -313,7 +333,7 @@ def main():
         subprocess.run([sys.executable, str(REPO / "SARDet_to_ATR" / "compare.py")], check=True, cwd=REPO)
         subprocess.run([sys.executable, str(REPO / "SARDet" / "compare" / "compare.py")], check=True, cwd=REPO / "SARDet")
     OUT.mkdir(parents=True, exist_ok=True)
-    data = {"classification": classification(), "detection": detection(), "chips": chips(), "fair_chips": fair_chips(), "maps": maps(), "runs": runs()}
+    data = {"classification": classification(), "detection": detection(), "chips": chips(), "fair_chips": fair_chips(), "maps": maps(), "runs": runs(), "crops": crops()}
     try:
         commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, cwd=REPO).stdout.strip()
     except OSError:
