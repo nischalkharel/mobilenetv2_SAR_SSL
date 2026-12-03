@@ -88,7 +88,7 @@ function s2() {
   $("c2").innerHTML = example(`SSL on SARDet-100K, ATRNet-STAR test, brightness rule: random crops score ${pct(e.r)}, crops on objects score <b>${pct(e.a)}</b>. Change = <b>${sg(e.diff)}</b> points.`)
     + `<div class="legend"><span>All numbers are test scores in %</span><span><b>random</b> = crops at random places</span><span><b>on objects</b> = same-size crops on objects</span><span>Faded row = the 3 repeats disagree, or only 2 repeats</span></div><div class="wrap"><div class="grid33">${h}</div></div>`;
   $("a2").innerHTML = `With ${lbl()} labels, crops on objects score higher than random crops in all 3 repeats in <b>${diff[0]} of ${diff[1]}</b> comparisons when SSL and test use different datasets, and in <b>${same[0]} of ${same[1]}</b> on the same dataset.`;
-  $("k2").innerHTML = `<b>Compared:</b> crops on objects against random crops of the same size, so only the position changes. Brightness rule, SARMAE and DINOSAR map are three ways to find objects without labels. Plain DINO uses other crop sizes, so it is only there for reference. <b>Being redone:</b> the new runs at the bottom repeat this with DINO exactly as published.`;
+  $("k2").innerHTML = `<b>Compared:</b> crops on objects against random crops of the same size, so only the position changes. Brightness rule, SARMAE and DINOSAR map are three ways to find objects without labels. Plain DINO uses other crop sizes, so it is only there for reference. <b>Being redone:</b> the clean runs on the All results page repeat this with DINO exactly as published.`;
 }
 
 const LINE3 = ["1pct", "3pct", "10pct"];
@@ -141,18 +141,33 @@ function s5() {
 }
 const CAT = [["object_centre", "object in the middle", "var(--up)", 1], ["object_whole", "whole object, off to the side", "var(--up)", .5], ["object_part", "part of an object", "var(--up)", .25], ["bright_no_object", "bright, but no labeled object", "var(--cond)", .55], ["background", "plain background", "var(--fg3)", .35]];
 const FN = {dino: "Random (plain DINO)", brightness: "Brightness rule", sarmae: "SARMAE", dinosar: "DINOSAR map"};
-const CPN = {2: "Brightness rule", 3: "SARMAE", 4: "DINOSAR map"};
-const CPT = [...TESTS.map(t => ({...t, pre: t.id === "atr" ? "x" : t.id === "sd" ? "c" : "f"})), {id: "det", file: "detection", base: "d_base", name: "SARDet-100K detection", what: "find and label objects", pre: "d"}];
-function s6acc() {
-  let done = 0, total = 0, max = 1, h = `<div class="h">SSL images</div>` + CPT.map(headTest).join("");
-  const data = (t, r) => [2, 3, 4].map(k => ({l: CPN[k], c: cmp(t.file, `${t.pre}_cp_${r}${k}`, `${t.pre}_cp_${r}1`)}));
-  CPT.forEach(t => ["V", "S", "F"].forEach(r => { data(t, r).forEach(q => { if (q.c) max = Math.max(max, Math.abs(q.c.diff)); }); [1, 2, 3, 4].forEach(k => LINE3.forEach(b => { total += 3; done += present(get(t.file, `${t.pre}_cp_${r}${k}`, b)).length; })); }));
-  [["V", PILES[0]], ["S", PILES[1]], ["F", PILES[2]]].forEach(([r, p]) => { h += pile(p); CPT.forEach(t => { const pl = present(get(t.file, `${t.pre}_cp_${r}1`));
-    h += `<div class="panel">${scorePanel(data(t, r), [["No SSL", r1(mean(present(get(t.file, t.base)))).toFixed(1)], ["Plain DINO (random)", pl.length ? r1(mean(pl)).toFixed(1) : "not run yet"]], max, "on objects")}</div>`; }); });
+const CPN = {1: "Random crops", 2: "Brightness rule", 3: "SARMAE", 4: "DINOSAR map"};
+const CPT = [...TESTS.map(t => ({...t, pre: t.id === "atr" ? "x" : t.id === "sd" ? "c" : "f", base: t.id === "atr" ? "x_cp_base" : t.base})), {id: "det", file: "detection", base: "d_base", name: "SARDet-100K detection", what: "find and label objects (mAP)", pre: "d"}];
+const CPR = [["V", PILES[0]], ["S", PILES[1]], ["F", PILES[2]]];
+function chg(c) { return c ? `<td class="ch ${better(c) ? "hi" : worse(c) ? "lo" : "soft"}" data-tip="${c.a.toFixed(1)} against ${c.r.toFixed(1)} (each repeat: ${each(c.d)})${c.n < 3 ? ". Only " + c.n + " repeats so far" : ""}">${sg(c.diff)}</td>` : `<td class="ch soft">–</td>`; }
+function sA() {
+  let done = 0, total = 0, up = 0, n = 0, uo = 0, no = 0, h = `<div class="h">SSL images</div>` + CPT.map(headTest).join("");
+  CPR.forEach(([r, p]) => { h += pile(p); CPT.forEach(t => {
+    const b = present(get(t.file, t.base)), id = k => `${t.pre}_cp_${r}${k}`;
+    const rows = [1, 2, 3, 4].map(k => { const v = present(get(t.file, id(k))), c0 = cmp(t.file, id(k), t.base), c1 = k > 1 ? cmp(t.file, id(k), id(1)) : null;
+      LINE3.forEach(x => { total += 3; done += present(get(t.file, id(k), x)).length; });
+      if (full(c0)) { n++; up += better(c0); } if (full(c1)) { no++; uo += better(c1); }
+      return `<tr><td>${CPN[k]}${v.length && v.length < 3 ? `<small>${v.length} repeats</small>` : ""}</td><td><b>${v.length ? r1(mean(v)).toFixed(1) : "–"}</b></td>${chg(c0)}${k > 1 ? chg(c1) : "<td></td>"}</tr>`; }).join("");
+    const same = p.id === t.id || (t.id === "det" && p.id === "sd");
+    h += `<div class="panel${same ? " same" : ""}"><table class="cmp cp4"><thead><tr><th></th><th>score</th><th>vs no SSL</th><th>vs random</th></tr></thead><tbody><tr><td>No SSL</td><td><b>${b.length ? r1(mean(b)).toFixed(1) : "–"}</b></td><td></td><td></td></tr>${rows}</tbody></table></div>`; }); });
   $("c6b").innerHTML = done ? `<div class="wrap"><div class="grid33 four">${h}</div></div>` : `<p class="none6">No scores yet. These models have not been fine-tuned or tested.</p>`;
+  $("aA").innerHTML = n ? `With ${lbl()} labels, <b>${up} of ${n}</b> SSL models score higher than no SSL in all 3 repeats, and object crops beat random crops in all 3 repeats in <b>${uo} of ${no}</b> cases.` : "";
+  $("kA").innerHTML = done ? `<b>Score</b> = % correct (mAP for detection), average of 3 repeats. <b>vs no SSL</b> = score minus the no-SSL score. <b>vs random</b> = score minus the random-crop score. Blue or orange = all 3 repeats agree. Gray = they disagree, or fewer than 3. Outlined = SSL and test use the same dataset.` : "";
   const runs = Object.values(DATA.crops.ssl).flatMap(x => Object.values(x)), ok = runs.filter(x => x.status === "completed" && x.steps === x.planned).length;
-  const st = (n, t, txt, k) => `<span class="stp ${k}"><b>${n}. ${t}</b>${txt}</span>`;
+  const st = (i, t, txt, k) => `<span class="stp ${k}"><b>${i}. ${t}</b>${txt}</span>`;
   $("newsteps").innerHTML = st(1, "SSL training", `${ok} of 36 models done`, ok >= 36 ? "ok" : "half") + st(2, "Fine-tuning and testing", done ? `${done} of ${total} done` : "not started", done >= total ? "ok" : done ? "half" : "no") + st(3, "Scores", done ? "shown below" : "none yet", done ? "half" : "no");
+}
+function sV() {
+  const v = DATA.crops.verify; if (!v) { $("aV").textContent = "The check has not been run yet."; return; }
+  const C = Object.entries(v.checks), f = C.reduce((a, [, c]) => a + c.fail, 0), p = C.reduce((a, [, c]) => a + c.pass, 0);
+  $("aV").innerHTML = f ? `<b class="dn">${f}</b> checks failed, ${p} passed. Failed ones are listed below.` : `<b>All ${p} checks passed</b> on what has finished so far (${v.ssl_done} of ${v.ssl_total} SSL runs, ${Object.values(v.finetunes).reduce((a, t) => a + t.done, 0)} of ${Object.values(v.finetunes).reduce((a, t) => a + t.total, 0)} fine-tunes).`;
+  const part = k => C.filter(([n]) => n.startsWith(k)).map(([n, c]) => `<li class="${c.fail ? "bad" : ""}"><span>${c.fail ? "✗" : "✓"}</span>${esc(n.slice(k.length + 2))}<small>${c.pass} of ${c.pass + c.fail}</small>${c.fail ? `<em>${c.failed.slice(0, 3).map(esc).join("<br>")}</em>` : ""}</li>`).join("");
+  $("cV").innerHTML = `<div class="duo"><div class="panel"><h3>SSL training</h3><ul class="vl">${part("SSL")}</ul></div><div class="panel"><h3>Fine-tuning and testing</h3><ul class="vl">${part("Test") || "<p>Nothing to check yet.</p>"}</ul></div></div>`;
 }
 function s6() {
   const D = DATA.crops;
@@ -169,11 +184,13 @@ function s6() {
   $("k6").innerHTML = `<span class="legend" style="margin:0 0 6px">${CAT.map(([, l, c, o]) => `<span><i class="lb" style="background:${c};opacity:${o}"></i>${l}</span>`).join("")}</span>Crop sizes, number of crops and training length are the same in all four rows; only the position changes. Training never reads labels; they are used only to measure this chart. Most FAIR-CSAR pictures have no labeled object (12,737 of 19,036), so "bright, but no labeled object" is large there.`;
 }
 
-function draw() { s1(); s2(); s4(); s5(); s6acc(); document.querySelectorAll("main.res section").forEach(bindTips); }
+const NEW = !!document.getElementById("c6b");
+function draw() { if (NEW) sA(); else { s1(); s2(); s4(); s5(); } document.querySelectorAll("main.res section").forEach(bindTips); }
 (async () => {
   await shell("results.html");
   await Promise.all(["classification", "chips", "fair_chips", "detection", "crops"].map(async n => DATA[n] = await load(n)));
   $("labels").innerHTML = LINE3.map(b => `<button data-b="${b}" class="${b === B ? "on" : ""}">${bud(b)} labels</button>`).join("");
   $("labels").onclick = e => { const b = e.target.dataset.b; if (!b) return; B = b; document.querySelectorAll("#labels button").forEach(x => x.classList.toggle("on", x.dataset.b === b)); draw(); };
-  s3(); s6(); draw();
+  if (NEW) { s6(); sV(); } else s3();
+  draw();
 })();

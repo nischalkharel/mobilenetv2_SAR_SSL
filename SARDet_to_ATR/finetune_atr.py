@@ -21,7 +21,8 @@ DINO_DIR = REPO / "Experiments" / "mobileNetv2_DINO"
 sys.path.insert(0, str(DINO_DIR))          # train_supervised imports its neighbours (paths, data, model, engine)
 import train_supervised  # noqa: E402
 
-METHODS = ("dino", "lejepa", "spark", "regiondino_so", "regiondino_so_random", "regiondino_o", "regiondino_o_random",
+METHODS = ("imagenet",      # no SSL, through this same script (the reference of the CropPlacement rows; run names XN_imagenet_...)
+           "dino", "lejepa", "spark", "regiondino_so", "regiondino_so_random", "regiondino_o", "regiondino_o_random",
            # arm I: SSL on the ATRNet pool with the RegionSSL engine (run names XI_<method>_atrssl_...)
            "atr_dino", "atr_regiondino_so", "atr_regiondino_so_random", "atr_regiondino_o", "atr_regiondino_o_random",
            # ViewScale sweep: fixed-size random windows (run names XA_viewscale_e<k>_sardetssl_...)
@@ -38,22 +39,30 @@ METHODS = ("dino", "lejepa", "spark", "regiondino_so", "regiondino_so_random", "
            "fair_lejepa_tiles500", "fair_spark_tiles500",
            "atr_regiondino_o_teacher", "atr_regiondino_o_teacher_random", "atr_regiondino_o_gradient", "atr_regiondino_o_gradient_random",
            # CropPlacement: published DINO, only the crop positions differ (run names XA_cp_S<k>_sardetssl_... / XF_cp_F<k>_fairssl_...)
-           "cp_S1", "cp_S2", "cp_S3", "cp_S4", "cp_F1", "cp_F2", "cp_F3", "cp_F4")
+           "cp_S1", "cp_S2", "cp_S3", "cp_S4", "cp_F1", "cp_F2", "cp_F3", "cp_F4",
+           "cp_V1", "cp_V2", "cp_V3", "cp_V4")      # SSL on the ATRNet-STAR chips (run names XI_cp_V<k>_atrssl_...)
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--method", required=True, choices=METHODS, help="which SARDet SSL method produced the backbone")
-    ap.add_argument("--backbone", required=True, type=Path, help="exported SARDet backbone (backbone_epoch100.pth)")
+    ap.add_argument("--backbone", type=Path, help="exported SSL backbone (backbone_epoch<N>.pth); not for --method imagenet")
     ap.add_argument("--train-csv", help="labeled_set_1pct.csv / labeled_set_10pct.csv (default labeled_set.csv = 3 %%)")
     ap.add_argument("--smoke", action="store_true", help="a few images per class, 2 epochs; pipeline check only")
     ap.add_argument("--device", help='override train.device: "cuda", "cpu" or "auto"')
     args = ap.parse_args()
-    if not args.backbone.exists():
+    if (args.method == "imagenet") != (args.backbone is None):
+        raise SystemExit("give --backbone for every method except imagenet")
+    if args.backbone is not None and not args.backbone.exists():
         raise SystemExit(f"backbone file not found: {args.backbone}")
     cfg = json.loads((HERE / "config_finetune.json").read_text(encoding="utf-8"))
     cfg["run_name"] = cfg["run_name"].replace("METHOD", args.method)
-    cfg["init"] = {"type": "backbone_checkpoint", "backbone_checkpoint": str(args.backbone.resolve())}
+    if args.method == "imagenet":
+        cfg["run_name"] = "XN_imagenet_mobilenetv2"
+        cfg["init"] = {"type": "imagenet", "backbone_checkpoint": None}
+        cfg["cross_dataset"] = {"ssl_dataset": "none", "downstream_dataset": "ATRNet-STAR SOC-40", "arm": "no SSL, same script as every SSL row", "ssl_method": "none"}
+    else:
+        cfg["init"] = {"type": "backbone_checkpoint", "backbone_checkpoint": str(args.backbone.resolve())}
     if args.method.startswith("atr_"):       # arm I: the SSL pool is ATRNet's own (in-domain), run names XI_<method>_atrssl_...
         cfg["run_name"] = cfg["run_name"].replace("XA_atr_", "XI_").replace("_sardetssl_", "_atrssl_")
         cfg["cross_dataset"] = {"ssl_dataset": "ATRNet-STAR SOC-40 train (the split's SSL pool)", "downstream_dataset": "ATRNet-STAR SOC-40",
@@ -62,17 +71,20 @@ def main():
         cfg["run_name"] = cfg["run_name"].replace("XA_fair_", "XF_").replace("_sardetssl_", "_fairssl_")
         cfg["cross_dataset"] = {"ssl_dataset": "FAIR-CSAR-V1.0 SL trainval tiles (FAIR_chips pool fair_tiles, 500 epochs)", "downstream_dataset": "ATRNet-STAR SOC-40",
                                 "arm": "F (SSL on FAIR-CSAR scenes, a second scene archive)", "ssl_method": args.method}
-    elif args.method.startswith("cp_"):      # CropPlacement rows: S = SSL on SARDet-100K, F = SSL on the FAIR-CSAR tiles
+    elif args.method.startswith("cp_"):      # CropPlacement rows: S = SSL on SARDet-100K, F = SSL on the FAIR-CSAR tiles, V = SSL on the ATRNet-STAR chips
         fair = args.method.startswith("cp_F")
         if fair:
             cfg["run_name"] = cfg["run_name"].replace("XA_cp_", "XF_cp_").replace("_sardetssl_", "_fairssl_")
-        cfg["cross_dataset"] = {"ssl_dataset": "FAIR-CSAR-V1.0 SL trainval tiles (500 epochs)" if fair else "SARDet-100K official train scenes (100 epochs)",
+        if args.method.startswith("cp_V"):
+            cfg["run_name"] = cfg["run_name"].replace("XA_cp_", "XI_cp_").replace("_sardetssl_", "_atrssl_")
+        cfg["cross_dataset"] = {"ssl_dataset": ("FAIR-CSAR-V1.0 SL trainval tiles (500 epochs)" if fair else "ATRNet-STAR SOC-40 train (the split's SSL pool, 144 epochs)"
+                                                if args.method.startswith("cp_V") else "SARDet-100K official train scenes (100 epochs)"),
                                 "downstream_dataset": "ATRNet-STAR SOC-40", "arm": "CropPlacement (published DINO, only the crop positions differ)", "ssl_method": args.method}
     elif args.method.startswith("dino_"):    # PoolComposition: plain DINO on a fixed subset of the SARDet pool (run names XA_dino_<subset>_sardetssl_...)
         subset = args.method.removeprefix("dino_")
         cfg["cross_dataset"] = {"ssl_dataset": f"SARDet-100K, {subset} subset only (PoolComposition/data/pool_{subset}.csv, matched steps)",
                                 "downstream_dataset": "ATRNet-STAR SOC-40", "arm": "A (SARDet SSL, pool subset)", "ssl_method": args.method}
-    else:
+    elif args.method != "imagenet":
         cfg["cross_dataset"] = {"ssl_dataset": "SARDet-100K", "downstream_dataset": "ATRNet-STAR SOC-40", "arm": "A (SARDet SSL as run)",
                                 "ssl_method": args.method}
     if args.device:

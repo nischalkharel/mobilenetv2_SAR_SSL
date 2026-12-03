@@ -44,7 +44,8 @@ FOLDERS = {"dino": ("SARDet/DINO_SARDet", "dino_ssl_mobilenetv2"), "lejepa": ("S
            # CropPlacement (2026-12-02): published DINO, only the crop positions differ; S = SARDet-100K (100 epochs), F = FAIR-CSAR tiles (500 epochs)
            **{f"cp_{r}": ("CropPlacement", f"{r}_{m}_ssl_mobilenetv2") for r, m in (
                ("S1", "dino_sardet"), ("S2", "brightness_sardet"), ("S3", "sarmae_sardet"), ("S4", "dinosar_sardet"),
-               ("F1", "dino_fair_tiles"), ("F2", "brightness_fair_tiles"), ("F3", "sarmae_fair_tiles"), ("F4", "dinosar_fair_tiles"))},
+               ("F1", "dino_fair_tiles"), ("F2", "brightness_fair_tiles"), ("F3", "sarmae_fair_tiles"), ("F4", "dinosar_fair_tiles"),
+               ("V1", "dino_atrnet"), ("V2", "brightness_atrnet"), ("V3", "sarmae_atrnet"), ("V4", "dinosar_atrnet"))},   # V = ATRNet-STAR chips (144 epochs)
            # arm I: the same engine on the ATRNet-STAR SSL pool (in-domain); atr_dino = plain DINO of that engine, the paired reference
            "atr_dino": ("RegionSSL/DINO_reference", "dino_suite_atr_ssl_mobilenetv2"),
            "atr_regiondino_so": ("RegionSSL/RegionDINO_scene_object", "regiondino_so_atr_ssl_mobilenetv2"),

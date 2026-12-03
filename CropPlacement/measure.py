@@ -2,6 +2,7 @@
 
     python CropPlacement/measure.py --pool sardet                 # all 94,034 scenes, rows S1-S4 (about 10-15 min, 8 processes)
     python CropPlacement/measure.py --pool sardet --limit 2000    # quick look
+    python CropPlacement/measure.py --pool atrnet                 # split 1 chips, rows V1-V4
     python CropPlacement/measure.py --pool fair_tiles             # on CRC (crc/measure.sbatch): the FAIR-CSAR pictures live there
 Writes CropPlacement/outputs/measure/<pool>[_limitN].json and .md, and example_<pool>_<picture>.png figures.
 
@@ -47,7 +48,8 @@ PLAIN = {"object_centre": "object in the middle", "object_whole": "whole object,
 SENS = (8, 16, 32)
 KINDS = ("global", "local")
 ROWS = {"sardet": ["S1_dino_sardet", "S2_brightness_sardet", "S3_sarmae_sardet", "S4_dinosar_sardet"],
-        "fair_tiles": ["F1_dino_fair_tiles", "F2_brightness_fair_tiles", "F3_sarmae_fair_tiles", "F4_dinosar_fair_tiles"]}
+        "fair_tiles": ["F1_dino_fair_tiles", "F2_brightness_fair_tiles", "F3_sarmae_fair_tiles", "F4_dinosar_fair_tiles"],
+        "atrnet": ["V1_dino_atrnet", "V2_brightness_atrnet", "V3_sarmae_atrnet", "V4_dinosar_atrnet"]}   # split 1 pool (65,387 chips)
 FINDER_PLAIN = {"dino": "plain DINO (random placement)", "brightness": "brightness rule", "sarmae": "SARMAE attention", "dinosar": "DINOSAR map"}
 SEA = {"Shipdataset", "HRSID", "SSDD", "AIR_SARShip"}
 

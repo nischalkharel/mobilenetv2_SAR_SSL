@@ -1,0 +1,63 @@
+{
+  "run_name": "V1_dino_atrnet_ssl_mobilenetv2",
+  "method": "dino_published_placed",
+  "_note": "Row V1 (approved 2026-12-03): published DINO, random crop positions (plain DINO: the baseline and the placement control). Pool: the split's ATRNet-STAR SOC-40 SSL chips (about 65,400 native 128-px chips); 144 epochs x about 1,021 steps = about 147,000 steps (matched to SARDet-100K 146,900 and FAIR-CSAR 148,500). Crops: main_dino.py's RandomResizedCrop recipe (CropPlacement/crop_data.py); dino / optim sections equal to rows S1-S4 and F1-F4. Only 'placement' / 'spots_file' differ between rows of a pool.",
+  "pool": "atrnet",
+  "overrides": {
+    "epochs": 144,
+    "_note": "144 epochs x 1,021 steps = 147,024 optimizer steps, matched to the SARDet-100K pool (146,900)"
+  },
+  "dino_views": {
+    "local_crops_number": 8,
+    "blur_p": [
+      1.0,
+      0.1,
+      0.5
+    ]
+  },
+  "crops": {
+    "placement": "random",
+    "spots_file": null,
+    "global_crops_scale": [
+      0.4,
+      1.0
+    ],
+    "local_crops_scale": [
+      0.05,
+      0.4
+    ],
+    "crop_ratio": [
+      0.75,
+      1.3333333333333333
+    ],
+    "global_crop_size": 224,
+    "local_crop_size": 96,
+    "spot_offset_range": [
+      0.25,
+      0.75
+    ],
+    "_note": "global / local scale, ratio and sizes = main_dino.py defaults; spot_offset_range: where the spot sits inside the crop (25-75 % of its width / height)"
+  },
+  "dino": {
+    "out_dim": 4096,
+    "use_bn_in_head": false,
+    "norm_last_layer": true,
+    "momentum_teacher": 0.9995,
+    "warmup_teacher_temp": 0.04,
+    "teacher_temp": 0.04,
+    "warmup_teacher_temp_epochs": 0,
+    "student_temp": 0.1,
+    "center_momentum": 0.9
+  },
+  "optim": {
+    "optimizer": "adamw",
+    "lr": 0.0005,
+    "min_lr": 1e-06,
+    "warmup_epochs": 10,
+    "weight_decay": 0.04,
+    "weight_decay_end": 0.04,
+    "clip_grad": 3.0,
+    "freeze_last_layer": 1,
+    "use_fp16": true
+  }
+}

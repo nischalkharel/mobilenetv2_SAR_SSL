@@ -311,8 +311,8 @@ def runs():
 # ---- crop-position runs (CropPlacement: same DINO, same crop sizes, only the crop positions differ) -----------
 def crops():
     """What the training crops show (CropPlacement/outputs/measure) and the state of the 24 SSL runs, for results.html."""
-    out = {"pools": {}, "ssl": {}}
-    for pool in ("sardet", "fair_tiles"):
+    out = {"pools": {}, "ssl": {}, "verify": read_json(REPO / "CropPlacement" / "outputs" / "verify" / "report.json")}
+    for pool in ("atrnet", "sardet", "fair_tiles"):
         j = read_json(REPO / "CropPlacement" / "outputs" / "measure" / f"{pool}.json")
         if not j:
             continue

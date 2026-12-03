@@ -1,5 +1,5 @@
 #!/bin/bash
-# One SSL run of rows S1-S4 / F1-F4 (one config, one split), self-resuming across the time limit like FAIR_chips/crc/ssl.sbatch.
+# One SSL run of rows S1-S4 / F1-F4 / V1-V4 (one config, one split), self-resuming across the time limit like FAIR_chips/crc/ssl.sbatch.
 # Normally submitted by CropPlacement/crc/launch.sh. By hand, from the repository root:
 #   cd /ihome/ageorge/nik96/mobilenetv2_SAR_SSL && sbatch --job-name=cp_S2_s1 CropPlacement/crc/ssl.sbatch CropPlacement/configs/S2_brightness_sardet.json 1
 # At its start the job submits a copy of itself (afterany) that resumes an unfinished run or exits at once when the run is
@@ -64,7 +64,12 @@ if [ -n "$SLURM_JOB_ID" ] && [ -z "$NO_CHAIN" ]; then
     fi
 fi
 mkdir -p crc/logs
-if [ "$POOL" = sardet ]; then stage_sardet; else stage_fair; fi
+case "$POOL" in
+    sardet) stage_sardet ;;
+    fair_tiles) stage_fair ;;
+    atrnet) source crc/env.sh; stage_atrnet ;;              # repository env: ATRNET_GROUND_RANGE (the chips)
+    *) echo "ERROR: unknown pool $POOL" >&2; exit 1 ;;
+esac
 if [ -n "$UNFINISHED" ] && [ ! -f "$UNFINISHED/checkpoint.pth" ]; then
     echo "$UNFINISHED has no checkpoint (killed before its first epoch ended); setting it aside and starting fresh"
     mv "$UNFINISHED" "${UNFINISHED}_nockpt"; UNFINISHED=""

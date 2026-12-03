@@ -26,7 +26,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "RegionSSL"))
 sys.path.insert(0, str(HERE.parent / "SARDet"))
 from crop_data import DEFAULTS, PlacedCropDataset, place_on_spot, rrc_params  # noqa: E402
-from pictures import get_pool  # noqa: E402
+from pictures import get_pool, spot_rows  # noqa: E402
 from spots import MAX_SPOTS, SpotStore  # noqa: E402
 
 R = {}
@@ -55,7 +55,7 @@ def describe(d, W, H):
 
 
 def test_port(n=200_000):
-    for W, H in ((256, 256), (800, 800), (500, 323)):
+    for W, H in ((128, 128), (256, 256), (800, 800), (500, 323)):
         for kind in ("global", "local"):
             scale = DEFAULTS[f"{kind}_crops_scale"]
             a, b = describe(draws_port(W, H, scale, n), W, H), describe(draws_torchvision(W, H, scale, n), W, H)
@@ -92,14 +92,14 @@ def test_placement(n=100_000):
     check("placement_does_not_change_sizes", ks < 0.01, {"ks_crop_area": ks})
 
 
-def test_dataset():
-    pool = get_pool("sardet")
+def test_dataset(pool_name="sardet"):
+    pool = get_pool(pool_name)
     rows = pool.rows()[:6]
     plan = [("global", 1, 1.0), ("global", 1, 0.1), ("local", 8, 0.5)]
-    store_path = HERE / "outputs" / "spots" / "brightness_sardet.npz"
+    store_path = HERE / "outputs" / "spots" / f"brightness_{pool_name}.npz"
     for placement, store in (("random", None), ("spots", SpotStore(store_path) if store_path.exists() else None)):
         if placement == "spots" and store is None:
-            check("dataset_spots", False, {"missing": str(store_path)})
+            check(f"dataset_spots_{pool_name}", False, {"missing": str(store_path)})
             continue
         ds = PlacedCropDataset(rows, pool, plan, {"placement": placement, "spots_file": None}, store, seed=0)
         (v1, o1, m1), _ = ds[3]
@@ -110,13 +110,13 @@ def test_dataset():
         shapes = [tuple(v.shape) for v in v1]
         ok = (shapes == [(1, 224, 224)] * 2 + [(1, 96, 96)] * 8 and all(v.dtype == torch.uint8 for v in v1) and o1 == []
               and all(torch.equal(a, b) for a, b in zip(v1, v2)) and not all(torch.equal(a, b) for a, b in zip(v1, v3)))
-        check(f"dataset_{placement}", ok, {"shapes": shapes[:3] + ["..."], "same_twice": True, "epoch_changes_crops": True,
+        check(f"dataset_{placement}" + ("" if pool_name == "sardet" else f"_{pool_name}"), ok, {"shapes": shapes[:3] + ["..."], "same_twice": True, "epoch_changes_crops": True,
                                            "meta": m1.tolist(), "crops_on_spots": sum(c[5] >= 0 for c in c1)})
 
 
 def test_spot_files():
-    for pool_name in ("sardet",):
-        names = [r["file_name"] for r in get_pool(pool_name).rows()]
+    for pool_name in ("sardet", "atrnet"):
+        names = [r["file_name"] for r in spot_rows(get_pool(pool_name))]
         for f in sorted((HERE / "outputs" / "spots").glob(f"*_{pool_name}.npz")):
             st = SpotStore(f)
             cov = st.coverage(names)
@@ -129,6 +129,7 @@ if __name__ == "__main__":
     test_port()
     test_placement()
     test_dataset()
+    test_dataset("atrnet")
     test_spot_files()
     out = HERE / "outputs" / "tests_report.json"
     out.parent.mkdir(parents=True, exist_ok=True)

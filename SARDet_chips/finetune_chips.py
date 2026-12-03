@@ -46,7 +46,7 @@ METHODS = ["imagenet", "dino", "lejepa", "spark", "regiondino_so", "regiondino_s
            "fair_lejepa_tiles500", "fair_spark_tiles500",
            "atr_a_dino", "atr_a_lejepa", "atr_a_spark", "atr_dino", "atr_regiondino_o", "atr_regiondino_o_random",
            "atr_regiondino_o_teacher", "atr_regiondino_o_teacher_random", "atr_regiondino_o_gradient", "atr_regiondino_o_gradient_random",
-           *(f"cp_{p}{k}" for p in "SF" for k in "1234")]   # FAIR_chips 500-epoch backbones: SSL on FAIR-CSAR tiles, tested on SARDet chips (cross-dataset; added 2026-11-25)
+           *(f"cp_{p}{k}" for p in "SFV" for k in "1234")]   # FAIR_chips 500-epoch backbones: SSL on FAIR-CSAR tiles, tested on SARDet chips (cross-dataset; added 2026-11-25)
 SMOKE_PER_CLASS, SMOKE_EPOCHS = 12, 2
 
 

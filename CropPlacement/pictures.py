@@ -1,7 +1,7 @@
 """Pool pictures at their ORIGINAL size (published DINO crops the picture itself; no 512-px resizing step).
 
 SARDet-100K: the source JPG/PNG as stored (224 to 1000 px). FAIR-CSAR tiles: the native 512-px tile at 1 m (the pool's
-load() already returns it unscaled). Annotation boxes are converted to the same original pixels; they are read only by
+load() already returns it unscaled). ATRNet-STAR: the native 128-px chip (the pool's load() enlarges it to 224; not used here). Annotation boxes are converted to the same original pixels; they are read only by
 the measurement script, never by training.
 """
 import sys
@@ -19,9 +19,15 @@ from rssl import pools  # noqa: E402
 
 
 def get_pool(name):
-    if name not in ("sardet", "fair_tiles"):
-        raise ValueError(f"pool must be sardet or fair_tiles, got {name!r}")
+    if name not in ("sardet", "fair_tiles", "atrnet"):
+        raise ValueError(f"pool must be sardet, fair_tiles or atrnet, got {name!r}")
     return pools.get(name)
+
+
+def spot_rows(pool):
+    """Pictures a spot file must cover. ATRNet-STAR: the union of the three splits' SSL pools (one file serves every split;
+    SARDet-100K and FAIR-CSAR use the same pictures in every split)."""
+    return pool.all_rows() if pool.name == "atrnet" else pool.rows()
 
 
 def frame_scale(pool, row) -> float:
@@ -29,6 +35,8 @@ def frame_scale(pool, row) -> float:
     if pool.name == "sardet":
         w, h = int(row["width"]), int(row["height"])
         return min(512 / min(w, h), 512 / max(w, h))
+    if pool.name == "atrnet":
+        return pool.region_scale                 # gt_boxes() reports the chip box on the 224-px working frame
     return 1.0
 
 
@@ -37,6 +45,8 @@ def load_original(pool, row) -> Image.Image:
         from shared import paths
         with Image.open(paths.image_path(row["official_split"], row["file_name"])) as im:
             return im.convert("L")
+    if pool.name == "atrnet":
+        return pool.load_for_proposal(row).convert("L")        # the native 128-px chip
     return pool.load(row)
 
 

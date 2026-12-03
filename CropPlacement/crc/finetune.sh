@@ -1,9 +1,9 @@
 #!/bin/bash
-# Fine-tune the 24 CropPlacement backbones (8 rows x 3 splits) with 1, 3 and 10 % labels. Run on a CRC login node:
+# Fine-tune the 36 CropPlacement backbones (12 rows x 3 splits; V = SSL on the ATRNet-STAR chips) with 1, 3 and 10 % labels. Run on a CRC login node:
 #   cd /ihome/ageorge/nik96/mobilenetv2_SAR_SSL && DRY=1 bash CropPlacement/crc/finetune.sh      # show what would be submitted
-#   cd /ihome/ageorge/nik96/mobilenetv2_SAR_SSL && bash CropPlacement/crc/finetune.sh            # 72 classification jobs
-#   cd /ihome/ageorge/nik96/mobilenetv2_SAR_SSL && bash CropPlacement/crc/finetune.sh detection  # 24 SARDet-100K detection jobs
-# classification: every backbone x 3 tests (ATRNet-STAR, SARDet-100K chips, FAIR-CSAR chips); each job runs all 3 label amounts
+#   cd /ihome/ageorge/nik96/mobilenetv2_SAR_SSL && bash CropPlacement/crc/finetune.sh            # up to 108 classification jobs
+#   cd /ihome/ageorge/nik96/mobilenetv2_SAR_SSL && bash CropPlacement/crc/finetune.sh detection  # up to 36 SARDet-100K detection jobs
+# classification: 3 no-SSL jobs (ATRNet-STAR, same script) + every backbone x 3 tests (ATRNet-STAR, SARDet-100K chips, FAIR-CSAR chips); each job runs all 3 label amounts
 # and scores them with the same scripts and settings as every earlier fine-tune. Safe to run again: anything already scored,
 # queued or running is skipped, a backbone that is not finished is reported, and /ihome must have 10 GB free (detection: 20 GB).
 # Cancel one job: scancel -M gpu --name=cpx_S1_s1
@@ -24,9 +24,17 @@ sub() {   # sub <folder to submit from> <job name> <sbatch arguments...>
     SUBMITTED=$((SUBMITTED + 1))
     if [ -n "$DRY" ]; then echo "  would submit: $name: $*"; else (cd "$dir" && mkdir -p crc/logs && sbatch --job-name="$name" "$@"); fi
 }
-for row in S1_dino_sardet S2_brightness_sardet S3_sarmae_sardet S4_dinosar_sardet F1_dino_fair_tiles F2_brightness_fair_tiles F3_sarmae_fair_tiles F4_dinosar_fair_tiles; do
+if [ "$WHAT" = classification ]; then     # no SSL on ATRNet-STAR through the same script as every SSL row (the two chip tests already have it)
+    for s in 1 2 3; do
+        TAG=""; [ "$s" = 1 ] || TAG="_split$s"
+        O=SARDet_to_ATR/outputs/finetune; STEM=XN_imagenet_mobilenetv2
+        n=$(( $(n_done "$O/*_${STEM}${TAG}_seed0" eval_test/metrics.json) + $(n_done "$O/*_${STEM}_labeled_set_1pct${TAG}_seed0" eval_test/metrics.json) + $(n_done "$O/*_${STEM}_labeled_set_10pct${TAG}_seed0" eval_test/metrics.json) ))
+        if [ "$n" -ge 3 ]; then DONE=$((DONE + 1)); else sub . "cpx_none_s$s" SARDet_to_ATR/crc.sbatch imagenet "$s"; fi
+    done
+fi
+for row in S1_dino_sardet S2_brightness_sardet S3_sarmae_sardet S4_dinosar_sardet F1_dino_fair_tiles F2_brightness_fair_tiles F3_sarmae_fair_tiles F4_dinosar_fair_tiles V1_dino_atrnet V2_brightness_atrnet V3_sarmae_atrnet V4_dinosar_atrnet; do
     r=${row%%_*}; m=cp_$r
-    case "$r" in S*) STEM="XA_${m}_sardetssl_mobilenetv2" ;; *) STEM="XF_${m}_fairssl_mobilenetv2" ;; esac
+    case "$r" in S*) STEM="XA_${m}_sardetssl_mobilenetv2" ;; V*) STEM="XI_${m}_atrssl_mobilenetv2" ;; *) STEM="XF_${m}_fairssl_mobilenetv2" ;; esac
     for s in 1 2 3; do
         if ! python SARDet_to_ATR/find_backbone.py "$m" "$s" >/dev/null 2>&1; then
             echo "NOT READY: $r split $s has no finished backbone"; MISSING=$((MISSING + 1)); continue

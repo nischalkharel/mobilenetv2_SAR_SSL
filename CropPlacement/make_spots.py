@@ -22,7 +22,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 sys.path.insert(0, str(HERE))
 import spots as S  # noqa: E402
-from pictures import get_pool, load_original  # noqa: E402
+from pictures import get_pool, load_original, spot_rows  # noqa: E402
 
 SPOTS_DIR = Path(os.environ.get("CROPPLACEMENT_SPOTS_DIR", HERE / "outputs" / "spots"))
 FINDERS = ("brightness", "dinosar", "sarmae")
@@ -82,7 +82,7 @@ G = {}
 
 def init(finder, pool_name):
     G["pool"] = get_pool(pool_name)
-    G["rows"] = G["pool"].rows()
+    G["rows"] = spot_rows(G["pool"])
     G["map"] = brightness_map if finder == "brightness" else dinosar_map
 
 
@@ -96,14 +96,14 @@ def work(i):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--finder", required=True, choices=FINDERS)
-    ap.add_argument("--pool", required=True, choices=["sardet", "fair_tiles"])
+    ap.add_argument("--pool", required=True, choices=["sardet", "fair_tiles", "atrnet"])
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--workers", type=int, default=16)
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--save-every", type=int, default=1000, help="sarmae only: save progress every N pictures; a rerun continues from there")
     a = ap.parse_args()
     pool = get_pool(a.pool)
-    rows = pool.rows()
+    rows = spot_rows(pool)
     idx = list(range(a.limit or len(rows)))
     out_path = spot_path(a.finder, a.pool, a.limit)
     t0 = time.time()

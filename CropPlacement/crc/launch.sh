@@ -1,8 +1,8 @@
 #!/bin/bash
-# Launch the approved rows S1-S4 / F1-F4 (3 splits each = 24 SSL chains) on CRC with ONE command, on a login node:
+# Launch the approved rows S1-S4 / F1-F4 / V1-V4 (3 splits each = 36 SSL chains; V = ATRNet-STAR, added 2026-12-03) on CRC with ONE command, on a login node:
 #   cd /ihome/ageorge/nik96/mobilenetv2_SAR_SSL && DRY=1 bash CropPlacement/crc/launch.sh     # show what would be submitted
 #   cd /ihome/ageorge/nik96/mobilenetv2_SAR_SSL && bash CropPlacement/crc/launch.sh           # submit everything
-# What it does: checks /ihome has at least 15 GB free (24 runs need about 10 GB at most); submits the FAIR-CSAR spot job
+# What it does: checks /ihome has at least 15 GB free (24 runs needed about 10 GB at most); submits the FAIR-CSAR spot job
 # (spot files + measurement; the FAIR pictures live on CRC only) unless its files already exist; submits every row whose
 # spot file is there (S1-S4, F1); and submits F2-F4 with --dependency=afterok on the spot job, so they start by themselves
 # once the spot files exist. Every spot file is checked against the sha256 in its summary (here, or in the job itself for
@@ -10,8 +10,9 @@
 # queued or running are skipped. If the spot job fails, F2-F4 stay pending with "DependencyNeverSatisfied": cancel them with
 #   scancel -M gpu --name=cp_F2_s1   (and so on), fix the cause, run this script again.
 set -eo pipefail
-cd "$(dirname "$0")/../.."
+cd "$(dirname "$0")/../.."; ROOT=$(pwd)
 source CropPlacement/crc/env.sh >/dev/null 2>&1 || true
+cd "$ROOT"                                                # env.sh can leave us in SARDet/ when one of its checks fails
 queued() { squeue -M gpu -h -u "$USER" -o '%j' 2>/dev/null | grep -qxF "$1"; }
 sub() { if [ -n "$DRY" ]; then echo "  would submit: sbatch $*"; else sbatch "$@"; fi; }
 
@@ -34,7 +35,9 @@ else
 fi
 for cfg in CropPlacement/configs/S1_dino_sardet.json CropPlacement/configs/S2_brightness_sardet.json CropPlacement/configs/S3_sarmae_sardet.json \
            CropPlacement/configs/S4_dinosar_sardet.json CropPlacement/configs/F1_dino_fair_tiles.json CropPlacement/configs/F2_brightness_fair_tiles.json \
-           CropPlacement/configs/F3_sarmae_fair_tiles.json CropPlacement/configs/F4_dinosar_fair_tiles.json; do
+           CropPlacement/configs/F3_sarmae_fair_tiles.json CropPlacement/configs/F4_dinosar_fair_tiles.json \
+           CropPlacement/configs/V1_dino_atrnet.json CropPlacement/configs/V2_brightness_atrnet.json CropPlacement/configs/V3_sarmae_atrnet.json \
+           CropPlacement/configs/V4_dinosar_atrnet.json; do
     row=$(basename "$cfg" .json | cut -d_ -f1)
     state=$(python - "$cfg" <<'EOF'
 import hashlib, json, sys

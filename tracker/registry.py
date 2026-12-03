@@ -248,8 +248,11 @@ FAMILIES = [("base", "no SSL"), ("dino", "DINO"), ("lejepa", "LeJEPA"), ("spark"
 
 # ---- CropPlacement (2026-12-02): published DINO, unchanged; only the positions of its crops differ. Same eight rows on every test. ----
 _CP_PLACE = {1: "published DINO, random crops", 2: "published DINO, brightness-rule crops", 3: "published DINO, SARMAE crops", 4: "published DINO, DINOSAR-map crops"}
-_CP_POOL = {"S": ("sardet", "SARDet", "XA", "SARDet-100K scenes"), "F": ("fair_tiles", "FAIR-CSAR", "XF", "FAIR-CSAR 1 m tiles, 500 epochs")}
+_CP_POOL = {"S": ("sardet", "SARDet", "XA", "SARDet-100K scenes"), "F": ("fair_tiles", "FAIR-CSAR", "XF", "FAIR-CSAR 1 m tiles, 500 epochs"),
+            "V": ("atr", "ATRNet", "XI", "ATRNet-STAR chips, 144 epochs")}
 _CP_CLASS_LABEL = {1: "random places", 2: "brightness-rule spots", 3: "SARMAE spots", 4: "DINOSAR-map spots"}   # = SARDet_to_ATR/compare.py CP_PLACE
+CLASSIFICATION["CP ImageNet (no SSL), same script"] = dict(id="x_cp_base", label="No SSL, same script", family="base", ssl="none", ref=None,
+    note="ImageNet weights fine-tuned by SARDet_to_ATR/finetune_atr.py, the script every SSL row uses (2026-12-03); the older no-SSL row came from Experiments/Baseline/train.py.")
 for _r, (_ssl, _d, _, _long) in _CP_POOL.items():
     for _k, _l in _CP_PLACE.items():
         _f = dict(label=_l, family="dino" if _k == 1 else "region", ssl=_ssl,

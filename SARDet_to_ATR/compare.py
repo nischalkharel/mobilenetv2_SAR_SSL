@@ -83,6 +83,8 @@ def row_key(folder: Path):
               # CropPlacement: published DINO, only the crop positions differ
               **{f"XA_cp_S{k}_sardetssl_mobilenetv2": f"CP published DINO on SARDet, crops at {p}" for k, p in CP_PLACE.items()},
               **{f"XF_cp_F{k}_fairssl_mobilenetv2": f"CP published DINO on FAIR-CSAR, crops at {p}" for k, p in CP_PLACE.items()},
+              **{f"XI_cp_V{k}_atrssl_mobilenetv2": f"CP published DINO on ATRNet, crops at {p}" for k, p in CP_PLACE.items()},
+              "XN_imagenet_mobilenetv2": "CP ImageNet (no SSL), same script",
               "XC_dino_mixed_mobilenetv2": "XC DINO on mixed pool", "XC_lejepa_mixed_mobilenetv2": "XC LeJEPA on mixed pool",
               "XC_spark_mixed_mobilenetv2": "XC SparK on mixed pool"}.get(name)
     if method is None:
@@ -138,7 +140,7 @@ def main():
               "Reference = the same method's ATRNet-SSL row (A1/A2/A3) for DINO/LeJEPA/SparK; = XA DINO on SARDet for the XA RegionDINO rows and the SARDet-subset DINO rows; "
               "= A1 for XI DINO (suite recipe) and = XI DINO for the XI RegionDINO rows (same engine, same pool, only the object views differ).", "",
               "| method | budget | vs reference (s1 / s2 / s3) | mean | vs A0 (s1 / s2 / s3) | mean |", "|---|---|---|---|---|---|"]
-    pairs = {**{f"CP published DINO on {d}, crops at {CP_PLACE[k]}": f"CP published DINO on {d}, crops at {CP_PLACE[1]}" for d in ("SARDet", "FAIR-CSAR") for k in (2, 3, 4)},
+    pairs = {**{f"CP published DINO on {d}, crops at {CP_PLACE[k]}": f"CP published DINO on {d}, crops at {CP_PLACE[1]}" for d in ("SARDet", "FAIR-CSAR", "ATRNet") for k in (2, 3, 4)},
              "XA DINO on SARDet": "A1 DINO on ATRNet", "XA LeJEPA on SARDet": "A2 LeJEPA on ATRNet", "XA SparK on SARDet": "A3 SparK on ATRNet",
              "XA RegionDINO scene+object on SARDet": "XA DINO on SARDet", "XA RegionDINO scene+object, random windows (control)": "XA DINO on SARDet",
              "XA RegionDINO object-only on SARDet": "XA DINO on SARDet", "XA RegionDINO object-only, random windows (control)": "XA DINO on SARDet",
