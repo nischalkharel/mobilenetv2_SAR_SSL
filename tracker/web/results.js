@@ -88,7 +88,7 @@ function s2() {
   $("c2").innerHTML = example(`SSL on SARDet-100K, ATRNet-STAR test, brightness rule: random crops score ${pct(e.r)}, crops on objects score <b>${pct(e.a)}</b>. Change = <b>${sg(e.diff)}</b> points.`)
     + `<div class="legend"><span>All numbers are test scores in %</span><span><b>random</b> = crops at random places</span><span><b>on objects</b> = same-size crops on objects</span><span>Faded row = the 3 repeats disagree, or only 2 repeats</span></div><div class="wrap"><div class="grid33">${h}</div></div>`;
   $("a2").innerHTML = `With ${lbl()} labels, crops on objects score higher than random crops in all 3 repeats in <b>${diff[0]} of ${diff[1]}</b> comparisons when SSL and test use different datasets, and in <b>${same[0]} of ${same[1]}</b> on the same dataset.`;
-  $("k2").innerHTML = `<b>Compared:</b> crops on objects against random crops of the same size, so only the position changes. Brightness rule, SARMAE and DINOSAR map are three ways to find objects without labels. Plain DINO uses other crop sizes, so it is only there for reference. <b>Being redone:</b> section 6 repeats this with DINO exactly as published.`;
+  $("k2").innerHTML = `<b>Compared:</b> crops on objects against random crops of the same size, so only the position changes. Brightness rule, SARMAE and DINOSAR map are three ways to find objects without labels. Plain DINO uses other crop sizes, so it is only there for reference. <b>Being redone:</b> the new runs at the bottom repeat this with DINO exactly as published.`;
 }
 
 const LINE3 = ["1pct", "3pct", "10pct"];
@@ -146,16 +146,18 @@ const CPT = [...TESTS.map(t => ({...t, pre: t.id === "atr" ? "x" : t.id === "sd"
 function s6acc() {
   let done = 0, total = 0, max = 1, h = `<div class="h">SSL images</div>` + CPT.map(headTest).join("");
   const data = (t, r) => [2, 3, 4].map(k => ({l: CPN[k], c: cmp(t.file, `${t.pre}_cp_${r}${k}`, `${t.pre}_cp_${r}1`)}));
-  CPT.forEach(t => ["S", "F"].forEach(r => { data(t, r).forEach(q => { if (q.c) max = Math.max(max, Math.abs(q.c.diff)); }); [1, 2, 3, 4].forEach(k => LINE3.forEach(b => { total += 3; done += present(get(t.file, `${t.pre}_cp_${r}${k}`, b)).length; })); }));
-  [["S", PILES[1]], ["F", PILES[2]]].forEach(([r, p]) => { h += pile(p); CPT.forEach(t => { const pl = present(get(t.file, `${t.pre}_cp_${r}1`));
+  CPT.forEach(t => ["V", "S", "F"].forEach(r => { data(t, r).forEach(q => { if (q.c) max = Math.max(max, Math.abs(q.c.diff)); }); [1, 2, 3, 4].forEach(k => LINE3.forEach(b => { total += 3; done += present(get(t.file, `${t.pre}_cp_${r}${k}`, b)).length; })); }));
+  [["V", PILES[0]], ["S", PILES[1]], ["F", PILES[2]]].forEach(([r, p]) => { h += pile(p); CPT.forEach(t => { const pl = present(get(t.file, `${t.pre}_cp_${r}1`));
     h += `<div class="panel">${scorePanel(data(t, r), [["No SSL", r1(mean(present(get(t.file, t.base)))).toFixed(1)], ["Plain DINO (random)", pl.length ? r1(mean(pl)).toFixed(1) : "not run yet"]], max, "on objects")}</div>`; }); });
-  $("c6b").innerHTML = `<div class="wrap"><div class="grid33 four">${h}</div></div>`;
-  $("b6").textContent = done ? `${done} of ${total} fine-tunes done` : "SSL training done, fine-tuning not started";
+  $("c6b").innerHTML = done ? `<div class="wrap"><div class="grid33 four">${h}</div></div>` : `<p class="none6">No scores yet. These models have not been fine-tuned or tested.</p>`;
+  const runs = Object.values(DATA.crops.ssl).flatMap(x => Object.values(x)), ok = runs.filter(x => x.status === "completed" && x.steps === x.planned).length;
+  const st = (n, t, txt, k) => `<span class="stp ${k}"><b>${n}. ${t}</b>${txt}</span>`;
+  $("newsteps").innerHTML = st(1, "SSL training", `${ok} of 36 models done`, ok >= 36 ? "ok" : "half") + st(2, "Fine-tuning and testing", done ? `${done} of ${total} done` : "not started", done >= total ? "ok" : done ? "half" : "no") + st(3, "Scores", done ? "shown below" : "none yet", done ? "half" : "no");
 }
 function s6() {
   const D = DATA.crops;
   let h = "";
-  [["sardet", "SARDet-100K"], ["fair_tiles", "FAIR-CSAR"]].forEach(([k, name]) => {
+  [["atrnet", "ATRNet-STAR"], ["sardet", "SARDet-100K"], ["fair_tiles", "FAIR-CSAR"]].forEach(([k, name]) => {
     const p = D.pools[k]; if (!p) return; const W = 460, L = 128, w = W - L - 6; let g = "";
     p.rows.forEach((r, i) => { const y = 6 + i * 40; let x = L; g += `<text x="${L - 8}" y="${y + 19}" font-size="12" text-anchor="end" fill="var(--fg)">${FN[r.finder]}</text>`;
       CAT.forEach(([id, l, c, o]) => { const v = r.local[id] * 100, ww = v / 100 * w; g += `<g data-tip="${FN[r.finder]}: ${fx(v)} % ${l}"><rect x="${x + 1}" y="${y}" width="${Math.max(0, ww - 2)}" height="28" rx="3" fill="${c}" opacity="${o}"/>${ww > 15 ? `<text x="${x + ww / 2}" y="${y + 18.5}" font-size="11.5" font-weight="600" text-anchor="middle" fill="var(--fg)">${v.toFixed(0)}</text>` : ""}</g>`; x += ww; }); });
