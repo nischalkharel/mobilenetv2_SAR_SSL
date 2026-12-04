@@ -139,7 +139,10 @@ function s5() {
     + P("Which SARDet-100K scenes?", "SSL with plain DINO on part of the dataset", part, "Same training steps for every row. Image counts differ, so compare the three half-size rows with each other.")
     + P("Use recording conditions?", "SSL on ATRNet-STAR, DINO centered per condition", cond, "Uses extra information (viewing angle and others), not class labels. *One repeat only, compared with no SSL in that same repeat.");
 }
-const CAT = [["object_centre", "object in the middle", "var(--up)", 1], ["object_whole", "whole object, off to the side", "var(--up)", .5], ["object_part", "part of an object", "var(--up)", .25], ["bright_no_object", "bright, but no labeled object", "var(--cond)", .55], ["background", "plain background", "var(--fg3)", .35]];
+// four groups, checked in this order: crop center inside an object's box; at least half of an object's box inside;
+// less than half of an object's box inside; no object at all (bright and plain background together)
+const CAT = [["object_centre", "object in the center", "var(--up)", 1], ["object_whole", "at least half an object", "var(--up)", .55], ["object_part", "less than half an object", "var(--up)", .25], ["no_object", "no object", "var(--fg3)", .35]];
+const share = (r, id) => id === "no_object" ? r.local.bright_no_object + r.local.background : r.local[id];
 const FN = {dino: "Random (plain DINO)", brightness: "Brightness rule", sarmae: "SARMAE", dinosar: "DINOSAR map"};
 const CPN = {1: "Random crops", 2: "Brightness rule", 3: "SARMAE", 4: "DINOSAR map"};
 const CPT = [...TESTS.map(t => ({...t, pre: t.id === "atr" ? "x" : t.id === "sd" ? "c" : "f", base: t.id === "atr" ? "x_cp_base" : t.base})), {id: "det", file: "detection", base: "d_base", name: "SARDet-100K detection", what: "find and label objects (mAP)", pre: "d"}];
@@ -201,13 +204,13 @@ function s6() {
   [["atrnet", "ATRNet-STAR"], ["sardet", "SARDet-100K"], ["fair_tiles", "FAIR-CSAR"]].forEach(([k, name]) => {
     const p = D.pools[k]; if (!p) return; const W = 460, L = 128, w = W - L - 6; let g = "";
     p.rows.forEach((r, i) => { const y = 6 + i * 40; let x = L; g += `<text x="${L - 8}" y="${y + 19}" font-size="12" text-anchor="end" fill="var(--fg)">${FN[r.finder]}</text>`;
-      CAT.forEach(([id, l, c, o]) => { const v = r.local[id] * 100, ww = v / 100 * w; g += `<g data-tip="${FN[r.finder]}: ${fx(v)} % ${l}"><rect x="${x + 1}" y="${y}" width="${Math.max(0, ww - 2)}" height="28" rx="3" fill="${c}" opacity="${o}"/>${ww > 15 ? `<text x="${x + ww / 2}" y="${y + 18.5}" font-size="11.5" font-weight="600" text-anchor="middle" fill="var(--fg)">${v.toFixed(0)}</text>` : ""}</g>`; x += ww; }); });
+      CAT.forEach(([id, l, c, o]) => { const v = share(r, id) * 100, ww = v / 100 * w; g += `<g data-tip="${FN[r.finder]}: ${fx(v)} % ${l}"><rect x="${x + 1}" y="${y}" width="${Math.max(0, ww - 2)}" height="28" rx="3" fill="${c}" opacity="${o}"/>${ww > 15 ? `<text x="${x + ww / 2}" y="${y + 18.5}" font-size="11.5" font-weight="600" text-anchor="middle" fill="var(--fg)">${v.toFixed(0)}</text>` : ""}</g>`; x += ww; }); });
     h += `<div class="panel"><h3>${name}<small>${p.pictures.toLocaleString("en-US")} pictures, share of small crops (%)</small></h3><svg viewBox="0 0 ${W} 166" role="img">${g}</svg></div>`;
   });
   $("c6").innerHTML = h;
-  const S = f => D.pools.sardet.rows.find(r => r.finder === f).local, pc = v => (100 * v).toFixed(0) + " %";
-  $("a6").innerHTML = `On SARDet-100K, the brightness rule cuts plain-background crops from ${pc(S("dino").background)} to <b>${pc(S("brightness").background)}</b>, and crops centered on an object go from ${pc(S("dino").object_centre)} to <b>${pc(S("brightness").object_centre)}</b>.`;
-  $("k6").innerHTML = `<span class="legend" style="margin:0 0 6px">${CAT.map(([, l, c, o]) => `<span><i class="lb" style="background:${c};opacity:${o}"></i>${l}</span>`).join("")}</span>Crop sizes, number of crops and training length are the same in all four rows; only the position changes. Training never reads labels; they are used only to measure this chart. Most FAIR-CSAR pictures have no labeled object (12,737 of 19,036), so "bright, but no labeled object" is large there.`;
+  const pc = v => (100 * v).toFixed(0) + " %", row = (k, f) => D.pools[k].rows.find(x => x.finder === f), none = (k, f) => pc(share(row(k, f), "no_object"));
+  $("a6").innerHTML = `Small crops with <b>no object</b>, random vs brightness rule: SARDet-100K ${none("sardet", "dino")} vs <b>${none("sardet", "brightness")}</b>, ATRNet-STAR ${none("atrnet", "dino")} vs <b>${none("atrnet", "brightness")}</b>, FAIR-CSAR ${none("fair_tiles", "dino")} vs <b>${none("fair_tiles", "brightness")}</b>.`;
+  $("k6").innerHTML = `<span class="legend" style="margin:0 0 6px">${CAT.map(([, l, c, o]) => `<span><i class="lb" style="background:${c};opacity:${o}"></i>${l}</span>`).join("")}</span>Crop sizes, number of crops and training length are the same in all four rows; only the position changes. Each crop gets the first group that fits: its center is inside an object's labeled box; else at least half of a box is inside it; else a smaller piece; else no object. Small crops only (8 of the 10 per picture). Training never reads labels; they are used only to measure this chart. <b>FAIR-CSAR caution:</b> 12,737 of its 19,036 pictures have no labeled object, because only some object types are labeled, so its "no object" share is too high.`;
 }
 
 const NEW = !!document.getElementById("c6b");
