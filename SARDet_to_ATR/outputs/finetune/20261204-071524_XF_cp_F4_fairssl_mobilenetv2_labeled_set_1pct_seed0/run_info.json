@@ -1,0 +1,210 @@
+{
+  "status": "completed",
+  "started": "2026-12-04T07:15:24",
+  "environment": {
+    "python": "3.13.16",
+    "torch": "2.10.0+cu128",
+    "torchvision": "0.25.0+cu128",
+    "platform": "Linux-5.14.0-503.22.1.el9_5.x86_64-x86_64-with-glibc2.34",
+    "device": "cuda",
+    "cpu_threads": 1,
+    "gpu": "NVIDIA A100-PCIE-40GB"
+  },
+  "git": {
+    "commit": "22d2218dd17691b05526bd6a3dadd96b9ebc3fa2",
+    "uncommitted_changes": true
+  },
+  "model_selection": "epoch with highest validation accuracy (earliest on ties)",
+  "initialization": {
+    "type": "backbone_checkpoint",
+    "file": "/ihome/ageorge/nik96/mobilenetv2_SAR_SSL/CropPlacement/outputs/ssl/20261203-054143_F4_dinosar_fair_tiles_ssl_mobilenetv2_split1_seed0/backbone_epoch500.pth",
+    "sha256": "6cfaa88e2cf7ad4ebcbe41a752ea8aa1d861a5173ad626d956ae692c12bdb4a6",
+    "ssl_record": {
+      "ssl_method": "dino_published_placed",
+      "ssl_run_dir": "/ihome/ageorge/nik96/mobilenetv2_SAR_SSL/CropPlacement/outputs/ssl/20261203-054143_F4_dinosar_fair_tiles_ssl_mobilenetv2_split1_seed0",
+      "ssl_epoch": 500,
+      "ssl_epochs_planned": 500,
+      "ssl_seed": 0,
+      "split": 1,
+      "ssl_config": {
+        "run_name": "F4_dinosar_fair_tiles_ssl_mobilenetv2",
+        "method": "dino_published_placed",
+        "common": {
+          "epochs": 500,
+          "batch_size": 64,
+          "seed_rule": "split - 1",
+          "num_workers": 8,
+          "export_rule": "final epoch, no selection",
+          "seed": 0
+        },
+        "views": {
+          "resize_rule": "detector_512",
+          "global_size": 224,
+          "local_size": 96,
+          "zoom_range": [
+            0.75,
+            1.33
+          ],
+          "hflip_p": 0.5,
+          "brightness": 0.4,
+          "contrast": 0.4,
+          "color_jitter_p": 0.8,
+          "blur_sigma": [
+            0.1,
+            2.0
+          ],
+          "solarization_p": 0.0
+        },
+        "_overrides": {
+          "epochs": 500
+        },
+        "pool": "fair_tiles",
+        "dino_views": {
+          "local_crops_number": 8,
+          "blur_p": [
+            1.0,
+            0.1,
+            0.5
+          ]
+        },
+        "crops": {
+          "placement": "spots",
+          "spots_file": "dinosar_fair_tiles.npz",
+          "global_crops_scale": [
+            0.4,
+            1.0
+          ],
+          "local_crops_scale": [
+            0.05,
+            0.4
+          ],
+          "crop_ratio": [
+            0.75,
+            1.3333333333333333
+          ],
+          "global_crop_size": 224,
+          "local_crop_size": 96,
+          "spot_offset_range": [
+            0.25,
+            0.75
+          ],
+          "_note": "global / local scale, ratio and sizes = main_dino.py defaults; spot_offset_range: where the spot sits inside the crop (25-75 % of its width / height)"
+        },
+        "dino": {
+          "out_dim": 4096,
+          "use_bn_in_head": false,
+          "norm_last_layer": true,
+          "momentum_teacher": 0.9995,
+          "warmup_teacher_temp": 0.04,
+          "teacher_temp": 0.04,
+          "warmup_teacher_temp_epochs": 0,
+          "student_temp": 0.1,
+          "center_momentum": 0.9
+        },
+        "optim": {
+          "optimizer": "adamw",
+          "lr": 0.0005,
+          "min_lr": 1e-06,
+          "warmup_epochs": 10,
+          "weight_decay": 0.04,
+          "weight_decay_end": 0.04,
+          "clip_grad": 3.0,
+          "freeze_last_layer": 1,
+          "use_fp16": true
+        },
+        "smoke": false
+      },
+      "ssl_manifest": {
+        "pool": "fair_tiles",
+        "ssl_pool_csv": "/ihome/ageorge/nik96/mobilenetv2_SAR_SSL/FAIR_chips/data/ssl_tiles.csv",
+        "csv_sha256": "a0121c3fea9ddc65210e1dede1ef2b1bc30df9f816f28bd5138b8522d102c0a6",
+        "slices_csv": "/ihome/ageorge/nik96/mobilenetv2_SAR_SSL/FAIR_chips/data/ssl_pool.csv",
+        "slices_csv_sha256": "28e40ed13e7d8df38c4c7da506d0dc2fbafb4be8d1f484f986110a4ccc71cd02",
+        "tile_px": 512,
+        "columns_available_to_the_method": [
+          "slice",
+          "tile"
+        ],
+        "note": "unique 512-px tiles of the trainval slices minus the selection slices (FAIR_chips/data/select.csv); the test split is never read by SSL; no labels read",
+        "pool_dataset": "FAIR-CSAR-V1.0 SL trainval slices (minus selection slices), 2 x 2 native 512-px tiles",
+        "used_file_list_sha256": "bd7941c8ebd1494f642e8b9f6d598fc76f066b06ccdb9fcfb2d94a46f0fae7e2",
+        "num_images": 19036,
+        "labels_used": "none",
+        "labels_read_for_diagnostic_only": "view_box_coverage and region_box_diagnostic: GT boxes of up to 300 pool images, logged in run_info / manifests.json, never seen by training",
+        "regions": {
+          "pool": "fair_tiles",
+          "placement": "spots",
+          "sha256": "9e9a0d528386aca26b24a3bc371f6800dbf72a1944b4194f57e52a1f47835d01",
+          "spot_file": "/ihome/ageorge/nik96/mobilenetv2_SAR_SSL/CropPlacement/outputs/spots/dinosar_fair_tiles.npz",
+          "spot_file_summary": "/ihome/ageorge/nik96/mobilenetv2_SAR_SSL/CropPlacement/outputs/spots/dinosar_fair_tiles_summary.json",
+          "crop_recipe": {
+            "recipe": "published DINO multi-crop (main_dino.py)",
+            "plan": [
+              [
+                "global",
+                1,
+                1.0
+              ],
+              [
+                "global",
+                1,
+                0.1
+              ],
+              [
+                "local",
+                8,
+                0.5
+              ]
+            ],
+            "placement": "spots",
+            "global_crops_scale": [
+              0.4,
+              1.0
+            ],
+            "local_crops_scale": [
+              0.05,
+              0.4
+            ],
+            "crop_ratio": [
+              0.75,
+              1.3333333333333333
+            ],
+            "global_crop_size": 224,
+            "local_crop_size": 96,
+            "spot_offset_range": [
+              0.25,
+              0.75
+            ],
+            "spots_file": "dinosar_fair_tiles.npz"
+          }
+        }
+      },
+      "ssl_cost": {
+        "epochs_done": 500,
+        "optimizer_steps": 148500,
+        "images_seen": 9504000,
+        "view_forwards": 95040000,
+        "train_minutes": 455.56,
+        "gpu_hours": 7.593,
+        "peak_gpu_memory_gb": 9.19
+      },
+      "initialization_before_ssl": {
+        "kind": "imagenet",
+        "file": "/ix/ageorge/nik96/data/mobilenet_v2_imagenet1k_v2.pth",
+        "sha256": "1f19491f7357621f8e418089d3f596c54b18cbd1f567da83b98135a4a707fc35"
+      },
+      "exported": {
+        "which": "teacher",
+        "mode": "scene",
+        "excluded_from_export": "DINO head, student, optimizer, centers"
+      },
+      "num_tensors": 312,
+      "state_sha256": "4c50d6d9dca08b98dbd5c3faa230831b6407be94c834b802262ed6b15dd41770"
+    }
+  },
+  "num_parameters": 2275112,
+  "finished": "2026-12-04T07:16:53",
+  "train_minutes": 1.42,
+  "best_epoch": 26,
+  "best_val_acc": 0.26249998807907104
+}
