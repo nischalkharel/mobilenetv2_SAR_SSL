@@ -154,8 +154,12 @@ function sA() {
       if (full(c0)) { n++; up += better(c0); } if (full(c1)) { no++; uo += better(c1); }
       return `<tr><td>${CPN[k]}${v.length && v.length < 3 ? `<small>${v.length} repeats</small>` : ""}</td><td><b>${v.length ? r1(mean(v)).toFixed(1) : "–"}</b></td>${chg(c0)}${k > 1 ? chg(c1) : "<td></td>"}</tr>`; }).join("");
     const same = p.id === t.id || (t.id === "det" && p.id === "sd");
+    if (![1, 2, 3, 4].some(k => present(get(t.file, id(k))).length)) {
+      h += `<div class="panel empty${same ? " same" : ""}"><p>${r === "V" ? "SSL training still running" : t.id === "det" ? "Detection still running" : "Not run yet"}</p></div>`; return; }
     h += `<div class="panel${same ? " same" : ""}"><table class="cmp cp4"><thead><tr><th></th><th>score</th><th>vs no SSL</th><th>vs random</th></tr></thead><tbody><tr><td>No SSL</td><td><b>${b.length ? r1(mean(b)).toFixed(1) : "–"}</b></td><td></td><td></td></tr>${rows}</tbody></table></div>`; }); });
-  $("c6b").innerHTML = done ? `<div class="wrap"><div class="grid33 four">${h}</div></div>` : `<p class="none6">No scores yet. These models have not been fine-tuned or tested.</p>`;
+  const ex = cmp("classification", "x_cp_S2", "x_cp_S1"), e0 = cmp("classification", "x_cp_S2", "x_cp_base");
+  const how = ex && e0 ? example(`Box: SSL on SARDet-100K, ATRNet-STAR test, row "Brightness rule". With ${lbl()} labels it scores <b>${pct(ex.a)}</b>. No SSL scores ${pct(e0.r)}, so <b>vs no SSL</b> = ${sg(e0.diff)}. Random crops score ${pct(ex.r)}, so <b>vs random</b> = ${sg(ex.diff)}.`) : "";
+  $("c6b").innerHTML = done ? how + `<div class="wrap"><div class="grid33 four">${h}</div></div>` : `<p class="none6">No scores yet. These models have not been fine-tuned or tested.</p>`;
   $("aA").innerHTML = n ? `With ${lbl()} labels, <b>${up} of ${n}</b> SSL models score higher than no SSL in all 3 repeats, and object crops beat random crops in all 3 repeats in <b>${uo} of ${no}</b> cases.` : "";
   $("kA").innerHTML = done ? `<b>Score</b> = % correct (mAP for detection), average of 3 repeats. <b>vs no SSL</b> = score minus the no-SSL score. <b>vs random</b> = score minus the random-crop score. Blue or orange = all 3 repeats agree. Gray = they disagree, or fewer than 3. Outlined = SSL and test use the same dataset.` : "";
   const runs = Object.values(DATA.crops.ssl).flatMap(x => Object.values(x)), ok = runs.filter(x => x.status === "completed" && x.steps === x.planned).length;

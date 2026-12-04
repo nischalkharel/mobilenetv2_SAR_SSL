@@ -18,7 +18,7 @@ Mean per-class accuracy on test_clean, % (headline); per split and mean (sd). Th
 | SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / RegionDINO object-only, gradient (DINOSAR content map) regions | 27.9 / 31.1 / 27.8 | 28.9 (1.9) | 35.4 / 32.9 / 33.6 | 34.0 (1.3) | 45.5 / 42.4 / 46.2 | 44.7 (2.0) |
 | SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / gradient-size random windows (control) | 22.8 / 29.0 / 27.1 | 26.3 (3.2) | 30.2 / 30.1 / 33.3 | 31.2 (1.8) | 42.2 / 38.7 / 43.2 | 41.4 (2.4) |
 | SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / LeJEPA | 21.7 / 29.0 / 25.3 | 25.3 (3.6) | 33.3 / 33.7 / 31.4 | 32.8 (1.2) | 40.5 / 44.0 / 41.2 | 41.9 (1.9) |
-| SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / SparK | 19.6 / 25.2 / - | 22.4 (3.9) | 28.4 / 28.4 / - | 28.4 (0.0) | 38.1 / 38.5 / - | 38.3 (0.3) |
+| SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / SparK | 19.6 / 25.2 / 26.8 | 23.9 (3.8) | 28.4 / 28.4 / 29.2 | 28.7 (0.4) | 38.1 / 38.5 / 40.9 | 39.2 (1.5) |
 | SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / DINO | 22.0 / 24.0 / 22.2 | 22.7 (1.1) | 28.9 / 27.1 / 27.0 | 27.7 (1.1) | 36.3 / 36.5 / 37.6 | 36.8 (0.7) |
 | SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / RegionDINO object-only | 25.2 / 28.2 / 26.3 | 26.6 (1.5) | 30.6 / 32.6 / 32.4 | 31.9 (1.1) | 42.0 / 38.0 / 42.7 | 40.9 (2.5) |
 | SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / random windows (control) | 23.0 / 27.4 / 27.1 | 25.8 (2.5) | 27.0 / 30.0 / 30.5 | 29.2 (1.9) | 42.6 / 37.9 / 41.7 | 40.7 (2.5) |
@@ -37,7 +37,15 @@ Mean per-class accuracy on test_clean, % (headline); per split and mean (sd). Th
 | SSL-ATRNet-STAR chips / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / RegionDINO object-only, teacher (SARMAE) regions | 23.7 / 28.1 / 24.9 | 25.6 (2.3) | 32.0 / 32.8 / 29.9 | 31.6 (1.5) | 39.5 / 41.1 / 43.5 | 41.4 (2.0) |
 | SSL-ATRNet-STAR chips / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / teacher-size random windows (control) | 20.0 / 26.6 / 25.2 | 23.9 (3.5) | 30.0 / 27.5 / 30.6 | 29.3 (1.7) | 38.9 / 39.9 / 41.2 | 40.0 (1.1) |
 | SSL-ATRNet-STAR chips / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / RegionDINO object-only, gradient (DINOSAR content map) regions | 25.7 / 29.9 / 26.6 | 27.4 (2.2) | 34.4 / 33.7 / 31.2 | 33.1 (1.7) | 42.7 / 41.8 / 44.0 | 42.8 (1.1) |
-| SSL-ATRNet-STAR chips / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / gradient-size random windows (control) | 22.4 / 25.3 / - | 23.8 (2.1) | 31.1 / 30.7 / - | 30.9 (0.3) | 42.4 / 39.7 / - | 41.0 (1.9) |
+| SSL-ATRNet-STAR chips / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / gradient-size random windows (control) | 22.4 / 25.3 / 24.8 | 24.2 (1.6) | 31.1 / 30.7 / 29.4 | 30.4 (0.9) | 42.4 / 39.7 / 41.5 | 41.2 (1.4) |
+| SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at random places | 24.6 / 29.6 / 26.6 | 26.9 (2.5) | 33.3 / 31.9 / 32.7 | 32.6 (0.7) | 41.7 / 39.6 / 45.7 | 42.3 (3.1) |
+| SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at brightness-rule spots | 25.5 / 30.1 / 25.7 | 27.1 (2.6) | 33.4 / 32.0 / 32.5 | 32.6 (0.7) | 42.7 / 41.3 / 43.2 | 42.4 (1.0) |
+| SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at SARMAE spots | 26.2 / 30.4 / 25.8 | 27.5 (2.6) | 30.6 / 34.3 / 32.6 | 32.5 (1.8) | 41.4 / 41.1 / 42.4 | 41.6 (0.7) |
+| SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at DINOSAR-map spots | 25.8 / 30.6 / 27.8 | 28.0 (2.4) | 32.2 / 33.0 / 33.2 | 32.8 (0.5) | 42.9 / 40.5 / 44.1 | 42.5 (1.8) |
+| SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at random places | 26.6 / 29.8 / 28.2 | 28.2 (1.6) | 32.8 / 35.4 / 32.2 | 33.5 (1.7) | 43.9 / 42.4 / 43.5 | 43.3 (0.8) |
+| SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at brightness-rule spots | 26.8 / 30.6 / 25.9 | 27.8 (2.5) | 32.3 / 35.7 / 30.4 | 32.8 (2.7) | 41.5 / 41.2 / 43.1 | 41.9 (1.0) |
+| SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at SARMAE spots | 25.6 / 31.0 / 28.1 | 28.2 (2.7) | 33.0 / 32.9 / 31.7 | 32.5 (0.8) | 41.8 / 39.2 / 42.9 | 41.3 (1.9) |
+| SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at DINOSAR-map spots | 27.6 / 29.6 / 26.3 | 27.8 (1.7) | 32.8 / 34.2 / 29.7 | 32.2 (2.3) | 39.7 / 40.6 / 44.1 | 41.5 (2.3) |
 
 ## Overall accuracy, test_clean
 
@@ -55,7 +63,7 @@ Mean per-class accuracy on test_clean, % (headline); per split and mean (sd). Th
 | SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / RegionDINO object-only, gradient (DINOSAR content map) regions | 51.3 / 50.9 / 45.6 | 49.3 (3.2) | 58.0 / 55.1 / 56.1 | 56.4 (1.5) | 64.7 / 64.8 / 65.1 | 64.9 (0.2) |
 | SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / gradient-size random windows (control) | 47.1 / 49.4 / 44.0 | 46.8 (2.7) | 55.3 / 53.9 / 55.0 | 54.8 (0.7) | 61.1 / 62.8 / 64.5 | 62.8 (1.7) |
 | SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / LeJEPA | 47.8 / 49.7 / 45.9 | 47.8 (1.9) | 57.1 / 55.3 / 56.7 | 56.4 (1.0) | 61.4 / 64.0 / 63.7 | 63.0 (1.4) |
-| SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / SparK | 46.3 / 44.1 / - | 45.2 (1.6) | 54.9 / 50.1 / - | 52.5 (3.4) | 60.5 / 61.1 / - | 60.8 (0.4) |
+| SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / SparK | 46.3 / 44.1 / 42.0 | 44.1 (2.2) | 54.9 / 50.1 / 51.6 | 52.2 (2.5) | 60.5 / 61.1 / 62.8 | 61.4 (1.2) |
 | SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / DINO | 39.4 / 43.0 / 39.7 | 40.7 (2.0) | 47.1 / 46.2 / 47.2 | 46.9 (0.5) | 56.1 / 56.8 / 59.3 | 57.4 (1.7) |
 | SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / RegionDINO object-only | 46.0 / 48.1 / 44.8 | 46.3 (1.7) | 53.6 / 52.2 / 54.8 | 53.5 (1.3) | 61.8 / 60.9 / 63.9 | 62.2 (1.6) |
 | SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / random windows (control) | 41.3 / 46.1 / 41.9 | 43.1 (2.7) | 47.5 / 48.0 / 49.6 | 48.4 (1.1) | 59.5 / 59.9 / 63.7 | 61.0 (2.3) |
@@ -74,7 +82,15 @@ Mean per-class accuracy on test_clean, % (headline); per split and mean (sd). Th
 | SSL-ATRNet-STAR chips / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / RegionDINO object-only, teacher (SARMAE) regions | 45.9 / 47.5 / 41.4 | 44.9 (3.1) | 56.2 / 52.3 / 53.5 | 54.0 (2.0) | 60.4 / 62.3 / 64.7 | 62.5 (2.2) |
 | SSL-ATRNet-STAR chips / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / teacher-size random windows (control) | 44.7 / 46.5 / 42.6 | 44.6 (2.0) | 53.4 / 47.8 / 53.1 | 51.4 (3.1) | 60.5 / 61.7 / 63.5 | 61.9 (1.5) |
 | SSL-ATRNet-STAR chips / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / RegionDINO object-only, gradient (DINOSAR content map) regions | 48.4 / 50.0 / 44.4 | 47.6 (2.9) | 57.1 / 54.1 / 54.1 | 55.1 (1.7) | 63.2 / 64.0 / 63.2 | 63.5 (0.4) |
-| SSL-ATRNet-STAR chips / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / gradient-size random windows (control) | 45.5 / 48.7 / - | 47.1 (2.3) | 54.9 / 50.3 / - | 52.6 (3.3) | 62.8 / 62.6 / - | 62.7 (0.1) |
+| SSL-ATRNet-STAR chips / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / gradient-size random windows (control) | 45.5 / 48.7 / 42.4 | 45.5 (3.2) | 54.9 / 50.3 / 52.5 | 52.5 (2.3) | 62.8 / 62.6 / 63.1 | 62.8 (0.3) |
+| SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at random places | 44.3 / 45.5 / 43.7 | 44.5 (0.9) | 52.1 / 49.2 / 51.9 | 51.1 (1.6) | 60.0 / 60.4 / 62.5 | 60.9 (1.4) |
+| SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at brightness-rule spots | 46.9 / 48.8 / 42.5 | 46.1 (3.2) | 56.1 / 50.5 / 53.9 | 53.5 (2.8) | 60.9 / 61.7 / 64.1 | 62.2 (1.7) |
+| SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at SARMAE spots | 46.1 / 47.7 / 42.4 | 45.4 (2.7) | 51.0 / 49.3 / 54.0 | 51.4 (2.4) | 60.4 / 61.1 / 63.2 | 61.6 (1.4) |
+| SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at DINOSAR-map spots | 47.4 / 48.2 / 44.4 | 46.7 (2.0) | 53.7 / 50.6 / 54.5 | 52.9 (2.1) | 61.4 / 62.4 / 64.7 | 62.9 (1.7) |
+| SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at random places | 48.6 / 47.7 / 44.5 | 46.9 (2.2) | 54.1 / 52.2 / 51.9 | 52.7 (1.2) | 61.4 / 63.5 / 62.6 | 62.5 (1.0) |
+| SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at brightness-rule spots | 48.7 / 49.5 / 43.8 | 47.3 (3.1) | 54.8 / 52.5 / 54.2 | 53.8 (1.2) | 61.6 / 62.5 / 63.9 | 62.7 (1.1) |
+| SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at SARMAE spots | 47.7 / 50.0 / 44.9 | 47.5 (2.5) | 55.6 / 51.6 / 54.3 | 53.8 (2.0) | 61.0 / 61.6 / 64.1 | 62.2 (1.6) |
+| SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at DINOSAR-map spots | 49.9 / 48.5 / 44.6 | 47.7 (2.7) | 56.2 / 52.7 / 52.8 | 53.9 (2.0) | 59.3 / 61.8 / 62.6 | 61.2 (1.7) |
 
 ## Mean per-class accuracy, full test
 
@@ -92,7 +108,7 @@ Mean per-class accuracy on test_clean, % (headline); per split and mean (sd). Th
 | SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / RegionDINO object-only, gradient (DINOSAR content map) regions | 28.4 / 31.1 / 27.8 | 29.1 (1.7) | 35.4 / 33.1 / 33.6 | 34.0 (1.2) | 45.4 / 42.5 / 46.2 | 44.7 (2.0) |
 | SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / gradient-size random windows (control) | 23.0 / 29.3 / 27.1 | 26.5 (3.2) | 30.0 / 30.3 / 33.6 | 31.3 (2.0) | 42.1 / 38.4 / 42.9 | 41.1 (2.4) |
 | SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / LeJEPA | 21.9 / 28.9 / 24.9 | 25.2 (3.5) | 33.3 / 33.8 / 31.5 | 32.8 (1.2) | 40.9 / 44.1 / 41.3 | 42.1 (1.7) |
-| SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / SparK | 19.7 / 24.7 / - | 22.2 (3.5) | 28.2 / 28.4 / - | 28.3 (0.1) | 38.0 / 38.3 / - | 38.2 (0.2) |
+| SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / SparK | 19.7 / 24.7 / 26.6 | 23.7 (3.5) | 28.2 / 28.4 / 29.1 | 28.6 (0.4) | 38.0 / 38.3 / 40.5 | 38.9 (1.4) |
 | SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / DINO | 22.2 / 23.9 / 22.0 | 22.7 (1.1) | 28.9 / 27.0 / 27.0 | 27.7 (1.1) | 36.3 / 36.6 / 37.4 | 36.7 (0.6) |
 | SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / RegionDINO object-only | 25.2 / 28.1 / 26.4 | 26.6 (1.4) | 30.6 / 32.4 / 32.1 | 31.7 (1.0) | 42.3 / 38.3 / 42.5 | 41.0 (2.3) |
 | SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / random windows (control) | 23.3 / 27.4 / 27.8 | 26.2 (2.5) | 27.1 / 30.1 / 30.9 | 29.4 (2.0) | 42.2 / 37.9 / 41.3 | 40.5 (2.3) |
@@ -111,7 +127,15 @@ Mean per-class accuracy on test_clean, % (headline); per split and mean (sd). Th
 | SSL-ATRNet-STAR chips / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / RegionDINO object-only, teacher (SARMAE) regions | 23.8 / 28.1 / 24.8 | 25.6 (2.3) | 31.9 / 32.6 / 29.7 | 31.4 (1.5) | 39.8 / 40.7 / 43.3 | 41.3 (1.8) |
 | SSL-ATRNet-STAR chips / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / teacher-size random windows (control) | 20.2 / 26.6 / 24.9 | 23.9 (3.3) | 29.8 / 27.5 / 30.8 | 29.3 (1.7) | 38.9 / 39.8 / 41.1 | 39.9 (1.1) |
 | SSL-ATRNet-STAR chips / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / RegionDINO object-only, gradient (DINOSAR content map) regions | 25.7 / 29.9 / 26.8 | 27.5 (2.2) | 34.3 / 33.5 / 31.1 | 33.0 (1.7) | 43.0 / 41.9 / 43.3 | 42.7 (0.7) |
-| SSL-ATRNet-STAR chips / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / gradient-size random windows (control) | 22.4 / 25.4 / - | 23.9 (2.1) | 31.0 / 30.5 / - | 30.8 (0.3) | 42.3 / 39.3 / - | 40.8 (2.1) |
+| SSL-ATRNet-STAR chips / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / gradient-size random windows (control) | 22.4 / 25.4 / 24.8 | 24.2 (1.6) | 31.0 / 30.5 / 29.4 | 30.3 (0.8) | 42.3 / 39.3 / 41.5 | 41.0 (1.6) |
+| SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at random places | 24.5 / 30.1 / 26.7 | 27.1 (2.8) | 33.1 / 31.7 / 32.6 | 32.5 (0.7) | 42.0 / 39.6 / 45.6 | 42.4 (3.0) |
+| SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at brightness-rule spots | 25.4 / 29.8 / 25.6 | 26.9 (2.5) | 33.0 / 32.0 / 32.4 | 32.5 (0.5) | 42.9 / 41.4 / 42.7 | 42.4 (0.8) |
+| SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at SARMAE spots | 26.2 / 30.5 / 26.0 | 27.5 (2.5) | 30.8 / 34.2 / 32.7 | 32.5 (1.7) | 41.6 / 40.9 / 42.4 | 41.6 (0.7) |
+| SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at DINOSAR-map spots | 25.6 / 30.5 / 28.1 | 28.1 (2.5) | 32.0 / 32.9 / 33.2 | 32.7 (0.6) | 42.8 / 40.9 / 43.8 | 42.5 (1.5) |
+| SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at random places | 26.7 / 29.9 / 28.0 | 28.2 (1.6) | 32.8 / 35.6 / 32.2 | 33.6 (1.8) | 44.1 / 42.2 / 43.7 | 43.3 (1.0) |
+| SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at brightness-rule spots | 26.6 / 30.5 / 25.7 | 27.6 (2.6) | 32.3 / 35.9 / 30.5 | 32.9 (2.7) | 41.3 / 40.9 / 42.7 | 41.6 (1.0) |
+| SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at SARMAE spots | 25.8 / 31.4 / 28.2 | 28.5 (2.8) | 32.9 / 33.2 / 31.5 | 32.5 (1.0) | 42.0 / 39.4 / 42.9 | 41.4 (1.8) |
+| SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at DINOSAR-map spots | 27.8 / 29.5 / 26.2 | 27.8 (1.7) | 32.6 / 34.1 / 29.8 | 32.2 (2.2) | 39.9 / 40.9 / 43.4 | 41.4 (1.8) |
 
 ## Overall accuracy, full test
 
@@ -129,7 +153,7 @@ Mean per-class accuracy on test_clean, % (headline); per split and mean (sd). Th
 | SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / RegionDINO object-only, gradient (DINOSAR content map) regions | 50.1 / 49.6 / 44.3 | 48.0 (3.2) | 56.9 / 54.0 / 54.8 | 55.2 (1.5) | 63.4 / 63.9 / 64.0 | 63.7 (0.3) |
 | SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / gradient-size random windows (control) | 45.9 / 48.2 / 42.4 | 45.5 (2.9) | 54.1 / 52.7 / 53.6 | 53.5 (0.7) | 59.8 / 61.4 / 63.1 | 61.4 (1.6) |
 | SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / LeJEPA | 46.7 / 48.3 / 44.0 | 46.3 (2.1) | 56.1 / 54.1 / 55.2 | 55.1 (1.0) | 60.4 / 63.0 / 62.5 | 62.0 (1.4) |
-| SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / SparK | 45.2 / 42.8 / - | 44.0 (1.6) | 53.7 / 49.0 / - | 51.4 (3.4) | 59.1 / 59.7 / - | 59.4 (0.5) |
+| SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / SparK | 45.2 / 42.8 / 40.5 | 42.8 (2.3) | 53.7 / 49.0 / 50.3 | 51.0 (2.5) | 59.1 / 59.7 / 61.3 | 60.0 (1.1) |
 | SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / DINO | 38.6 / 42.1 / 38.3 | 39.7 (2.1) | 46.3 / 45.3 / 46.1 | 45.9 (0.5) | 55.0 / 55.7 / 58.0 | 56.2 (1.6) |
 | SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / RegionDINO object-only | 44.9 / 47.0 / 43.4 | 45.1 (1.8) | 52.3 / 51.0 / 53.1 | 52.1 (1.0) | 60.6 / 59.8 / 62.6 | 61.0 (1.5) |
 | SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / random windows (control) | 40.5 / 45.3 / 41.0 | 42.3 (2.6) | 46.7 / 47.4 / 48.5 | 47.5 (0.9) | 58.2 / 58.8 / 62.3 | 59.8 (2.2) |
@@ -148,7 +172,15 @@ Mean per-class accuracy on test_clean, % (headline); per split and mean (sd). Th
 | SSL-ATRNet-STAR chips / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / RegionDINO object-only, teacher (SARMAE) regions | 44.7 / 46.4 / 40.0 | 43.7 (3.3) | 55.0 / 51.2 / 52.1 | 52.8 (2.0) | 59.1 / 60.9 / 63.4 | 61.1 (2.1) |
 | SSL-ATRNet-STAR chips / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / teacher-size random windows (control) | 43.7 / 45.5 / 41.1 | 43.4 (2.2) | 52.1 / 47.1 / 51.6 | 50.2 (2.8) | 59.3 / 60.4 / 62.1 | 60.6 (1.4) |
 | SSL-ATRNet-STAR chips / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / RegionDINO object-only, gradient (DINOSAR content map) regions | 47.0 / 48.8 / 42.9 | 46.2 (3.0) | 55.8 / 53.0 / 53.0 | 54.0 (1.6) | 62.0 / 62.8 / 61.6 | 62.1 (0.6) |
-| SSL-ATRNet-STAR chips / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / gradient-size random windows (control) | 44.4 / 47.5 / - | 45.9 (2.2) | 53.7 / 49.3 / - | 51.5 (3.1) | 61.5 / 61.2 / - | 61.3 (0.1) |
+| SSL-ATRNet-STAR chips / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / gradient-size random windows (control) | 44.4 / 47.5 / 41.0 | 44.3 (3.3) | 53.7 / 49.3 / 51.2 | 51.4 (2.2) | 61.5 / 61.2 / 61.9 | 61.5 (0.3) |
+| SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at random places | 43.4 / 44.6 / 42.4 | 43.4 (1.1) | 51.0 / 48.3 / 50.5 | 49.9 (1.5) | 58.9 / 59.3 / 61.3 | 59.8 (1.3) |
+| SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at brightness-rule spots | 45.9 / 47.5 / 41.2 | 44.8 (3.3) | 54.8 / 49.9 / 52.6 | 52.4 (2.4) | 59.8 / 60.6 / 62.7 | 61.0 (1.5) |
+| SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at SARMAE spots | 45.3 / 46.6 / 41.2 | 44.4 (2.8) | 49.9 / 48.5 / 52.8 | 50.4 (2.2) | 59.2 / 60.0 / 61.8 | 60.3 (1.3) |
+| SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at DINOSAR-map spots | 46.3 / 47.0 / 43.2 | 45.5 (2.0) | 52.5 / 49.7 / 53.1 | 51.8 (1.8) | 60.2 / 61.3 / 63.3 | 61.6 (1.5) |
+| SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at random places | 47.4 / 46.5 / 42.9 | 45.6 (2.4) | 52.9 / 51.4 / 50.8 | 51.7 (1.1) | 60.2 / 62.0 / 61.5 | 61.2 (1.0) |
+| SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at brightness-rule spots | 47.6 / 48.1 / 42.2 | 46.0 (3.3) | 53.6 / 51.7 / 52.9 | 52.8 (1.0) | 60.3 / 61.1 / 62.6 | 61.4 (1.1) |
+| SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at SARMAE spots | 46.5 / 48.8 / 43.4 | 46.2 (2.7) | 54.4 / 50.7 / 52.7 | 52.6 (1.8) | 59.9 / 60.5 / 62.7 | 61.0 (1.5) |
+| SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at DINOSAR-map spots | 48.6 / 47.3 / 43.0 | 46.3 (3.0) | 54.8 / 51.8 / 51.4 | 52.7 (1.8) | 58.0 / 60.8 / 61.1 | 60.0 (1.7) |
 
 ## Paired differences, mean per-class accuracy on test_clean (points): method minus its reference, same split and budget
 
@@ -170,7 +202,7 @@ References: no SSL for the DINO rows; the arm's DINO row for the object-only row
 | SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / RegionDINO object-only | SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / DINO | +3.2 / +4.2 / +4.1 | +3.9 | +1.7 / +5.5 / +5.4 | +4.2 | +5.7 / +1.5 / +5.1 | +4.1 |
 | SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / random windows (control) | SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / DINO | +1.0 / +3.5 / +4.9 | +3.1 | -1.9 / +2.9 / +3.5 | +1.5 | +6.2 / +1.4 / +4.1 | +3.9 |
 | SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / LeJEPA | SSL-none / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / ImageNet start | -0.2 / +0.9 / +0.4 | +0.4 | +2.8 / +4.2 / +3.9 | +3.6 | -0.2 / +4.7 / +2.4 | +2.3 |
-| SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / SparK | SSL-none / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / ImageNet start | -2.3 / -2.8 / - | -2.5 | -2.0 / -1.1 / - | -1.5 | -2.5 / -0.8 / - | -1.6 |
+| SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / SparK | SSL-none / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / ImageNet start | -2.3 / -2.8 / +2.0 | -1.0 | -2.0 / -1.1 / +1.7 | -0.5 | -2.5 / -0.8 / +2.1 | -0.4 |
 | SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / LeJEPA | SSL-none / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / ImageNet start | -3.6 / -3.9 / -2.9 | -3.5 | -3.6 / -3.0 / -3.4 | -3.3 | -4.6 / -4.5 / -3.3 | -4.1 |
 | SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / SparK | SSL-none / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / ImageNet start | +0.4 / -2.5 / -0.2 | -0.8 | -1.5 / -2.0 / +3.2 | -0.1 | -1.2 / -2.3 / +1.1 | -0.8 |
 | SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / RegionDINO object-only, teacher (SARMAE) regions | SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / RegionDINO object-only | +0.3 / +0.8 / +0.4 | +0.5 | +2.0 / +0.5 / +0.2 | +0.9 | +0.2 / +0.9 / +0.8 | +0.6 |
@@ -186,7 +218,15 @@ References: no SSL for the DINO rows; the arm's DINO row for the object-only row
 | SSL-ATRNet-STAR chips / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / RegionDINO object-only, teacher (SARMAE) regions | SSL-ATRNet-STAR chips / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / RegionDINO object-only | -0.7 / +1.3 / -0.9 | -0.1 | -0.4 / +1.0 / -1.8 | -0.4 | -5.4 / -0.7 / -0.3 | -2.1 |
 | SSL-ATRNet-STAR chips / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / teacher-size random windows (control) | SSL-ATRNet-STAR chips / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / RegionDINO object-only, teacher (SARMAE) regions | -3.7 / -1.5 / +0.3 | -1.6 | -2.0 / -5.4 / +0.7 | -2.2 | -0.6 / -1.2 / -2.4 | -1.4 |
 | SSL-ATRNet-STAR chips / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / RegionDINO object-only, gradient (DINOSAR content map) regions | SSL-ATRNet-STAR chips / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / RegionDINO object-only | +1.3 / +3.1 / +0.9 | +1.8 | +2.0 / +1.8 / -0.5 | +1.1 | -2.1 / -0.1 / +0.2 | -0.7 |
-| SSL-ATRNet-STAR chips / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / gradient-size random windows (control) | SSL-ATRNet-STAR chips / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / RegionDINO object-only, gradient (DINOSAR content map) regions | -3.4 / -4.6 / - | -4.0 | -3.3 / -3.0 / - | -3.1 | -0.3 / -2.1 / - | -1.2 |
+| SSL-ATRNet-STAR chips / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / gradient-size random windows (control) | SSL-ATRNet-STAR chips / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / RegionDINO object-only, gradient (DINOSAR content map) regions | -3.4 / -4.6 / -1.9 | -3.3 | -3.3 / -3.0 / -1.9 | -2.7 | -0.3 / -2.1 / -2.5 | -1.6 |
+| SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at random places | SSL-none / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / ImageNet start | +2.7 / +1.6 / +1.7 | +2.0 | +2.8 / +2.4 / +5.2 | +3.5 | +1.1 / +0.3 / +6.9 | +2.8 |
+| SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at brightness-rule spots | SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at random places | +0.9 / +0.5 / -0.9 | +0.2 | +0.1 / +0.2 / -0.2 | +0.0 | +1.0 / +1.7 / -2.5 | +0.0 |
+| SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at SARMAE spots | SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at random places | +1.6 / +0.8 / -0.8 | +0.6 | -2.7 / +2.4 / -0.1 | -0.1 | -0.3 / +1.5 / -3.3 | -0.7 |
+| SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at DINOSAR-map spots | SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at random places | +1.2 / +1.0 / +1.2 | +1.1 | -1.0 / +1.1 / +0.5 | +0.2 | +1.2 / +0.9 / -1.6 | +0.2 |
+| SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at random places | SSL-none / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / ImageNet start | +4.7 / +1.8 / +3.4 | +3.3 | +2.3 / +5.9 / +4.7 | +4.3 | +3.3 / +3.1 / +4.6 | +3.7 |
+| SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at brightness-rule spots | SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at random places | +0.2 / +0.9 / -2.3 | -0.4 | -0.5 / +0.3 / -1.8 | -0.6 | -2.4 / -1.3 / -0.4 | -1.3 |
+| SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at SARMAE spots | SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at random places | -1.0 / +1.2 / -0.1 | +0.0 | +0.3 / -2.4 / -0.6 | -0.9 | -2.1 / -3.2 / -0.5 | -2.0 |
+| SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at DINOSAR-map spots | SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at random places | +1.0 / -0.2 / -1.9 | -0.4 | +0.0 / -1.2 / -2.5 | -1.2 | -4.2 / -1.8 / +0.6 | -1.8 |
 
 ## Accuracy per major category, test_clean, 1 % labels (mean over splits)
 
@@ -204,7 +244,7 @@ References: no SSL for the DINO rows; the arm's DINO row for the object-only row
 | SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / RegionDINO object-only, gradient (DINOSAR content map) regions | 25.1 | 36.1 | 26.1 | 90.3 | 22.8 |
 | SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / gradient-size random windows (control) | 22.4 | 33.4 | 25.0 | 88.9 | 15.0 |
 | SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / LeJEPA | 24.4 | 32.6 | 29.5 | 92.4 | 7.1 |
-| SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / SparK | 18.8 | 35.3 | 29.5 | 82.8 | 10.1 |
+| SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / SparK | 21.1 | 31.4 | 27.8 | 83.3 | 12.2 |
 | SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / DINO | 22.5 | 28.0 | 26.1 | 76.8 | 8.8 |
 | SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / RegionDINO object-only | 23.9 | 33.6 | 24.8 | 85.8 | 17.0 |
 | SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / random windows (control) | 23.0 | 30.6 | 27.5 | 80.2 | 10.7 |
@@ -223,7 +263,15 @@ References: no SSL for the DINO rows; the arm's DINO row for the object-only row
 | SSL-ATRNet-STAR chips / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / RegionDINO object-only, teacher (SARMAE) regions | 23.5 | 31.3 | 22.3 | 86.0 | 10.5 |
 | SSL-ATRNet-STAR chips / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / teacher-size random windows (control) | 21.2 | 32.3 | 25.1 | 84.7 | 9.2 |
 | SSL-ATRNet-STAR chips / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / RegionDINO object-only, gradient (DINOSAR content map) regions | 25.1 | 33.5 | 20.7 | 90.3 | 15.9 |
-| SSL-ATRNet-STAR chips / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / gradient-size random windows (control) | 19.4 | 35.8 | 30.2 | 86.2 | 23.3 |
+| SSL-ATRNet-STAR chips / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / gradient-size random windows (control) | 21.6 | 31.5 | 26.6 | 87.2 | 16.7 |
+| SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at random places | 22.9 | 31.6 | 27.2 | 82.8 | 16.1 |
+| SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at brightness-rule spots | 22.8 | 32.5 | 31.4 | 85.9 | 17.4 |
+| SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at SARMAE spots | 24.3 | 32.1 | 30.8 | 83.8 | 16.1 |
+| SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at DINOSAR-map spots | 23.9 | 32.2 | 29.5 | 87.3 | 23.4 |
+| SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at random places | 25.7 | 32.5 | 31.1 | 87.1 | 18.0 |
+| SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at brightness-rule spots | 24.1 | 33.6 | 34.5 | 87.1 | 20.0 |
+| SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at SARMAE spots | 25.1 | 33.5 | 30.2 | 88.3 | 17.2 |
+| SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at DINOSAR-map spots | 24.1 | 34.5 | 32.6 | 87.3 | 19.3 |
 
 ## Per-class accuracy, test_clean, 1 % labels (mean over splits)
 
@@ -241,7 +289,7 @@ References: no SSL for the DINO rows; the arm's DINO row for the object-only row
 | SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / RegionDINO object-only, gradient (DINOSAR content map) regions | 33 | 13 | 45 | 11 | 33 | 46 | 28 | 9 | 41 | 8 | 16 | 20 | 18 | 17 | 47 | 46 | 11 | 30 | 25 | 26 | 90 | 23 |
 | SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / gradient-size random windows (control) | 34 | 5 | 34 | 3 | 20 | 35 | 37 | 6 | 46 | 5 | 17 | 17 | 14 | 25 | 42 | 51 | 11 | 26 | 21 | 25 | 89 | 15 |
 | SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / LeJEPA | 41 | 7 | 36 | 0 | 28 | 29 | 43 | 8 | 24 | 4 | 21 | 12 | 18 | 15 | 42 | 45 | 4 | 27 | 23 | 30 | 92 | 7 |
-| SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / SparK | 31 | 4 | 22 | 0 | 12 | 22 | 23 | 5 | 25 | 4 | 16 | 23 | 24 | 8 | 49 | 44 | 13 | 28 | 18 | 30 | 83 | 10 |
+| SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / SparK | 35 | 7 | 26 | 8 | 22 | 29 | 28 | 4 | 30 | 6 | 16 | 16 | 20 | 12 | 38 | 48 | 12 | 28 | 18 | 28 | 83 | 12 |
 | SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / DINO | 40 | 7 | 23 | 3 | 21 | 23 | 35 | 14 | 26 | 3 | 15 | 18 | 22 | 20 | 34 | 37 | 11 | 25 | 15 | 26 | 77 | 9 |
 | SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / RegionDINO object-only | 33 | 14 | 36 | 8 | 24 | 25 | 42 | 9 | 31 | 9 | 18 | 18 | 25 | 21 | 38 | 43 | 9 | 33 | 20 | 25 | 86 | 17 |
 | SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / random windows (control) | 36 | 8 | 37 | 6 | 25 | 25 | 38 | 8 | 39 | 6 | 14 | 16 | 33 | 26 | 36 | 49 | 11 | 25 | 16 | 27 | 80 | 11 |
@@ -260,4 +308,12 @@ References: no SSL for the DINO rows; the arm's DINO row for the object-only row
 | SSL-ATRNet-STAR chips / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / RegionDINO object-only, teacher (SARMAE) regions | 33 | 12 | 36 | 8 | 22 | 23 | 42 | 6 | 39 | 6 | 16 | 21 | 17 | 18 | 40 | 47 | 9 | 24 | 24 | 22 | 86 | 10 |
 | SSL-ATRNet-STAR chips / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / teacher-size random windows (control) | 33 | 6 | 30 | 17 | 20 | 25 | 31 | 8 | 17 | 6 | 10 | 23 | 22 | 21 | 42 | 47 | 6 | 25 | 21 | 25 | 85 | 9 |
 | SSL-ATRNet-STAR chips / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / RegionDINO object-only, gradient (DINOSAR content map) regions | 33 | 19 | 40 | 6 | 27 | 29 | 38 | 11 | 33 | 7 | 21 | 21 | 17 | 22 | 41 | 49 | 13 | 28 | 23 | 21 | 90 | 16 |
-| SSL-ATRNet-STAR chips / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / gradient-size random windows (control) | 27 | 5 | 33 | 4 | 7 | 6 | 36 | 8 | 33 | 5 | 11 | 29 | 16 | 10 | 49 | 47 | 9 | 29 | 20 | 30 | 86 | 23 |
+| SSL-ATRNet-STAR chips / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / gradient-size random windows (control) | 37 | 7 | 30 | 14 | 19 | 12 | 35 | 5 | 30 | 4 | 11 | 20 | 15 | 20 | 38 | 51 | 10 | 26 | 18 | 27 | 87 | 17 |
+| SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at random places | 34 | 15 | 39 | 3 | 17 | 33 | 37 | 6 | 46 | 4 | 16 | 17 | 29 | 24 | 35 | 53 | 10 | 28 | 20 | 27 | 83 | 16 |
+| SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at brightness-rule spots | 29 | 11 | 36 | 8 | 27 | 44 | 28 | 6 | 31 | 6 | 22 | 22 | 25 | 20 | 36 | 52 | 11 | 30 | 18 | 31 | 86 | 17 |
+| SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at SARMAE spots | 32 | 17 | 31 | 3 | 18 | 42 | 40 | 5 | 43 | 10 | 23 | 22 | 26 | 20 | 34 | 47 | 9 | 32 | 21 | 31 | 84 | 16 |
+| SSL-SARDet-100K / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at DINOSAR-map spots | 31 | 13 | 29 | 3 | 26 | 44 | 36 | 6 | 43 | 3 | 23 | 25 | 23 | 23 | 36 | 54 | 12 | 28 | 19 | 30 | 87 | 23 |
+| SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at random places | 39 | 15 | 38 | 3 | 29 | 42 | 44 | 9 | 46 | 5 | 15 | 16 | 24 | 13 | 40 | 49 | 9 | 27 | 22 | 31 | 87 | 18 |
+| SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at brightness-rule spots | 35 | 19 | 42 | 6 | 27 | 46 | 38 | 4 | 19 | 2 | 18 | 16 | 27 | 20 | 40 | 53 | 10 | 29 | 21 | 35 | 87 | 20 |
+| SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at SARMAE spots | 36 | 21 | 45 | 3 | 28 | 44 | 42 | 13 | 31 | 2 | 15 | 13 | 22 | 15 | 38 | 55 | 11 | 31 | 20 | 30 | 88 | 17 |
+| SSL-FAIR-CSAR tiles, 500 epochs / FINETUNE-FAIR-CSAR / TEST-FAIR-CSAR / published DINO, crops at DINOSAR-map spots | 34 | 13 | 44 | 3 | 26 | 44 | 32 | 8 | 31 | 6 | 17 | 18 | 30 | 13 | 43 | 53 | 8 | 28 | 21 | 33 | 87 | 19 |

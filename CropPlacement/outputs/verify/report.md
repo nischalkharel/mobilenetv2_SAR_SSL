@@ -1,10 +1,10 @@
-# Clean runs: are they comparable? (2026-12-03T19:06:09)
+# Clean runs: are they comparable? (2026-12-04T10:41:22)
 
 SSL runs finished: 24 of 36
 
-- ATRNet-STAR: 0 of 108 fine-tunes scored
-- SARDet-100K: 0 of 108 fine-tunes scored
-- FAIR-CSAR: 0 of 108 fine-tunes scored
+- ATRNet-STAR: 72 of 108 fine-tunes scored
+- SARDet-100K: 72 of 108 fine-tunes scored
+- FAIR-CSAR: 72 of 108 fine-tunes scored
 - SARDet-100K detection: 0 of 108 fine-tunes scored
 
 | check | passed | failed |
@@ -23,3 +23,10 @@ SSL runs finished: 24 of 36
 | SSL: same pictures for all 4 crop types | 24 | 0 |
 | SSL: settings equal plain DINO except the crop positions | 24 | 0 |
 | SSL: trained with the measured spot file | 18 | 0 |
+| Test: a no-SSL run exists to compare with | 216 | 0 |
+| Test: best epoch picked on validation only | 216 | 0 |
+| Test: loaded exactly the SSL model it should | 216 | 0 |
+| Test: one finished run per place | 216 | 0 |
+| Test: same GPU type | 216 | 0 |
+| Test: same images as the no-SSL run | 216 | 0 |
+| Test: same training settings as the no-SSL run | 216 | 0 |

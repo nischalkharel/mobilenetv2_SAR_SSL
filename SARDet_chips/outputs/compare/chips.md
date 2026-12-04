@@ -35,9 +35,17 @@ Mean per-class accuracy on test_clean, % (headline); per split and mean (sd). Th
 | SSL on ATRNet-STAR chips: RegionDINO object-only, teacher (SARMAE) regions | 83.6 / 77.8 / 80.8 | 80.7 (2.9) | 92.2 / 91.5 / 90.5 | 91.4 (0.9) | 96.6 / 98.4 / 97.0 | 97.3 (0.9) |
 | SSL on ATRNet-STAR chips: teacher-size random windows (control) | 84.4 / 79.7 / 80.8 | 81.7 (2.5) | 92.4 / 91.9 / 88.6 | 91.0 (2.0) | 96.2 / 97.8 / 96.9 | 97.0 (0.8) |
 | SSL on ATRNet-STAR chips: RegionDINO object-only, gradient (DINOSAR content map) regions | 85.2 / 81.7 / 80.4 | 82.5 (2.5) | 91.6 / 90.9 / 89.9 | 90.8 (0.8) | 96.3 / 97.6 / 96.8 | 96.9 (0.6) |
-| SSL on ATRNet-STAR chips: gradient-size random windows (control) | 81.7 / 78.4 / - | 80.0 (2.3) | 92.1 / 90.6 / - | 91.4 (1.1) | 95.3 / 97.6 / - | 96.5 (1.6) |
+| SSL on ATRNet-STAR chips: gradient-size random windows (control) | 81.7 / 78.4 / 79.5 | 79.8 (1.7) | 92.1 / 90.6 / 89.7 | 90.8 (1.2) | 95.3 / 97.6 / 96.7 | 96.5 (1.2) |
 | SSL on FAIR-CSAR tiles: LeJEPA | 82.3 / 81.1 / 79.2 | 80.9 (1.6) | 92.7 / 92.1 / 90.1 | 91.6 (1.4) | 96.5 / 98.1 / 95.9 | 96.8 (1.1) |
-| SSL on FAIR-CSAR tiles: SparK | 82.7 / 76.6 / - | 79.7 (4.3) | 91.0 / 90.0 / - | 90.5 (0.7) | 96.0 / 97.9 / - | 97.0 (1.3) |
+| SSL on FAIR-CSAR tiles: SparK | 82.7 / 76.6 / 79.3 | 79.5 (3.1) | 91.0 / 90.0 / 89.0 | 90.0 (1.0) | 96.0 / 97.9 / 96.8 | 96.9 (0.9) |
+| SSL on SARDet-100K scenes: published DINO, crops at random places | 84.1 / 85.4 / 78.8 | 82.8 (3.5) | 93.7 / 93.2 / 90.8 | 92.6 (1.6) | 96.5 / 98.1 / 96.7 | 97.1 (0.9) |
+| SSL on SARDet-100K scenes: published DINO, crops at brightness-rule spots | 85.9 / 83.3 / 80.9 | 83.3 (2.5) | 93.6 / 92.3 / 90.6 | 92.2 (1.5) | 96.7 / 97.8 / 96.8 | 97.1 (0.6) |
+| SSL on SARDet-100K scenes: published DINO, crops at SARMAE spots | 85.4 / 80.7 / 80.1 | 82.0 (2.9) | 93.5 / 93.8 / 90.3 | 92.6 (1.9) | 96.1 / 98.1 / 96.8 | 97.0 (1.0) |
+| SSL on SARDet-100K scenes: published DINO, crops at DINOSAR-map spots | 85.2 / 82.1 / 79.2 | 82.2 (3.0) | 91.7 / 92.6 / 89.4 | 91.3 (1.6) | 96.4 / 97.9 / 96.6 | 97.0 (0.8) |
+| SSL on FAIR-CSAR tiles: published DINO, crops at random places | 84.7 / 78.5 / 79.1 | 80.7 (3.4) | 92.6 / 92.8 / 89.9 | 91.8 (1.7) | 95.8 / 98.3 / 96.6 | 96.9 (1.3) |
+| SSL on FAIR-CSAR tiles: published DINO, crops at brightness-rule spots | 84.5 / 83.1 / 77.9 | 81.9 (3.5) | 91.7 / 93.4 / 90.5 | 91.9 (1.5) | 95.3 / 97.8 / 97.0 | 96.7 (1.2) |
+| SSL on FAIR-CSAR tiles: published DINO, crops at SARMAE spots | 80.9 / 82.3 / 79.9 | 81.0 (1.2) | 91.8 / 92.1 / 90.4 | 91.4 (0.9) | 96.6 / 97.9 / 96.2 | 96.9 (0.9) |
+| SSL on FAIR-CSAR tiles: published DINO, crops at DINOSAR-map spots | 84.8 / 78.7 / 78.7 | 80.7 (3.5) | 91.5 / 91.9 / 91.0 | 91.5 (0.5) | 95.2 / 97.7 / 96.5 | 96.4 (1.3) |
 
 ## Overall accuracy, test_clean
 
@@ -71,9 +79,17 @@ Mean per-class accuracy on test_clean, % (headline); per split and mean (sd). Th
 | SSL on ATRNet-STAR chips: RegionDINO object-only, teacher (SARMAE) regions | 93.1 / 90.6 / 92.2 | 92.0 (1.2) | 96.9 / 96.6 / 96.5 | 96.7 (0.2) | 98.9 / 99.2 / 98.8 | 99.0 (0.2) |
 | SSL on ATRNet-STAR chips: teacher-size random windows (control) | 93.2 / 91.2 / 91.9 | 92.1 (1.0) | 97.4 / 96.5 / 95.5 | 96.5 (1.0) | 98.5 / 99.1 / 98.8 | 98.8 (0.3) |
 | SSL on ATRNet-STAR chips: RegionDINO object-only, gradient (DINOSAR content map) regions | 94.1 / 91.8 / 92.4 | 92.8 (1.2) | 97.2 / 96.5 / 96.4 | 96.7 (0.5) | 98.9 / 99.0 / 98.8 | 98.9 (0.1) |
-| SSL on ATRNet-STAR chips: gradient-size random windows (control) | 93.4 / 91.6 / - | 92.5 (1.3) | 96.5 / 96.4 / - | 96.5 (0.1) | 98.5 / 99.1 / - | 98.8 (0.4) |
+| SSL on ATRNet-STAR chips: gradient-size random windows (control) | 93.4 / 91.6 / 92.9 | 92.6 (0.9) | 96.5 / 96.4 / 95.6 | 96.2 (0.5) | 98.5 / 99.1 / 98.7 | 98.7 (0.3) |
 | SSL on FAIR-CSAR tiles: LeJEPA | 91.9 / 91.9 / 91.6 | 91.8 (0.2) | 97.4 / 96.4 / 96.2 | 96.7 (0.6) | 98.9 / 99.0 / 98.3 | 98.8 (0.4) |
-| SSL on FAIR-CSAR tiles: SparK | 92.1 / 91.2 / - | 91.7 (0.6) | 95.9 / 96.4 / - | 96.1 (0.4) | 98.6 / 99.1 / - | 98.9 (0.3) |
+| SSL on FAIR-CSAR tiles: SparK | 92.1 / 91.2 / 91.7 | 91.7 (0.4) | 95.9 / 96.4 / 95.7 | 96.0 (0.3) | 98.6 / 99.1 / 98.5 | 98.7 (0.3) |
+| SSL on SARDet-100K scenes: published DINO, crops at random places | 92.7 / 92.8 / 91.8 | 92.4 (0.5) | 97.9 / 96.9 / 96.1 | 97.0 (0.9) | 98.9 / 99.3 / 98.8 | 99.0 (0.3) |
+| SSL on SARDet-100K scenes: published DINO, crops at brightness-rule spots | 94.0 / 92.7 / 93.4 | 93.4 (0.7) | 97.4 / 96.8 / 96.4 | 96.9 (0.5) | 98.9 / 99.2 / 98.8 | 99.0 (0.2) |
+| SSL on SARDet-100K scenes: published DINO, crops at SARMAE spots | 93.4 / 91.7 / 91.4 | 92.2 (1.0) | 97.5 / 97.4 / 96.3 | 97.1 (0.7) | 98.8 / 99.2 / 98.9 | 98.9 (0.2) |
+| SSL on SARDet-100K scenes: published DINO, crops at DINOSAR-map spots | 93.2 / 92.2 / 92.2 | 92.6 (0.6) | 97.3 / 97.3 / 96.1 | 96.9 (0.7) | 98.9 / 99.2 / 98.8 | 99.0 (0.2) |
+| SSL on FAIR-CSAR tiles: published DINO, crops at random places | 93.7 / 91.2 / 91.4 | 92.1 (1.4) | 97.1 / 96.2 / 96.4 | 96.6 (0.5) | 98.8 / 99.3 / 98.6 | 98.9 (0.3) |
+| SSL on FAIR-CSAR tiles: published DINO, crops at brightness-rule spots | 93.2 / 92.1 / 91.2 | 92.2 (1.0) | 97.2 / 96.5 / 96.7 | 96.8 (0.4) | 96.9 / 99.1 / 98.8 | 98.3 (1.2) |
+| SSL on FAIR-CSAR tiles: published DINO, crops at SARMAE spots | 92.2 / 91.3 / 91.4 | 91.6 (0.5) | 97.0 / 97.0 / 95.7 | 96.6 (0.8) | 98.9 / 99.2 / 98.6 | 98.9 (0.3) |
+| SSL on FAIR-CSAR tiles: published DINO, crops at DINOSAR-map spots | 93.3 / 90.5 / 92.0 | 91.9 (1.4) | 97.0 / 95.8 / 96.0 | 96.3 (0.6) | 98.2 / 99.2 / 98.6 | 98.7 (0.5) |
 
 ## Mean per-class accuracy, full test
 
@@ -107,9 +123,17 @@ Mean per-class accuracy on test_clean, % (headline); per split and mean (sd). Th
 | SSL on ATRNet-STAR chips: RegionDINO object-only, teacher (SARMAE) regions | 83.5 / 77.6 / 80.8 | 80.6 (3.0) | 91.9 / 91.2 / 90.4 | 91.2 (0.7) | 96.4 / 98.4 / 96.9 | 97.2 (1.0) |
 | SSL on ATRNet-STAR chips: teacher-size random windows (control) | 84.3 / 79.6 / 80.7 | 81.5 (2.5) | 92.0 / 91.6 / 88.5 | 90.7 (1.9) | 96.0 / 97.8 / 96.8 | 96.9 (0.9) |
 | SSL on ATRNet-STAR chips: RegionDINO object-only, gradient (DINOSAR content map) regions | 85.1 / 81.5 / 80.4 | 82.3 (2.4) | 91.3 / 90.7 / 89.8 | 90.6 (0.8) | 96.1 / 97.6 / 96.7 | 96.8 (0.7) |
-| SSL on ATRNet-STAR chips: gradient-size random windows (control) | 81.6 / 78.1 / - | 79.8 (2.5) | 91.8 / 90.3 / - | 91.0 (1.1) | 95.2 / 97.5 / - | 96.4 (1.7) |
+| SSL on ATRNet-STAR chips: gradient-size random windows (control) | 81.6 / 78.1 / 79.3 | 79.7 (1.8) | 91.8 / 90.3 / 89.6 | 90.6 (1.1) | 95.2 / 97.5 / 96.6 | 96.4 (1.2) |
 | SSL on FAIR-CSAR tiles: LeJEPA | 82.2 / 80.9 / 79.2 | 80.8 (1.5) | 92.5 / 92.0 / 89.8 | 91.4 (1.4) | 96.2 / 98.1 / 95.9 | 96.7 (1.2) |
-| SSL on FAIR-CSAR tiles: SparK | 82.5 / 76.4 / - | 79.4 (4.3) | 90.7 / 89.7 / - | 90.2 (0.7) | 95.8 / 97.9 / - | 96.8 (1.5) |
+| SSL on FAIR-CSAR tiles: SparK | 82.5 / 76.4 / 79.2 | 79.4 (3.1) | 90.7 / 89.7 / 88.8 | 89.7 (1.0) | 95.8 / 97.9 / 96.6 | 96.8 (1.0) |
+| SSL on SARDet-100K scenes: published DINO, crops at random places | 84.1 / 85.1 / 78.8 | 82.7 (3.4) | 93.4 / 92.8 / 90.8 | 92.3 (1.4) | 96.4 / 98.1 / 96.7 | 97.1 (0.9) |
+| SSL on SARDet-100K scenes: published DINO, crops at brightness-rule spots | 85.8 / 82.9 / 80.8 | 83.2 (2.5) | 93.5 / 92.2 / 90.5 | 92.0 (1.5) | 96.5 / 97.8 / 96.7 | 97.0 (0.7) |
+| SSL on SARDet-100K scenes: published DINO, crops at SARMAE spots | 85.3 / 80.4 / 80.0 | 81.9 (2.9) | 93.3 / 93.7 / 90.3 | 92.4 (1.9) | 95.9 / 98.1 / 96.8 | 96.9 (1.1) |
+| SSL on SARDet-100K scenes: published DINO, crops at DINOSAR-map spots | 84.9 / 81.7 / 79.2 | 81.9 (2.9) | 91.5 / 92.2 / 89.2 | 91.0 (1.6) | 96.2 / 97.9 / 96.4 | 96.9 (0.9) |
+| SSL on FAIR-CSAR tiles: published DINO, crops at random places | 84.5 / 78.2 / 79.1 | 80.6 (3.4) | 92.3 / 92.7 / 89.8 | 91.6 (1.6) | 95.7 / 98.3 / 96.5 | 96.8 (1.3) |
+| SSL on FAIR-CSAR tiles: published DINO, crops at brightness-rule spots | 84.4 / 82.9 / 77.8 | 81.7 (3.5) | 91.4 / 93.2 / 90.3 | 91.6 (1.5) | 95.1 / 97.7 / 96.9 | 96.6 (1.3) |
+| SSL on FAIR-CSAR tiles: published DINO, crops at SARMAE spots | 80.9 / 82.1 / 79.7 | 80.9 (1.2) | 91.6 / 91.8 / 90.2 | 91.2 (0.9) | 96.3 / 97.8 / 96.1 | 96.7 (0.9) |
+| SSL on FAIR-CSAR tiles: published DINO, crops at DINOSAR-map spots | 84.6 / 78.6 / 78.7 | 80.6 (3.5) | 91.3 / 91.7 / 91.0 | 91.3 (0.3) | 94.9 / 97.6 / 96.4 | 96.3 (1.4) |
 
 ## Overall accuracy, full test
 
@@ -143,9 +167,17 @@ Mean per-class accuracy on test_clean, % (headline); per split and mean (sd). Th
 | SSL on ATRNet-STAR chips: RegionDINO object-only, teacher (SARMAE) regions | 92.9 / 90.4 / 92.0 | 91.8 (1.3) | 96.8 / 96.4 / 96.5 | 96.6 (0.2) | 98.9 / 99.2 / 98.7 | 98.9 (0.2) |
 | SSL on ATRNet-STAR chips: teacher-size random windows (control) | 93.0 / 91.0 / 91.7 | 91.9 (1.0) | 97.3 / 96.3 / 95.4 | 96.3 (1.0) | 98.4 / 99.1 / 98.8 | 98.8 (0.3) |
 | SSL on ATRNet-STAR chips: RegionDINO object-only, gradient (DINOSAR content map) regions | 93.9 / 91.6 / 92.3 | 92.6 (1.2) | 97.1 / 96.4 / 96.3 | 96.6 (0.5) | 98.8 / 99.0 / 98.8 | 98.9 (0.1) |
-| SSL on ATRNet-STAR chips: gradient-size random windows (control) | 93.2 / 91.3 / - | 92.3 (1.3) | 96.4 / 96.2 / - | 96.3 (0.1) | 98.4 / 99.0 / - | 98.7 (0.4) |
+| SSL on ATRNet-STAR chips: gradient-size random windows (control) | 93.2 / 91.3 / 92.7 | 92.4 (1.0) | 96.4 / 96.2 / 95.5 | 96.0 (0.5) | 98.4 / 99.0 / 98.6 | 98.7 (0.3) |
 | SSL on FAIR-CSAR tiles: LeJEPA | 91.8 / 91.7 / 91.4 | 91.6 (0.2) | 97.3 / 96.3 / 96.1 | 96.6 (0.6) | 98.8 / 99.0 / 98.3 | 98.7 (0.4) |
-| SSL on FAIR-CSAR tiles: SparK | 92.0 / 91.0 / - | 91.5 (0.7) | 95.7 / 96.2 / - | 96.0 (0.4) | 98.5 / 99.1 / - | 98.8 (0.4) |
+| SSL on FAIR-CSAR tiles: SparK | 92.0 / 91.0 / 91.6 | 91.5 (0.5) | 95.7 / 96.2 / 95.6 | 95.9 (0.3) | 98.5 / 99.1 / 98.5 | 98.7 (0.3) |
+| SSL on SARDet-100K scenes: published DINO, crops at random places | 92.6 / 92.7 / 91.7 | 92.3 (0.6) | 97.8 / 96.7 / 96.1 | 96.9 (0.9) | 98.8 / 99.3 / 98.7 | 98.9 (0.3) |
+| SSL on SARDet-100K scenes: published DINO, crops at brightness-rule spots | 93.9 / 92.4 / 93.2 | 93.2 (0.8) | 97.4 / 96.7 / 96.3 | 96.8 (0.5) | 98.8 / 99.1 / 98.8 | 98.9 (0.2) |
+| SSL on SARDet-100K scenes: published DINO, crops at SARMAE spots | 93.2 / 91.5 / 91.3 | 92.0 (1.1) | 97.4 / 97.3 / 96.2 | 97.0 (0.7) | 98.7 / 99.1 / 98.8 | 98.9 (0.2) |
+| SSL on SARDet-100K scenes: published DINO, crops at DINOSAR-map spots | 93.0 / 92.0 / 92.1 | 92.4 (0.6) | 97.2 / 97.1 / 96.0 | 96.8 (0.7) | 98.8 / 99.1 / 98.7 | 98.9 (0.2) |
+| SSL on FAIR-CSAR tiles: published DINO, crops at random places | 93.6 / 90.9 / 91.3 | 91.9 (1.5) | 97.0 / 96.1 / 96.3 | 96.5 (0.5) | 98.8 / 99.2 / 98.5 | 98.8 (0.4) |
+| SSL on FAIR-CSAR tiles: published DINO, crops at brightness-rule spots | 93.1 / 91.8 / 91.1 | 92.0 (1.0) | 97.0 / 96.3 / 96.6 | 96.6 (0.4) | 96.8 / 99.1 / 98.8 | 98.2 (1.2) |
+| SSL on FAIR-CSAR tiles: published DINO, crops at SARMAE spots | 92.1 / 91.1 / 91.2 | 91.4 (0.5) | 96.9 / 96.8 / 95.6 | 96.5 (0.7) | 98.8 / 99.1 / 98.6 | 98.8 (0.3) |
+| SSL on FAIR-CSAR tiles: published DINO, crops at DINOSAR-map spots | 93.1 / 90.3 / 91.8 | 91.8 (1.4) | 96.9 / 95.7 / 95.9 | 96.1 (0.6) | 98.1 / 99.1 / 98.5 | 98.6 (0.5) |
 
 ## Paired differences, mean per-class accuracy on test_clean (points): method minus its reference, same split and budget
 
@@ -234,15 +266,39 @@ Reference: no SSL for DINO / LeJEPA / SparK; plain DINO for the RegionDINO rows 
 | SSL on ATRNet-STAR chips: RegionDINO object-only, gradient (DINOSAR content map) regions | 1pct | -0.8 / +1.6 / +0.5 | +0.4 | +2.3 / +1.3 / +0.9 | +1.5 |
 | SSL on ATRNet-STAR chips: RegionDINO object-only, gradient (DINOSAR content map) regions | 3pct | -0.2 / +0.7 / +2.0 | +0.8 | -1.0 / -0.5 / -0.3 | -0.6 |
 | SSL on ATRNet-STAR chips: RegionDINO object-only, gradient (DINOSAR content map) regions | 10pct | +0.3 / -0.5 / +0.6 | +0.2 | +0.1 / -0.0 / +1.2 | +0.4 |
-| SSL on ATRNet-STAR chips: gradient-size random windows (control) | 1pct | -3.5 / -3.4 / - | -3.5 | -1.2 / -2.1 / - | -1.7 |
-| SSL on ATRNet-STAR chips: gradient-size random windows (control) | 3pct | +0.6 / -0.3 / - | +0.1 | -0.4 / -0.9 / - | -0.6 |
-| SSL on ATRNet-STAR chips: gradient-size random windows (control) | 10pct | -1.0 / +0.0 / - | -0.5 | -0.9 / -0.0 / - | -0.5 |
+| SSL on ATRNet-STAR chips: gradient-size random windows (control) | 1pct | -3.5 / -3.4 / -0.9 | -2.6 | -1.2 / -2.1 / -0.1 | -1.1 |
+| SSL on ATRNet-STAR chips: gradient-size random windows (control) | 3pct | +0.6 / -0.3 / -0.1 | +0.0 | -0.4 / -0.9 / -0.5 | -0.6 |
+| SSL on ATRNet-STAR chips: gradient-size random windows (control) | 10pct | -1.0 / +0.0 / -0.1 | -0.4 | -0.9 / -0.0 / +1.1 | +0.0 |
 | SSL on FAIR-CSAR tiles: LeJEPA | 1pct | -0.5 / +0.6 / -0.3 | -0.1 | -0.5 / +0.6 / -0.3 | -0.1 |
 | SSL on FAIR-CSAR tiles: LeJEPA | 3pct | +0.2 / +0.6 / -0.2 | +0.2 | +0.2 / +0.6 / -0.2 | +0.2 |
 | SSL on FAIR-CSAR tiles: LeJEPA | 10pct | +0.2 / +0.5 / +0.3 | +0.3 | +0.2 / +0.5 / +0.3 | +0.3 |
-| SSL on FAIR-CSAR tiles: SparK | 1pct | -0.1 / -3.9 / - | -2.0 | -0.1 / -3.9 / - | -2.0 |
-| SSL on FAIR-CSAR tiles: SparK | 3pct | -1.5 / -1.5 / - | -1.5 | -1.5 / -1.5 / - | -1.5 |
-| SSL on FAIR-CSAR tiles: SparK | 10pct | -0.2 / +0.3 / - | +0.0 | -0.2 / +0.3 / - | +0.0 |
+| SSL on FAIR-CSAR tiles: SparK | 1pct | -0.1 / -3.9 / -0.3 | -1.4 | -0.1 / -3.9 / -0.3 | -1.4 |
+| SSL on FAIR-CSAR tiles: SparK | 3pct | -1.5 / -1.5 / -1.3 | -1.4 | -1.5 / -1.5 / -1.3 | -1.4 |
+| SSL on FAIR-CSAR tiles: SparK | 10pct | -0.2 / +0.3 / +1.1 | +0.4 | -0.2 / +0.3 / +1.1 | +0.4 |
+| SSL on SARDet-100K scenes: published DINO, crops at random places | 1pct | +1.3 / +4.9 / -0.7 | +1.8 | +1.3 / +4.9 / -0.7 | +1.8 |
+| SSL on SARDet-100K scenes: published DINO, crops at random places | 3pct | +1.2 / +1.7 / +0.6 | +1.1 | +1.2 / +1.7 / +0.6 | +1.1 |
+| SSL on SARDet-100K scenes: published DINO, crops at random places | 10pct | +0.3 / +0.5 / +1.1 | +0.6 | +0.3 / +0.5 / +1.1 | +0.6 |
+| SSL on SARDet-100K scenes: published DINO, crops at brightness-rule spots | 1pct | +1.7 / -2.1 / +2.0 | +0.6 | +3.0 / +2.8 / +1.3 | +2.4 |
+| SSL on SARDet-100K scenes: published DINO, crops at brightness-rule spots | 3pct | -0.1 / -0.9 / -0.2 | -0.4 | +1.1 / +0.8 / +0.3 | +0.7 |
+| SSL on SARDet-100K scenes: published DINO, crops at brightness-rule spots | 10pct | +0.2 / -0.3 / +0.1 | -0.0 | +0.5 / +0.2 / +1.2 | +0.6 |
+| SSL on SARDet-100K scenes: published DINO, crops at SARMAE spots | 1pct | +1.2 / -4.7 / +1.2 | -0.7 | +2.5 / +0.2 / +0.5 | +1.1 |
+| SSL on SARDet-100K scenes: published DINO, crops at SARMAE spots | 3pct | -0.2 / +0.6 / -0.4 | +0.0 | +1.0 / +2.3 / +0.1 | +1.1 |
+| SSL on SARDet-100K scenes: published DINO, crops at SARMAE spots | 10pct | -0.4 / +0.0 / +0.1 | -0.1 | -0.2 / +0.5 / +1.2 | +0.5 |
+| SSL on SARDet-100K scenes: published DINO, crops at DINOSAR-map spots | 1pct | +1.1 / -3.3 / +0.3 | -0.6 | +2.4 / +1.6 / -0.4 | +1.2 |
+| SSL on SARDet-100K scenes: published DINO, crops at DINOSAR-map spots | 3pct | -2.0 / -0.6 / -1.3 | -1.3 | -0.8 / +1.1 / -0.8 | -0.2 |
+| SSL on SARDet-100K scenes: published DINO, crops at DINOSAR-map spots | 10pct | -0.1 / -0.2 / -0.1 | -0.1 | +0.1 / +0.3 / +1.0 | +0.5 |
+| SSL on FAIR-CSAR tiles: published DINO, crops at random places | 1pct | +1.8 / -2.0 / -0.5 | -0.2 | +1.8 / -2.0 / -0.5 | -0.2 |
+| SSL on FAIR-CSAR tiles: published DINO, crops at random places | 3pct | +0.1 / +1.4 / -0.3 | +0.4 | +0.1 / +1.4 / -0.3 | +0.4 |
+| SSL on FAIR-CSAR tiles: published DINO, crops at random places | 10pct | -0.4 / +0.7 / +1.0 | +0.4 | -0.4 / +0.7 / +1.0 | +0.4 |
+| SSL on FAIR-CSAR tiles: published DINO, crops at brightness-rule spots | 1pct | -0.1 / +4.7 / -1.2 | +1.1 | +1.7 / +2.6 / -1.7 | +0.9 |
+| SSL on FAIR-CSAR tiles: published DINO, crops at brightness-rule spots | 3pct | -0.9 / +0.6 / +0.6 | +0.1 | -0.8 / +1.9 / +0.2 | +0.4 |
+| SSL on FAIR-CSAR tiles: published DINO, crops at brightness-rule spots | 10pct | -0.5 / -0.5 / +0.4 | -0.2 | -0.9 / +0.1 / +1.4 | +0.2 |
+| SSL on FAIR-CSAR tiles: published DINO, crops at SARMAE spots | 1pct | -3.7 / +3.8 / +0.8 | +0.3 | -2.0 / +1.8 / +0.3 | +0.0 |
+| SSL on FAIR-CSAR tiles: published DINO, crops at SARMAE spots | 3pct | -0.8 / -0.8 / +0.5 | -0.4 | -0.7 / +0.6 / +0.2 | +0.0 |
+| SSL on FAIR-CSAR tiles: published DINO, crops at SARMAE spots | 10pct | +0.8 / -0.4 / -0.5 | -0.0 | +0.4 / +0.2 / +0.5 | +0.4 |
+| SSL on FAIR-CSAR tiles: published DINO, crops at DINOSAR-map spots | 1pct | +0.2 / +0.3 / -0.4 | +0.0 | +2.0 / -1.7 / -0.9 | -0.2 |
+| SSL on FAIR-CSAR tiles: published DINO, crops at DINOSAR-map spots | 3pct | -1.1 / -0.9 / +1.1 | -0.3 | -1.0 / +0.4 / +0.7 | +0.1 |
+| SSL on FAIR-CSAR tiles: published DINO, crops at DINOSAR-map spots | 10pct | -0.7 / -0.6 / -0.2 | -0.5 | -1.1 / +0.0 / +0.8 | -0.1 |
 
 ## Per-class accuracy on test_clean, mean of splits (%)
 
@@ -279,9 +335,17 @@ Reference: no SSL for DINO / LeJEPA / SparK; plain DINO for the RegionDINO rows 
 | SSL on ATRNet-STAR chips: RegionDINO object-only, teacher (SARMAE) regions | 96.9 | 93.0 | 84.9 | 66.1 | 94.7 | 48.7 |
 | SSL on ATRNet-STAR chips: teacher-size random windows (control) | 96.3 | 94.0 | 83.3 | 66.6 | 95.1 | 54.6 |
 | SSL on ATRNet-STAR chips: RegionDINO object-only, gradient (DINOSAR content map) regions | 96.8 | 94.9 | 85.5 | 67.8 | 95.4 | 54.3 |
-| SSL on ATRNet-STAR chips: gradient-size random windows (control) | 97.6 | 95.6 | 77.0 | 59.4 | 96.6 | 53.9 |
+| SSL on ATRNet-STAR chips: gradient-size random windows (control) | 97.6 | 95.7 | 80.8 | 59.2 | 96.9 | 48.9 |
 | SSL on FAIR-CSAR tiles: LeJEPA | 97.0 | 93.0 | 81.7 | 62.6 | 95.8 | 55.3 |
-| SSL on FAIR-CSAR tiles: SparK | 96.5 | 94.0 | 79.2 | 61.7 | 96.1 | 50.4 |
+| SSL on FAIR-CSAR tiles: SparK | 96.2 | 93.6 | 81.7 | 64.1 | 96.3 | 45.2 |
+| SSL on SARDet-100K scenes: published DINO, crops at random places | 96.8 | 93.1 | 80.8 | 75.7 | 94.0 | 56.2 |
+| SSL on SARDet-100K scenes: published DINO, crops at brightness-rule spots | 97.9 | 94.6 | 88.1 | 68.8 | 95.1 | 55.5 |
+| SSL on SARDet-100K scenes: published DINO, crops at SARMAE spots | 97.0 | 93.8 | 81.3 | 67.2 | 94.3 | 58.8 |
+| SSL on SARDet-100K scenes: published DINO, crops at DINOSAR-map spots | 96.1 | 95.6 | 87.1 | 62.7 | 96.6 | 54.8 |
+| SSL on FAIR-CSAR tiles: published DINO, crops at random places | 97.4 | 93.9 | 83.8 | 58.2 | 96.7 | 54.4 |
+| SSL on FAIR-CSAR tiles: published DINO, crops at brightness-rule spots | 96.4 | 94.2 | 88.7 | 60.5 | 96.3 | 55.0 |
+| SSL on FAIR-CSAR tiles: published DINO, crops at SARMAE spots | 95.4 | 94.8 | 84.2 | 68.2 | 92.5 | 51.0 |
+| SSL on FAIR-CSAR tiles: published DINO, crops at DINOSAR-map spots | 97.1 | 93.1 | 87.1 | 60.0 | 96.0 | 51.3 |
 
 3pct:
 
@@ -315,9 +379,17 @@ Reference: no SSL for DINO / LeJEPA / SparK; plain DINO for the RegionDINO rows 
 | SSL on ATRNet-STAR chips: RegionDINO object-only, teacher (SARMAE) regions | 98.4 | 97.5 | 95.6 | 88.9 | 96.8 | 71.2 |
 | SSL on ATRNet-STAR chips: teacher-size random windows (control) | 98.1 | 97.5 | 94.4 | 88.6 | 97.1 | 70.2 |
 | SSL on ATRNet-STAR chips: RegionDINO object-only, gradient (DINOSAR content map) regions | 98.4 | 97.9 | 95.0 | 87.5 | 97.2 | 68.7 |
-| SSL on ATRNet-STAR chips: gradient-size random windows (control) | 97.7 | 98.1 | 95.6 | 86.1 | 97.2 | 73.5 |
+| SSL on ATRNet-STAR chips: gradient-size random windows (control) | 97.5 | 97.4 | 95.0 | 87.0 | 97.4 | 70.7 |
 | SSL on FAIR-CSAR tiles: LeJEPA | 98.4 | 97.4 | 95.9 | 88.3 | 96.7 | 72.9 |
-| SSL on FAIR-CSAR tiles: SparK | 97.6 | 97.0 | 94.3 | 89.7 | 96.6 | 67.7 |
+| SSL on FAIR-CSAR tiles: SparK | 97.8 | 96.5 | 94.1 | 88.9 | 96.7 | 65.9 |
+| SSL on SARDet-100K scenes: published DINO, crops at random places | 98.5 | 97.9 | 96.6 | 91.4 | 95.5 | 75.3 |
+| SSL on SARDet-100K scenes: published DINO, crops at brightness-rule spots | 98.6 | 97.4 | 96.9 | 89.0 | 96.7 | 74.4 |
+| SSL on SARDet-100K scenes: published DINO, crops at SARMAE spots | 98.6 | 97.8 | 95.2 | 93.6 | 95.7 | 74.5 |
+| SSL on SARDet-100K scenes: published DINO, crops at DINOSAR-map spots | 98.8 | 97.9 | 93.7 | 88.7 | 97.2 | 71.3 |
+| SSL on FAIR-CSAR tiles: published DINO, crops at random places | 98.5 | 96.6 | 96.7 | 90.8 | 96.0 | 72.1 |
+| SSL on FAIR-CSAR tiles: published DINO, crops at brightness-rule spots | 98.7 | 97.1 | 97.3 | 90.2 | 95.8 | 72.0 |
+| SSL on FAIR-CSAR tiles: published DINO, crops at SARMAE spots | 98.3 | 97.2 | 95.9 | 89.6 | 96.4 | 71.1 |
+| SSL on FAIR-CSAR tiles: published DINO, crops at DINOSAR-map spots | 98.4 | 96.2 | 94.9 | 90.1 | 95.8 | 73.5 |
 
 10pct:
 
@@ -351,9 +423,17 @@ Reference: no SSL for DINO / LeJEPA / SparK; plain DINO for the RegionDINO rows 
 | SSL on ATRNet-STAR chips: RegionDINO object-only, teacher (SARMAE) regions | 99.3 | 99.7 | 99.7 | 96.2 | 98.4 | 90.5 |
 | SSL on ATRNet-STAR chips: teacher-size random windows (control) | 99.2 | 99.5 | 99.8 | 95.8 | 98.4 | 89.1 |
 | SSL on ATRNet-STAR chips: RegionDINO object-only, gradient (DINOSAR content map) regions | 99.5 | 99.6 | 99.5 | 96.8 | 97.6 | 88.5 |
-| SSL on ATRNet-STAR chips: gradient-size random windows (control) | 99.2 | 99.7 | 99.8 | 95.4 | 98.4 | 86.3 |
+| SSL on ATRNet-STAR chips: gradient-size random windows (control) | 99.2 | 99.6 | 99.7 | 95.7 | 98.1 | 87.0 |
 | SSL on FAIR-CSAR tiles: LeJEPA | 99.1 | 99.8 | 99.6 | 96.7 | 97.3 | 88.6 |
-| SSL on FAIR-CSAR tiles: SparK | 99.4 | 99.4 | 99.6 | 95.8 | 98.3 | 89.3 |
+| SSL on FAIR-CSAR tiles: SparK | 99.2 | 99.4 | 99.6 | 96.1 | 98.1 | 89.0 |
+| SSL on SARDet-100K scenes: published DINO, crops at random places | 99.4 | 99.7 | 99.3 | 96.7 | 98.4 | 89.3 |
+| SSL on SARDet-100K scenes: published DINO, crops at brightness-rule spots | 99.4 | 99.7 | 99.8 | 95.9 | 98.3 | 89.6 |
+| SSL on SARDet-100K scenes: published DINO, crops at SARMAE spots | 99.5 | 99.7 | 99.6 | 96.3 | 98.0 | 89.1 |
+| SSL on SARDet-100K scenes: published DINO, crops at DINOSAR-map spots | 99.4 | 99.8 | 99.5 | 96.5 | 98.0 | 88.7 |
+| SSL on FAIR-CSAR tiles: published DINO, crops at random places | 99.2 | 99.6 | 99.9 | 96.1 | 98.5 | 88.2 |
+| SSL on FAIR-CSAR tiles: published DINO, crops at brightness-rule spots | 98.1 | 99.7 | 99.3 | 96.1 | 97.6 | 89.4 |
+| SSL on FAIR-CSAR tiles: published DINO, crops at SARMAE spots | 99.3 | 99.7 | 99.6 | 96.1 | 98.3 | 88.3 |
+| SSL on FAIR-CSAR tiles: published DINO, crops at DINOSAR-map spots | 99.0 | 99.8 | 99.3 | 94.5 | 98.3 | 87.7 |
 
 ## Per-source accuracy on test_clean, mean of splits (%)
 
@@ -390,9 +470,17 @@ Reference: no SSL for DINO / LeJEPA / SparK; plain DINO for the RegionDINO rows 
 | SSL on ATRNet-STAR chips: RegionDINO object-only, teacher (SARMAE) regions | 77.4 | 93.7 | 91.8 | 81.3 | 96.7 | 95.0 | 84.9 | 93.6 | 99.4 |
 | SSL on ATRNet-STAR chips: teacher-size random windows (control) | 68.9 | 93.1 | 90.1 | 82.8 | 97.2 | 96.5 | 83.3 | 89.1 | 99.3 |
 | SSL on ATRNet-STAR chips: RegionDINO object-only, gradient (DINOSAR content map) regions | 73.7 | 94.1 | 89.5 | 83.3 | 95.6 | 98.0 | 85.5 | 90.6 | 99.3 |
-| SSL on ATRNet-STAR chips: gradient-size random windows (control) | 89.3 | 95.2 | 92.5 | 80.5 | 96.5 | 97.7 | 77.0 | 88.5 | 99.6 |
+| SSL on ATRNet-STAR chips: gradient-size random windows (control) | 86.5 | 95.5 | 91.3 | 80.5 | 96.9 | 98.1 | 80.8 | 91.4 | 99.5 |
 | SSL on FAIR-CSAR tiles: LeJEPA | 81.2 | 93.2 | 90.9 | 81.7 | 97.4 | 95.0 | 81.7 | 93.8 | 99.6 |
-| SSL on FAIR-CSAR tiles: SparK | 70.0 | 93.6 | 92.4 | 80.7 | 95.5 | 95.9 | 79.2 | 90.0 | 99.4 |
+| SSL on FAIR-CSAR tiles: SparK | 70.8 | 92.4 | 90.4 | 81.9 | 94.9 | 96.0 | 81.7 | 93.1 | 99.3 |
+| SSL on SARDet-100K scenes: published DINO, crops at random places | 85.7 | 93.0 | 89.5 | 85.3 | 97.3 | 95.9 | 80.8 | 92.9 | 99.2 |
+| SSL on SARDet-100K scenes: published DINO, crops at brightness-rule spots | 88.2 | 95.7 | 89.4 | 83.6 | 96.8 | 97.7 | 88.1 | 92.6 | 99.6 |
+| SSL on SARDet-100K scenes: published DINO, crops at SARMAE spots | 86.7 | 93.4 | 89.6 | 82.9 | 97.6 | 96.3 | 81.3 | 88.4 | 99.5 |
+| SSL on SARDet-100K scenes: published DINO, crops at DINOSAR-map spots | 79.3 | 91.7 | 88.9 | 82.1 | 96.8 | 99.0 | 87.1 | 86.9 | 99.5 |
+| SSL on FAIR-CSAR tiles: published DINO, crops at random places | 79.5 | 94.9 | 89.3 | 80.8 | 98.5 | 96.7 | 83.8 | 92.7 | 99.5 |
+| SSL on FAIR-CSAR tiles: published DINO, crops at brightness-rule spots | 66.7 | 94.2 | 89.6 | 81.4 | 96.6 | 96.6 | 88.7 | 89.0 | 99.4 |
+| SSL on FAIR-CSAR tiles: published DINO, crops at SARMAE spots | 76.9 | 91.1 | 88.5 | 81.7 | 96.6 | 97.4 | 84.2 | 83.1 | 98.8 |
+| SSL on FAIR-CSAR tiles: published DINO, crops at DINOSAR-map spots | 77.8 | 94.1 | 90.0 | 80.4 | 97.6 | 95.8 | 87.1 | 92.2 | 99.5 |
 
 3pct:
 
@@ -426,9 +514,17 @@ Reference: no SSL for DINO / LeJEPA / SparK; plain DINO for the RegionDINO rows 
 | SSL on ATRNet-STAR chips: RegionDINO object-only, teacher (SARMAE) regions | 89.0 | 96.5 | 93.8 | 92.1 | 98.7 | 99.8 | 95.6 | 94.7 | 99.7 |
 | SSL on ATRNet-STAR chips: teacher-size random windows (control) | 87.0 | 95.9 | 95.0 | 92.2 | 98.2 | 99.0 | 94.4 | 92.1 | 99.8 |
 | SSL on ATRNet-STAR chips: RegionDINO object-only, gradient (DINOSAR content map) regions | 89.3 | 96.9 | 94.1 | 91.7 | 99.1 | 99.9 | 95.0 | 93.7 | 99.8 |
-| SSL on ATRNet-STAR chips: gradient-size random windows (control) | 80.5 | 96.3 | 94.5 | 91.6 | 98.5 | 99.7 | 95.6 | 89.2 | 99.8 |
+| SSL on ATRNet-STAR chips: gradient-size random windows (control) | 85.0 | 94.9 | 93.3 | 91.7 | 98.5 | 99.7 | 95.0 | 90.6 | 99.6 |
 | SSL on FAIR-CSAR tiles: LeJEPA | 91.5 | 96.3 | 94.6 | 91.8 | 98.2 | 99.4 | 95.9 | 96.3 | 99.8 |
-| SSL on FAIR-CSAR tiles: SparK | 73.8 | 96.1 | 93.8 | 92.3 | 98.4 | 98.9 | 94.3 | 90.5 | 99.7 |
+| SSL on FAIR-CSAR tiles: SparK | 81.2 | 95.9 | 92.8 | 91.8 | 98.3 | 99.0 | 94.1 | 92.3 | 99.7 |
+| SSL on SARDet-100K scenes: published DINO, crops at random places | 96.7 | 96.8 | 94.5 | 92.7 | 98.6 | 99.6 | 96.6 | 91.9 | 99.7 |
+| SSL on SARDet-100K scenes: published DINO, crops at brightness-rule spots | 90.6 | 97.3 | 93.1 | 92.4 | 99.1 | 99.9 | 96.9 | 94.7 | 99.8 |
+| SSL on SARDet-100K scenes: published DINO, crops at SARMAE spots | 91.5 | 96.9 | 94.5 | 93.3 | 98.9 | 99.7 | 95.2 | 96.4 | 99.9 |
+| SSL on SARDet-100K scenes: published DINO, crops at DINOSAR-map spots | 95.4 | 97.7 | 94.1 | 92.5 | 99.0 | 99.8 | 93.7 | 92.3 | 99.8 |
+| SSL on FAIR-CSAR tiles: published DINO, crops at random places | 89.3 | 97.1 | 92.1 | 92.4 | 99.0 | 99.4 | 96.7 | 94.7 | 99.8 |
+| SSL on FAIR-CSAR tiles: published DINO, crops at brightness-rule spots | 90.6 | 97.6 | 93.9 | 91.9 | 97.0 | 99.5 | 97.3 | 94.5 | 99.8 |
+| SSL on FAIR-CSAR tiles: published DINO, crops at SARMAE spots | 84.3 | 96.7 | 94.2 | 92.2 | 98.9 | 99.2 | 95.9 | 93.7 | 99.8 |
+| SSL on FAIR-CSAR tiles: published DINO, crops at DINOSAR-map spots | 93.5 | 96.8 | 91.7 | 92.1 | 98.2 | 99.1 | 94.9 | 93.3 | 99.7 |
 
 10pct:
 
@@ -462,6 +558,14 @@ Reference: no SSL for DINO / LeJEPA / SparK; plain DINO for the RegionDINO rows 
 | SSL on ATRNet-STAR chips: RegionDINO object-only, teacher (SARMAE) regions | 99.1 | 98.3 | 99.3 | 97.0 | 99.5 | 99.7 | 99.7 | 97.0 | 99.9 |
 | SSL on ATRNet-STAR chips: teacher-size random windows (control) | 98.5 | 98.0 | 98.8 | 96.7 | 99.4 | 99.8 | 99.8 | 97.0 | 99.9 |
 | SSL on ATRNet-STAR chips: RegionDINO object-only, gradient (DINOSAR content map) regions | 99.0 | 98.9 | 99.0 | 96.5 | 99.1 | 99.9 | 99.5 | 97.5 | 99.9 |
-| SSL on ATRNet-STAR chips: gradient-size random windows (control) | 97.2 | 98.1 | 99.2 | 96.4 | 99.2 | 99.8 | 99.8 | 95.9 | 99.9 |
+| SSL on ATRNet-STAR chips: gradient-size random windows (control) | 97.5 | 97.8 | 99.1 | 96.5 | 99.3 | 99.7 | 99.7 | 97.1 | 99.9 |
 | SSL on FAIR-CSAR tiles: LeJEPA | 98.9 | 97.6 | 99.3 | 96.3 | 99.5 | 99.8 | 99.6 | 98.0 | 99.9 |
-| SSL on FAIR-CSAR tiles: SparK | 98.8 | 98.3 | 99.5 | 96.6 | 98.8 | 99.5 | 99.6 | 98.7 | 99.9 |
+| SSL on FAIR-CSAR tiles: SparK | 98.1 | 97.7 | 99.2 | 96.6 | 99.0 | 99.6 | 99.6 | 98.6 | 99.9 |
+| SSL on SARDet-100K scenes: published DINO, crops at random places | 98.7 | 98.4 | 99.0 | 97.1 | 99.5 | 99.9 | 99.3 | 98.5 | 99.9 |
+| SSL on SARDet-100K scenes: published DINO, crops at brightness-rule spots | 98.7 | 98.7 | 99.0 | 96.8 | 99.5 | 99.9 | 99.8 | 97.1 | 99.9 |
+| SSL on SARDet-100K scenes: published DINO, crops at SARMAE spots | 99.2 | 98.6 | 99.0 | 96.7 | 99.5 | 99.9 | 99.6 | 98.5 | 99.9 |
+| SSL on SARDet-100K scenes: published DINO, crops at DINOSAR-map spots | 98.9 | 98.3 | 99.2 | 96.7 | 99.3 | 99.9 | 99.5 | 98.1 | 99.9 |
+| SSL on FAIR-CSAR tiles: published DINO, crops at random places | 98.6 | 98.0 | 99.1 | 96.8 | 99.6 | 99.8 | 99.9 | 97.8 | 99.9 |
+| SSL on FAIR-CSAR tiles: published DINO, crops at brightness-rule spots | 98.3 | 94.1 | 99.2 | 96.4 | 99.5 | 99.7 | 99.3 | 96.8 | 99.8 |
+| SSL on FAIR-CSAR tiles: published DINO, crops at SARMAE spots | 98.2 | 98.1 | 99.0 | 96.8 | 99.0 | 99.9 | 99.6 | 98.4 | 99.9 |
+| SSL on FAIR-CSAR tiles: published DINO, crops at DINOSAR-map spots | 98.7 | 97.2 | 99.3 | 96.1 | 99.5 | 99.9 | 99.3 | 97.4 | 99.8 |
