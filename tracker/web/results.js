@@ -145,6 +145,28 @@ const CPN = {1: "Random crops", 2: "Brightness rule", 3: "SARMAE", 4: "DINOSAR m
 const CPT = [...TESTS.map(t => ({...t, pre: t.id === "atr" ? "x" : t.id === "sd" ? "c" : "f", base: t.id === "atr" ? "x_cp_base" : t.base})), {id: "det", file: "detection", base: "d_base", name: "SARDet-100K detection", what: "find and label objects (mAP)", pre: "d"}];
 const CPR = [["V", PILES[0]], ["S", PILES[1]], ["F", PILES[2]]];
 function chg(c) { return c ? `<td class="ch ${better(c) ? "hi" : worse(c) ? "lo" : "soft"}" data-tip="${c.a.toFixed(1)} against ${c.r.toFixed(1)} (each repeat: ${each(c.d)})${c.n < 3 ? ". Only " + c.n + " repeats so far" : ""}">${sg(c.diff)}</td>` : `<td class="ch soft">–</td>`; }
+let FIND = 2;
+// one color grid: rows = SSL images, columns = tests; each box = score of A, score of B, change, 3 repeat dots
+function grid(a, b, aName, bName) {
+  let n = 0, up = 0, down = 0, h = `<div class="h">SSL images</div>` + CPT.map(headTest).join("");
+  CPR.forEach(([r, p]) => { h += pile(p); CPT.forEach(t => {
+    const c = cmp(t.file, a(t, r), b(t, r)), same = p.id === t.id || (t.id === "det" && p.id === "sd");
+    if (!c) { h += `<div class="cell none${same ? " same" : ""}">${r === "V" ? "SSL training still running" : t.id === "det" ? "detection still running" : "not run yet"}</div>`; return; }
+    if (full(c)) { n++; up += better(c); down += worse(c); }
+    h += `<div class="cell${same ? " same" : ""}" style="background:${tint(c.diff * (t.id === "atr" ? 3 : 4))}" data-tip="${aName} ${c.a.toFixed(1)}, ${bName} ${c.r.toFixed(1)}. Change ${sg(c.diff)} points (each repeat: ${each(c.d)})"><span class="big">${sg(c.diff)}</span><span class="vs">${c.a.toFixed(1)} vs ${c.r.toFixed(1)} ${repDots(c.d)}</span>${c.n < 3 ? `<span class="two">${c.n} repeats</span>` : ""}</div>`; }); });
+  return {html: `<div class="wrap"><div class="heat2">${h}</div></div>`, n, up, down};
+}
+function sQ() {
+  $("finder").innerHTML = [2, 3, 4].map(k => `<button data-k="${k}" class="${k === FIND ? "on" : ""}">${CPN[k]}</button>`).join("");
+  const fn = CPN[FIND], g = grid((t, r) => `${t.pre}_cp_${r}${FIND}`, (t, r) => `${t.pre}_cp_${r}1`, fn, "random");
+  $("cQ1").innerHTML = g.html;
+  $("aQ1").innerHTML = `With ${lbl()} labels, ${fn.toLowerCase().replace("sarmae", "SARMAE").replace("dinosar", "DINOSAR")} crops score higher than random crops in all 3 repeats in <b>${g.up} of ${g.n}</b> boxes, and lower in all 3 in <b class="dn">${g.down}</b>.`;
+  $("kQ1").innerHTML = `<b>Big number</b> = ${fn} score minus random-crop score, in points. <b>Small numbers</b> = the two scores (${fn} first). Everything else is the same: crop sizes, number of crops, training length, labels and test images. Darker = bigger change (the scale is stretched so small changes still show).`;
+  const q = grid((t, r) => `${t.pre}_cp_${r}1`, t => t.base, "plain DINO", "no SSL");
+  $("cQ2").innerHTML = q.html;
+  $("aQ2").innerHTML = `With ${lbl()} labels, plain DINO scores higher than no SSL in all 3 repeats in <b>${q.up} of ${q.n}</b> boxes, and lower in all 3 in <b class="dn">${q.down}</b>.`;
+  $("kQ2").innerHTML = `<b>Big number</b> = plain DINO score minus no-SSL score. <b>Small numbers</b> = plain DINO score vs no-SSL score. Outlined = SSL and test use the same dataset.`;
+}
 function sA() {
   let done = 0, total = 0, up = 0, n = 0, uo = 0, no = 0, h = `<div class="h">SSL images</div>` + CPT.map(headTest).join("");
   CPR.forEach(([r, p]) => { h += pile(p); CPT.forEach(t => {
@@ -189,12 +211,12 @@ function s6() {
 }
 
 const NEW = !!document.getElementById("c6b");
-function draw() { if (NEW) sA(); else { s1(); s2(); s4(); s5(); } document.querySelectorAll("main.res section").forEach(bindTips); }
+function draw() { if (NEW) { sQ(); sA(); } else { s1(); s2(); s4(); s5(); } document.querySelectorAll("main.res section").forEach(bindTips); }
 (async () => {
   await shell("results.html");
   await Promise.all(["classification", "chips", "fair_chips", "detection", "crops"].map(async n => DATA[n] = await load(n)));
   $("labels").innerHTML = LINE3.map(b => `<button data-b="${b}" class="${b === B ? "on" : ""}">${bud(b)} labels</button>`).join("");
   $("labels").onclick = e => { const b = e.target.dataset.b; if (!b) return; B = b; document.querySelectorAll("#labels button").forEach(x => x.classList.toggle("on", x.dataset.b === b)); draw(); };
-  if (NEW) { s6(); sV(); } else s3();
+  if (NEW) { s6(); sV(); $("finder").onclick = e => { const k = +e.target.dataset.k; if (k) { FIND = k; draw(); } }; } else s3();
   draw();
 })();
