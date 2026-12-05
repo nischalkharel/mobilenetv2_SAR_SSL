@@ -5,8 +5,6 @@ Each cell: score with random crops (plain DINO) -> score with the finder, then i
 Score = share of the group's test pictures classified right (detection: average precision). Mean of the repeats both have.
 The results page scores the two chip tests by the average over object types, so their 'All test pictures' line can differ a little from the page.
 
-Not available on this machine: FAIR-CSAR object size (needs FAIR_chips chips.csv, on CRC, or outputs/analysis/fair_test_sizes.csv)
-
 ## Test: ATRNet-STAR. SSL on SARDet-100K
 
 | Situation | Group | Pictures | Brightness rule | DINOSAR map | SARMAE |
@@ -218,6 +216,9 @@ Not available on this machine: FAIR-CSAR object size (needs FAIR_chips chips.csv
 | Situation | Group | Pictures | Brightness rule | DINOSAR map | SARMAE |
 |---|---|---|---|---|---|
 | All test pictures | all | 4486 | 44.5 -> 46.1 (2/3) | 44.5 -> 46.7 (3/3) | 44.5 -> 45.4 (2/3) |
+| Object size (longer side) | small (up to 42 px) | 1547 | 51.0 -> 52.7 (2/3) | 51.0 -> 52.5 (2/3) | 51.0 -> 52.3 (2/3) |
+| Object size (longer side) | medium (42 to 69 px) | 1499 | 46.9 -> 47.3 (2/3) | 46.9 -> 48.2 (2/3) | 46.9 -> 46.8 (2/3) |
+| Object size (longer side) | large (over 69 px) | 1440 | 35.0 -> 37.5 (3/3) | 35.0 -> 38.9 (3/3) | 35.0 -> 36.6 (3/3) |
 | Object category | Aircraft | 813 | 22.9 -> 22.8 (1/3) | 22.9 -> 23.9 (3/3) | 22.9 -> 24.3 (3/3) |
 | Object category | Bridge | 227 | 27.2 -> 31.4 (3/3) | 27.2 -> 29.5 (2/3) | 27.2 -> 30.8 (3/3) |
 | Object category | Ship | 1928 | 31.6 -> 32.5 (2/3) | 31.6 -> 32.2 (2/3) | 31.6 -> 32.1 (2/3) |
@@ -250,6 +251,9 @@ Not available on this machine: FAIR-CSAR object size (needs FAIR_chips chips.csv
 | Situation | Group | Pictures | Brightness rule | DINOSAR map | SARMAE |
 |---|---|---|---|---|---|
 | All test pictures | all | 4486 | 46.9 -> 47.3 (2/3) | 46.9 -> 47.7 (3/3) | 46.9 -> 47.5 (2/3) |
+| Object size (longer side) | small (up to 42 px) | 1547 | 53.4 -> 53.2 (1/3) | 53.4 -> 54.2 (1/3) | 53.4 -> 54.1 (2/3) |
+| Object size (longer side) | medium (42 to 69 px) | 1499 | 48.9 -> 50.0 (3/3) | 48.9 -> 49.7 (3/3) | 48.9 -> 49.8 (2/3) |
+| Object size (longer side) | large (over 69 px) | 1440 | 37.8 -> 38.3 (1/3) | 37.8 -> 38.5 (1/3) | 37.8 -> 38.1 (1/3) |
 | Object category | Aircraft | 813 | 25.7 -> 24.1 (1/3) | 25.7 -> 24.2 (0/3) | 25.7 -> 25.1 (1/3) |
 | Object category | Bridge | 227 | 31.1 -> 34.5 (3/3) | 31.1 -> 32.6 (2/3) | 31.1 -> 30.2 (1/3) |
 | Object category | Ship | 1928 | 32.5 -> 33.6 (1/3) | 32.5 -> 34.5 (2/3) | 32.5 -> 33.5 (3/3) |
@@ -276,5 +280,53 @@ Not available on this machine: FAIR-CSAR object size (needs FAIR_chips chips.csv
 | Object type | Warship | 91 | 22.3 -> 20.9 (1/3) | 22.3 -> 20.9 (2/3) | 22.3 -> 20.1 (0/3) |
 | Satellite | GF3 | 4206 | 46.6 -> 47.2 (2/3) | 46.6 -> 47.6 (2/3) | 46.6 -> 47.4 (2/3) |
 | Satellite | GF3B | 280 | 51.4 -> 50.1 (1/3) | 51.4 -> 49.4 (1/3) | 51.4 -> 49.3 (2/3) |
+
+## Test: SARDet-100K detection. SSL on SARDet-100K
+
+| Situation | Group | Pictures | Brightness rule | DINOSAR map | SARMAE |
+|---|---|---|---|---|---|
+| All test pictures | all |  | 17.6 -> 18.1 (3/3) | 17.6 -> 17.8 (3/3) | 17.6 -> 18.2 (3/3) |
+| Object size | small |  | 15.3 -> 15.5 (2/3) | 15.3 -> 15.8 (3/3) | 15.3 -> 15.5 (2/3) |
+| Object size | medium |  | 23.7 -> 24.8 (3/3) | 23.7 -> 24.2 (3/3) | 23.7 -> 24.5 (2/3) |
+| Object size | large |  | 10.8 -> 11.0 (2/3) | 10.8 -> 10.2 (0/3) | 10.8 -> 10.8 (1/3) |
+| Object type | aircraft |  | 21.8 -> 21.8 (1/3) | 21.8 -> 21.2 (0/3) | 21.8 -> 22.3 (2/3) |
+| Object type | bridge |  | 5.2 -> 5.5 (3/3) | 5.2 -> 5.3 (2/3) | 5.2 -> 5.5 (3/3) |
+| Object type | car |  | 28.6 -> 30.2 (3/3) | 28.6 -> 30.0 (3/3) | 28.6 -> 30.6 (3/3) |
+| Object type | harbor |  | 5.3 -> 5.0 (1/3) | 5.3 -> 4.9 (1/3) | 5.3 -> 5.0 (1/3) |
+| Object type | ship |  | 34.5 -> 34.4 (1/3) | 34.5 -> 34.6 (2/3) | 34.5 -> 34.9 (3/3) |
+| Object type | tank |  | 10.5 -> 11.4 (3/3) | 10.5 -> 11.0 (3/3) | 10.5 -> 10.7 (2/3) |
+| Source dataset | AIR_SARShip |  | 8.2 -> 8.6 (3/3) | 8.2 -> 8.5 (2/3) | 8.2 -> 9.2 (3/3) |
+| Source dataset | HRSID |  | 32.5 -> 33.1 (1/3) | 32.5 -> 33.6 (3/3) | 32.5 -> 33.3 (3/3) |
+| Source dataset | MSAR |  | 18.6 -> 19.6 (3/3) | 18.6 -> 19.2 (3/3) | 18.6 -> 19.1 (2/3) |
+| Source dataset | OGSOD |  | 3.7 -> 3.6 (1/3) | 3.7 -> 3.6 (2/3) | 3.7 -> 3.7 (2/3) |
+| Source dataset | SADD |  | 22.1 -> 20.7 (0/3) | 22.1 -> 20.2 (0/3) | 22.1 -> 20.6 (0/3) |
+| Source dataset | SAR-AIRcraft |  | 22.9 -> 23.0 (2/3) | 22.9 -> 22.3 (0/3) | 22.9 -> 23.5 (2/3) |
+| Source dataset | SIVED |  | 28.9 -> 30.5 (3/3) | 28.9 -> 30.2 (3/3) | 28.9 -> 30.8 (3/3) |
+| Source dataset | SSDD |  | 36.3 -> 35.6 (1/3) | 36.3 -> 36.2 (1/3) | 36.3 -> 36.2 (1/3) |
+| Source dataset | Shipdataset |  | 39.5 -> 39.0 (0/3) | 39.5 -> 39.1 (1/3) | 39.5 -> 39.6 (1/3) |
+
+## Test: SARDet-100K detection. SSL on FAIR-CSAR
+
+| Situation | Group | Pictures | Brightness rule | DINOSAR map | SARMAE |
+|---|---|---|---|---|---|
+| All test pictures | all |  | 17.2 -> 17.3 (1/3) | 17.2 -> 17.4 (2/3) | 17.2 -> 17.6 (3/3) |
+| Object size | small |  | 15.2 -> 15.3 (2/3) | 15.2 -> 15.0 (2/3) | 15.2 -> 15.4 (3/3) |
+| Object size | medium |  | 24.3 -> 24.0 (1/3) | 24.3 -> 24.3 (2/3) | 24.3 -> 24.4 (2/3) |
+| Object size | large |  | 9.5 -> 9.4 (2/3) | 9.5 -> 10.0 (2/3) | 9.5 -> 10.4 (3/3) |
+| Object type | aircraft |  | 21.0 -> 20.9 (2/3) | 21.0 -> 21.3 (1/3) | 21.0 -> 21.4 (2/3) |
+| Object type | bridge |  | 5.2 -> 5.1 (2/3) | 5.2 -> 5.2 (1/3) | 5.2 -> 5.3 (2/3) |
+| Object type | car |  | 28.4 -> 28.7 (2/3) | 28.4 -> 28.2 (1/3) | 28.4 -> 29.0 (2/3) |
+| Object type | harbor |  | 3.9 -> 4.5 (3/3) | 3.9 -> 5.0 (3/3) | 3.9 -> 5.0 (2/3) |
+| Object type | ship |  | 33.9 -> 33.7 (1/3) | 33.9 -> 33.8 (1/3) | 33.9 -> 33.9 (1/3) |
+| Object type | tank |  | 10.9 -> 10.9 (3/3) | 10.9 -> 11.0 (2/3) | 10.9 -> 11.1 (2/3) |
+| Source dataset | AIR_SARShip |  | 8.4 -> 9.2 (2/3) | 8.4 -> 7.3 (0/3) | 8.4 -> 9.2 (3/3) |
+| Source dataset | HRSID |  | 32.4 -> 32.6 (2/3) | 32.4 -> 32.8 (2/3) | 32.4 -> 32.5 (2/3) |
+| Source dataset | MSAR |  | 19.4 -> 18.8 (0/3) | 19.4 -> 19.2 (1/3) | 19.4 -> 19.2 (2/3) |
+| Source dataset | OGSOD |  | 3.2 -> 3.4 (3/3) | 3.2 -> 3.6 (3/3) | 3.2 -> 3.7 (3/3) |
+| Source dataset | SADD |  | 20.5 -> 19.0 (0/3) | 20.5 -> 18.9 (0/3) | 20.5 -> 19.9 (1/3) |
+| Source dataset | SAR-AIRcraft |  | 22.1 -> 22.1 (2/3) | 22.1 -> 22.6 (2/3) | 22.1 -> 22.6 (2/3) |
+| Source dataset | SIVED |  | 28.7 -> 29.0 (2/3) | 28.7 -> 28.4 (1/3) | 28.7 -> 29.2 (2/3) |
+| Source dataset | SSDD |  | 35.4 -> 34.8 (1/3) | 35.4 -> 36.0 (2/3) | 35.4 -> 35.3 (2/3) |
+| Source dataset | Shipdataset |  | 39.0 -> 38.6 (1/3) | 39.0 -> 38.6 (0/3) | 39.0 -> 38.8 (2/3) |
 
 Groups left out (fewer than 30 test pictures): 3
