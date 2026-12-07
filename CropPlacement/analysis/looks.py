@@ -26,6 +26,7 @@ Writes looks_per_model.csv, looks_per_picture.csv and looks.md in --out (default
 """
 import argparse
 import csv
+import hashlib
 import sys
 from pathlib import Path
 
@@ -261,6 +262,9 @@ def main():
     device = torch.device(a.device)
     models, missing = model_list(a.pools.split(","), [int(s) for s in a.splits.split(",")], a.imagenet_only)
     print(f"{len(models)} models; not finished: {missing or 'none'}", flush=True)
+    for label, _, _, _, path in models:                      # record exactly which file each model came from (checked against the SSL run_info)
+        if path is not None:
+            print(f"  backbone: {label}: {path} sha256 {hashlib.sha256(Path(path).read_bytes()).hexdigest()}", flush=True)
 
     data = {}
     for t in tests:

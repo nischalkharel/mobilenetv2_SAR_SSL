@@ -25,7 +25,7 @@ async function load(name) {
 
 // ---- shell: nav + meta line ----
 async function shell(active) {
-  const pages = [["index.html", "Overview"], ["results.html", "All results"], ["story.html", "Story"], ["conclusions.html", "Conclusions"], ["classification.html", "Classification"], ["detection.html", "Detection"], ["maps.html", "Response maps"], ["chips.html", "Chips"], ["fair.html", "FAIR-CSAR"], ["runs.html", "Runs"], ["ideas.html", "Ideas"], ["glossary.html", "Glossary"], ["plain.html", "Short version"], ["paper.html", "Paper milestones"]];
+  const pages = [["index.html", "Overview"], ["results.html", "All results"], ["findings.html", "Findings"], ["frozen.html", "Frozen tests"], ["story.html", "Story"], ["conclusions.html", "Conclusions"], ["classification.html", "Classification"], ["detection.html", "Detection"], ["maps.html", "Response maps"], ["chips.html", "Chips"], ["fair.html", "FAIR-CSAR"], ["runs.html", "Runs"], ["ideas.html", "Ideas"], ["glossary.html", "Glossary"], ["plain.html", "Short version"], ["paper.html", "Paper milestones"]];
   const nav = $("nav");
   nav.innerHTML = pages.map(([h, t]) => `<a href="${h}" class="${h === active ? "active" : ""}">${t}</a>`).join("");
   const on = nav.querySelector(".active"); if (on) nav.scrollLeft = Math.max(0, on.offsetLeft - nav.clientWidth / 2);   // a narrow bar scrolls, keep the current page in view
