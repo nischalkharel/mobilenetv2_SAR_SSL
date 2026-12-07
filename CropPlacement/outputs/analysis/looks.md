@@ -18,6 +18,10 @@ Each SSL cell: mean of the repeats, then (in how many repeats it beat random cro
 | FAIR-CSAR | brightness rule | 5.9 (3/3) | 37.5 (3/3) | 89.1 (3/3) | 88.0 (2/3) |
 | FAIR-CSAR | SARMAE | 4.8 (2/3) | 37.0 (2/3) | 88.4 (1/3) | 87.6 (0/3) |
 | FAIR-CSAR | DINOSAR map | 6.1 (3/3) | 32.8 (1/3) | 87.5 (0/3) | 88.2 (2/3) |
+| ATRNet-STAR | random crops (plain DINO) | 5.4 | 49.3 | 89.0 | 88.3 |
+| ATRNet-STAR | brightness rule | 6.4 (3/3) | 42.9 (0/3) | 88.5 (1/3) | 87.8 (1/3) |
+| ATRNet-STAR | SARMAE | 5.4 (1/3) | 45.3 (0/3) | 88.2 (1/3) | 88.3 (1/3) |
+| ATRNet-STAR | DINOSAR map | 5.7 (3/3) | 45.6 (0/3) | 88.1 (0/3) | 88.0 (1/3) |
 
 ## FAIR-CSAR test tiles (1000 pictures, boxes cover 4.69 % on average)
 
@@ -32,6 +36,10 @@ Each SSL cell: mean of the repeats, then (in how many repeats it beat random cro
 | FAIR-CSAR | brightness rule | 7.3 (3/3) | 25.4 (3/3) | 83.2 (3/3) | 83.3 (2/3) |
 | FAIR-CSAR | SARMAE | 6.4 (1/3) | 23.4 (2/3) | 82.8 (3/3) | 83.1 (1/3) |
 | FAIR-CSAR | DINOSAR map | 7.4 (3/3) | 22.7 (2/3) | 82.6 (2/3) | 82.2 (0/3) |
+| ATRNet-STAR | random crops (plain DINO) | 5.7 | 34.0 | 83.3 | 82.2 |
+| ATRNet-STAR | brightness rule | 7.6 (3/3) | 37.6 (2/3) | 82.7 (0/3) | 83.0 (3/3) |
+| ATRNet-STAR | SARMAE | 6.3 (2/3) | 31.9 (1/3) | 83.3 (1/3) | 83.0 (3/3) |
+| ATRNet-STAR | DINOSAR map | 6.7 (3/3) | 38.4 (3/3) | 82.9 (1/3) | 82.8 (2/3) |
 
 ## ATRNet-STAR test chips (1000 pictures, boxes cover 16.99 % on average)
 
@@ -46,3 +54,7 @@ Each SSL cell: mean of the repeats, then (in how many repeats it beat random cro
 | FAIR-CSAR | brightness rule | 27.7 (3/3) | 72.2 (2/3) |  |  |
 | FAIR-CSAR | SARMAE | 24.0 (0/3) | 75.4 (2/3) |  |  |
 | FAIR-CSAR | DINOSAR map | 28.1 (3/3) | 70.6 (2/3) |  |  |
+| ATRNet-STAR | random crops (plain DINO) | 32.9 | 90.8 |  |  |
+| ATRNet-STAR | brightness rule | 34.4 (3/3) | 79.7 (0/3) |  |  |
+| ATRNet-STAR | SARMAE | 32.2 (0/3) | 86.7 (0/3) |  |  |
+| ATRNet-STAR | DINOSAR map | 34.3 (3/3) | 88.8 (0/3) |  |  |

@@ -1,0 +1,206 @@
+{
+  "status": "completed",
+  "started": "2026-12-07T13:22:09",
+  "environment": {
+    "python": "3.13.16",
+    "torch": "2.10.0+cu128",
+    "torchvision": "0.25.0+cu128",
+    "platform": "Linux-5.14.0-503.22.1.el9_5.x86_64-x86_64-with-glibc2.34",
+    "device": "cuda",
+    "cpu_threads": 1,
+    "gpu": "NVIDIA A100-PCIE-40GB"
+  },
+  "git": {
+    "commit": "a70e64347704e9e0a8588f8f9243ba8ae38b336d",
+    "uncommitted_changes": true
+  },
+  "model_selection": "epoch with highest validation accuracy (earliest on ties)",
+  "initialization": {
+    "type": "backbone_checkpoint",
+    "file": "/ihome/ageorge/nik96/mobilenetv2_SAR_SSL/CropPlacement/outputs/ssl/20261204-073424_V2_brightness_atrnet_ssl_mobilenetv2_split2_seed1/backbone_epoch144.pth",
+    "sha256": "b924237eff1b2b8b784c0494cd2c10c1b106a27a225df42285eeb47f5dc66e6a",
+    "ssl_record": {
+      "ssl_method": "dino_published_placed",
+      "ssl_run_dir": "/ihome/ageorge/nik96/mobilenetv2_SAR_SSL/CropPlacement/outputs/ssl/20261204-073424_V2_brightness_atrnet_ssl_mobilenetv2_split2_seed1",
+      "ssl_epoch": 144,
+      "ssl_epochs_planned": 144,
+      "ssl_seed": 1,
+      "split": 2,
+      "ssl_config": {
+        "run_name": "V2_brightness_atrnet_ssl_mobilenetv2",
+        "method": "dino_published_placed",
+        "common": {
+          "epochs": 144,
+          "batch_size": 64,
+          "seed_rule": "split - 1",
+          "num_workers": 8,
+          "export_rule": "final epoch, no selection",
+          "seed": 1
+        },
+        "views": {
+          "resize_rule": "detector_512",
+          "global_size": 224,
+          "local_size": 96,
+          "zoom_range": [
+            0.75,
+            1.33
+          ],
+          "hflip_p": 0.5,
+          "brightness": 0.4,
+          "contrast": 0.4,
+          "color_jitter_p": 0.8,
+          "blur_sigma": [
+            0.1,
+            2.0
+          ],
+          "solarization_p": 0.0
+        },
+        "_overrides": {
+          "epochs": 144
+        },
+        "pool": "atrnet",
+        "dino_views": {
+          "local_crops_number": 8,
+          "blur_p": [
+            1.0,
+            0.1,
+            0.5
+          ]
+        },
+        "crops": {
+          "placement": "spots",
+          "spots_file": "brightness_atrnet.npz",
+          "global_crops_scale": [
+            0.4,
+            1.0
+          ],
+          "local_crops_scale": [
+            0.05,
+            0.4
+          ],
+          "crop_ratio": [
+            0.75,
+            1.3333333333333333
+          ],
+          "global_crop_size": 224,
+          "local_crop_size": 96,
+          "spot_offset_range": [
+            0.25,
+            0.75
+          ],
+          "_note": "global / local scale, ratio and sizes = main_dino.py defaults; spot_offset_range: where the spot sits inside the crop (25-75 % of its width / height)"
+        },
+        "dino": {
+          "out_dim": 4096,
+          "use_bn_in_head": false,
+          "norm_last_layer": true,
+          "momentum_teacher": 0.9995,
+          "warmup_teacher_temp": 0.04,
+          "teacher_temp": 0.04,
+          "warmup_teacher_temp_epochs": 0,
+          "student_temp": 0.1,
+          "center_momentum": 0.9
+        },
+        "optim": {
+          "optimizer": "adamw",
+          "lr": 0.0005,
+          "min_lr": 1e-06,
+          "warmup_epochs": 10,
+          "weight_decay": 0.04,
+          "weight_decay_end": 0.04,
+          "clip_grad": 3.0,
+          "freeze_last_layer": 1,
+          "use_fp16": true
+        },
+        "smoke": false
+      },
+      "ssl_manifest": {
+        "pool": "atrnet",
+        "ssl_pool_csv": "/ihome/ageorge/nik96/mobilenetv2_SAR_SSL/preprocessing_dataset/split2/ssl_training_data.csv",
+        "csv_sha256": "bb1da44dae81acb1592607aa9d435945d73f0a349f44bf0213240dc5de1e51b5",
+        "columns_available_to_the_method": [
+          "relative_path"
+        ],
+        "note": "chips of the official train folder only; validation and labeled chips of the split are excluded by the CSV; the test folder is never read by SSL",
+        "pool_dataset": "ATRNet-STAR SOC-40 train chips (the split's ssl_training_data.csv, as used by A1)",
+        "used_file_list_sha256": "7588844f9a1e3f89d9c57945b3e959bf5c7b22d90b4ef60d3e664e0a4da30e6b",
+        "num_images": 65427,
+        "labels_used": "none",
+        "labels_read_for_diagnostic_only": "view_box_coverage and region_box_diagnostic: GT boxes of up to 300 pool images, logged in run_info / manifests.json, never seen by training",
+        "regions": {
+          "pool": "atrnet",
+          "placement": "spots",
+          "sha256": "e6575af9fe4c3c5f5fd616fe09d5e269be45fb105e7994120105d593ea00092c",
+          "spot_file": "/ihome/ageorge/nik96/mobilenetv2_SAR_SSL/CropPlacement/outputs/spots/brightness_atrnet.npz",
+          "spot_file_summary": "/ihome/ageorge/nik96/mobilenetv2_SAR_SSL/CropPlacement/outputs/spots/brightness_atrnet_summary.json",
+          "crop_recipe": {
+            "recipe": "published DINO multi-crop (main_dino.py)",
+            "plan": [
+              [
+                "global",
+                1,
+                1.0
+              ],
+              [
+                "global",
+                1,
+                0.1
+              ],
+              [
+                "local",
+                8,
+                0.5
+              ]
+            ],
+            "placement": "spots",
+            "global_crops_scale": [
+              0.4,
+              1.0
+            ],
+            "local_crops_scale": [
+              0.05,
+              0.4
+            ],
+            "crop_ratio": [
+              0.75,
+              1.3333333333333333
+            ],
+            "global_crop_size": 224,
+            "local_crop_size": 96,
+            "spot_offset_range": [
+              0.25,
+              0.75
+            ],
+            "spots_file": "brightness_atrnet.npz"
+          }
+        }
+      },
+      "ssl_cost": {
+        "epochs_done": 144,
+        "optimizer_steps": 147168,
+        "images_seen": 9418752,
+        "view_forwards": 94187520,
+        "train_minutes": 426.58,
+        "gpu_hours": 7.11,
+        "peak_gpu_memory_gb": 9.19
+      },
+      "initialization_before_ssl": {
+        "kind": "imagenet",
+        "file": "/ix/ageorge/nik96/data/mobilenet_v2_imagenet1k_v2.pth",
+        "sha256": "1f19491f7357621f8e418089d3f596c54b18cbd1f567da83b98135a4a707fc35"
+      },
+      "exported": {
+        "which": "teacher",
+        "mode": "scene",
+        "excluded_from_export": "DINO head, student, optimizer, centers"
+      },
+      "num_tensors": 312,
+      "state_sha256": "0f98c69701033526264a00df5f0b23576a52575a93e5cd7dba7cc719c6542fdb"
+    }
+  },
+  "num_parameters": 2275112,
+  "finished": "2026-12-07T13:25:14",
+  "train_minutes": 3.02,
+  "best_epoch": 20,
+  "best_val_acc": 0.5425000190734863
+}

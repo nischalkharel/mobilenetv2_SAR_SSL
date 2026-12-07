@@ -149,6 +149,78 @@ The results page scores the two chip tests by the average over object types, so 
 | Vehicle type | Yangzi_YZK6590XCA | 680 | 21.3 -> 22.5 (2/3) | 21.3 -> 22.1 (2/3) | 21.3 -> 24.7 (2/3) |
 | Vehicle type | Yutong_ZK6120HY1 | 708 | 52.0 -> 47.0 (1/3) | 52.0 -> 48.9 (2/3) | 52.0 -> 50.5 (0/3) |
 
+## Test: ATRNet-STAR. SSL on ATRNet-STAR
+
+| Situation | Group | Pictures | Brightness rule | DINOSAR map | SARMAE |
+|---|---|---|---|---|---|
+| All test pictures | all | 29284 | 34.7 -> 35.7 (3/3) | 34.7 -> 35.7 (3/3) | 34.7 -> 33.2 (0/3) |
+| Vehicle size (share of the chip) | small (up to 10 %) | 9780 | 26.8 -> 28.0 (3/3) | 26.8 -> 27.8 (3/3) | 26.8 -> 26.0 (0/3) |
+| Vehicle size (share of the chip) | medium (10 to 17 %) | 9785 | 29.2 -> 29.9 (3/3) | 29.2 -> 29.8 (3/3) | 29.2 -> 27.8 (0/3) |
+| Vehicle size (share of the chip) | large (over 17 %) | 9719 | 48.1 -> 49.3 (3/3) | 48.1 -> 49.5 (3/3) | 48.1 -> 45.8 (0/3) |
+| Background scene | bare_soil | 1256 | 37.5 -> 40.5 (3/3) | 37.5 -> 39.7 (3/3) | 37.5 -> 37.6 (1/3) |
+| Background scene | factory | 9564 | 34.1 -> 35.7 (3/3) | 34.1 -> 35.6 (3/3) | 34.1 -> 33.6 (1/3) |
+| Background scene | sandstone | 4581 | 30.5 -> 31.6 (3/3) | 30.5 -> 31.6 (3/3) | 30.5 -> 28.8 (0/3) |
+| Background scene | urban | 12665 | 37.0 -> 37.3 (1/3) | 37.0 -> 37.4 (2/3) | 37.0 -> 34.6 (0/3) |
+| Background scene | woodland | 1218 | 28.1 -> 29.9 (3/3) | 28.1 -> 29.2 (3/3) | 28.1 -> 26.9 (0/3) |
+| Radar band | KU | 8234 | 33.9 -> 35.3 (3/3) | 33.9 -> 34.8 (3/3) | 33.9 -> 33.0 (0/3) |
+| Radar band | X | 21050 | 35.0 -> 35.9 (3/3) | 35.0 -> 36.0 (3/3) | 35.0 -> 33.3 (0/3) |
+| Polarization | HH | 7260 | 33.9 -> 34.6 (3/3) | 33.9 -> 34.9 (3/3) | 33.9 -> 32.1 (0/3) |
+| Polarization | HV | 7370 | 35.2 -> 36.8 (3/3) | 35.2 -> 36.6 (3/3) | 35.2 -> 34.2 (0/3) |
+| Polarization | VH | 7303 | 36.2 -> 37.3 (3/3) | 36.2 -> 37.2 (2/3) | 36.2 -> 34.7 (0/3) |
+| Polarization | VV | 7351 | 33.4 -> 34.1 (2/3) | 33.4 -> 34.0 (2/3) | 33.4 -> 31.8 (0/3) |
+| Look-down angle | 15 degrees | 6689 | 35.8 -> 36.4 (2/3) | 35.8 -> 36.1 (3/3) | 35.8 -> 33.6 (0/3) |
+| Look-down angle | 30 degrees | 7493 | 41.0 -> 42.0 (3/3) | 41.0 -> 41.8 (2/3) | 41.0 -> 39.0 (0/3) |
+| Look-down angle | 45 degrees | 7558 | 37.9 -> 39.1 (2/3) | 37.9 -> 39.5 (3/3) | 37.9 -> 36.5 (0/3) |
+| Look-down angle | 60 degrees | 7544 | 24.3 -> 25.5 (3/3) | 24.3 -> 25.3 (3/3) | 24.3 -> 23.9 (0/3) |
+| Viewing direction | 0-44 degrees | 3715 | 33.3 -> 34.8 (3/3) | 33.3 -> 34.0 (2/3) | 33.3 -> 32.1 (0/3) |
+| Viewing direction | 135-179 degrees | 3869 | 34.6 -> 34.9 (2/3) | 34.6 -> 35.9 (3/3) | 34.6 -> 33.1 (0/3) |
+| Viewing direction | 180-224 degrees | 3684 | 32.7 -> 33.4 (3/3) | 32.7 -> 32.7 (2/3) | 32.7 -> 30.9 (0/3) |
+| Viewing direction | 225-269 degrees | 3465 | 36.3 -> 36.4 (2/3) | 36.3 -> 36.6 (1/3) | 36.3 -> 34.5 (0/3) |
+| Viewing direction | 270-314 degrees | 3463 | 33.4 -> 34.9 (3/3) | 33.4 -> 34.5 (3/3) | 33.4 -> 32.6 (0/3) |
+| Viewing direction | 315-359 degrees | 3754 | 35.8 -> 36.1 (1/3) | 35.8 -> 36.6 (2/3) | 35.8 -> 34.3 (1/3) |
+| Viewing direction | 45-89 degrees | 3678 | 37.0 -> 38.8 (3/3) | 37.0 -> 38.7 (3/3) | 37.0 -> 35.2 (0/3) |
+| Viewing direction | 90-134 degrees | 3656 | 34.4 -> 36.3 (3/3) | 34.4 -> 36.4 (3/3) | 34.4 -> 32.9 (0/3) |
+| Vehicle type | Buick_Excelle_GT | 609 | 18.3 -> 16.9 (1/3) | 18.3 -> 18.2 (2/3) | 18.3 -> 14.9 (1/3) |
+| Vehicle type | Buick_GL8 | 787 | 24.2 -> 26.9 (3/3) | 24.2 -> 26.1 (2/3) | 24.2 -> 25.1 (2/3) |
+| Vehicle type | CNHTC_HOWO | 711 | 51.5 -> 51.2 (2/3) | 51.5 -> 52.6 (1/3) | 51.5 -> 45.9 (0/3) |
+| Vehicle type | Chang'an_CS75_Plus | 977 | 21.2 -> 23.8 (2/3) | 21.2 -> 22.4 (2/3) | 21.2 -> 19.3 (1/3) |
+| Vehicle type | Chang'an_Starlight_4500 | 777 | 20.0 -> 19.6 (2/3) | 20.0 -> 20.2 (1/3) | 20.0 -> 20.7 (2/3) |
+| Vehicle type | Changfeng_Cheetah_CFA6473C | 464 | 11.8 -> 12.9 (2/3) | 11.8 -> 15.7 (3/3) | 11.8 -> 12.8 (2/3) |
+| Vehicle type | Changlin_8228-5 | 658 | 36.7 -> 39.0 (2/3) | 36.7 -> 41.7 (3/3) | 36.7 -> 32.2 (0/3) |
+| Vehicle type | Chery_Arrizo 5 | 660 | 14.8 -> 13.8 (2/3) | 14.8 -> 15.7 (2/3) | 14.8 -> 15.0 (2/3) |
+| Vehicle type | Chery_qq3 | 744 | 26.4 -> 25.8 (1/3) | 26.4 -> 29.7 (2/3) | 26.4 -> 25.9 (2/3) |
+| Vehicle type | Chevrolet_Blazer_1998 | 554 | 21.2 -> 23.9 (3/3) | 21.2 -> 22.7 (2/3) | 21.2 -> 20.3 (1/3) |
+| Vehicle type | Dongfeng_Duolika | 620 | 42.3 -> 40.4 (1/3) | 42.3 -> 42.9 (2/3) | 42.3 -> 33.9 (0/3) |
+| Vehicle type | Dongfeng_EQ6608LTV | 1039 | 46.7 -> 46.0 (2/3) | 46.7 -> 45.1 (0/3) | 46.7 -> 45.5 (2/3) |
+| Vehicle type | Dongfeng_Forthing_Lingzhi | 916 | 23.1 -> 24.7 (3/3) | 23.1 -> 23.3 (2/3) | 23.1 -> 20.7 (0/3) |
+| Vehicle type | Dongfeng_Tianjin_DFH2200B | 664 | 48.9 -> 49.8 (2/3) | 48.9 -> 49.3 (1/3) | 48.9 -> 44.8 (0/3) |
+| Vehicle type | Dongfeng_Tianjin_KR230 | 682 | 72.2 -> 75.9 (3/3) | 72.2 -> 74.6 (2/3) | 72.2 -> 76.9 (2/3) |
+| Vehicle type | FAW_J6P | 655 | 37.8 -> 44.8 (3/3) | 37.8 -> 39.8 (2/3) | 37.8 -> 33.3 (0/3) |
+| Vehicle type | FAW_Jiabao_T51 | 666 | 33.9 -> 39.4 (2/3) | 33.9 -> 35.3 (2/3) | 33.9 -> 33.3 (2/3) |
+| Vehicle type | Foton_BJ1045V9JB5-54 | 717 | 43.3 -> 46.2 (2/3) | 43.3 -> 48.1 (3/3) | 43.3 -> 44.8 (1/3) |
+| Vehicle type | Great_Wall_Voleex_C50 | 974 | 25.6 -> 25.6 (2/3) | 25.6 -> 25.4 (2/3) | 25.6 -> 20.8 (1/3) |
+| Vehicle type | Great_Wall_poer | 818 | 31.5 -> 36.0 (3/3) | 31.5 -> 34.0 (3/3) | 31.5 -> 36.1 (2/3) |
+| Vehicle type | Hawtai_EV160B | 790 | 25.2 -> 22.7 (0/3) | 25.2 -> 24.6 (0/3) | 25.2 -> 19.4 (0/3) |
+| Vehicle type | Hongqi_CA7180A3E | 750 | 31.3 -> 29.8 (0/3) | 31.3 -> 29.8 (1/3) | 31.3 -> 30.5 (1/3) |
+| Vehicle type | Hongqi_h5 | 623 | 11.8 -> 12.4 (2/3) | 11.8 -> 9.6 (1/3) | 11.8 -> 11.0 (1/3) |
+| Vehicle type | Huanghai_N1 | 622 | 24.4 -> 26.6 (3/3) | 24.4 -> 28.6 (3/3) | 24.4 -> 25.3 (1/3) |
+| Vehicle type | Hyundai_HLF25_II | 695 | 68.9 -> 72.7 (2/3) | 68.9 -> 71.5 (2/3) | 68.9 -> 70.6 (2/3) |
+| Vehicle type | JAC_Junling | 822 | 27.7 -> 29.3 (2/3) | 27.7 -> 29.3 (2/3) | 27.7 -> 30.9 (3/3) |
+| Vehicle type | JINBEI_SY5033XJH | 873 | 35.8 -> 31.7 (1/3) | 35.8 -> 34.8 (1/3) | 35.8 -> 30.0 (0/3) |
+| Vehicle type | Jeep_Patriot | 667 | 10.5 -> 12.5 (2/3) | 10.5 -> 10.8 (2/3) | 10.5 -> 10.9 (2/3) |
+| Vehicle type | Lincoln_MKC | 638 | 25.8 -> 23.2 (0/3) | 25.8 -> 26.2 (2/3) | 25.8 -> 21.2 (0/3) |
+| Vehicle type | Lveco_Proud_2009 | 848 | 34.6 -> 34.6 (1/3) | 34.6 -> 34.2 (1/3) | 34.6 -> 31.4 (1/3) |
+| Vehicle type | MAXUS_V80 | 695 | 37.1 -> 37.9 (2/3) | 37.1 -> 34.3 (1/3) | 37.1 -> 34.1 (0/3) |
+| Vehicle type | Mitsubishi_Outlander_2003 | 785 | 20.3 -> 25.4 (3/3) | 20.3 -> 20.3 (2/3) | 20.3 -> 21.6 (2/3) |
+| Vehicle type | SDLG_ZL40F | 981 | 53.8 -> 56.9 (2/3) | 53.8 -> 57.8 (3/3) | 53.8 -> 54.0 (1/3) |
+| Vehicle type | SHACMAN_DeLong_M3000 | 550 | 47.5 -> 45.7 (1/3) | 47.5 -> 48.6 (2/3) | 47.5 -> 35.1 (0/3) |
+| Vehicle type | SHACMAN_DeLong_X3000 | 634 | 92.0 -> 92.5 (3/3) | 92.0 -> 92.4 (1/3) | 92.0 -> 90.3 (1/3) |
+| Vehicle type | WAW_Aochi_1800 | 624 | 42.4 -> 40.5 (1/3) | 42.4 -> 42.0 (2/3) | 42.4 -> 42.5 (2/3) |
+| Vehicle type | WAW_Aochi_Hongrui | 945 | 34.4 -> 38.1 (2/3) | 34.4 -> 36.8 (3/3) | 34.4 -> 33.2 (1/3) |
+| Vehicle type | Wuling_Rongguang_V | 662 | 16.6 -> 15.7 (0/3) | 16.6 -> 15.3 (1/3) | 16.6 -> 16.9 (2/3) |
+| Vehicle type | Yangzi_YZK6590XCA | 680 | 33.3 -> 33.1 (1/3) | 33.3 -> 34.2 (1/3) | 33.3 -> 28.7 (0/3) |
+| Vehicle type | Yutong_ZK6120HY1 | 708 | 61.2 -> 60.9 (2/3) | 61.2 -> 62.1 (2/3) | 61.2 -> 63.8 (2/3) |
+
 ## Test: SARDet-100K. SSL on SARDet-100K
 
 | Situation | Group | Pictures | Brightness rule | DINOSAR map | SARMAE |
@@ -210,6 +282,37 @@ The results page scores the two chip tests by the average over object types, so 
 | Object type | harbor | 373 | 54.4 -> 55.1 (2/3) | 54.4 -> 51.3 (1/3) | 54.4 -> 51.0 (1/3) |
 | Object type | ship | 10681 | 97.4 -> 96.4 (1/3) | 97.4 -> 97.1 (1/3) | 97.4 -> 95.4 (0/3) |
 | Object type | tank | 1715 | 58.2 -> 60.5 (1/3) | 58.2 -> 60.0 (2/3) | 58.2 -> 68.2 (3/3) |
+
+## Test: SARDet-100K. SSL on ATRNet-STAR
+
+| Situation | Group | Pictures | Brightness rule | DINOSAR map | SARMAE |
+|---|---|---|---|---|---|
+| All test pictures | all | 24000 | 92.6 -> 92.1 (1/2) | not run yet | not run yet |
+| Object size (longer side) | small (up to 29 px) | 8106 | 87.6 -> 86.1 (1/2) | not run yet | not run yet |
+| Object size (longer side) | medium (29 to 63 px) | 8028 | 95.4 -> 94.9 (1/2) | not run yet | not run yet |
+| Object size (longer side) | large (over 63 px) | 7866 | 94.9 -> 95.3 (1/2) | not run yet | not run yet |
+| Surroundings | land sources | 15464 | 90.2 -> 90.1 (1/2) | not run yet | not run yet |
+| Surroundings | sea sources | 8536 | 97.1 -> 95.7 (1/2) | not run yet | not run yet |
+| Crop waste of the source (note 3, P5) | small drop: SADD, SAR-AIRcraft, SIVED, OGSOD | 12358 | 89.7 -> 89.7 (1/2) | not run yet | not run yet |
+| Crop waste of the source (note 3, P5) | big drop: HRSID, Shipdataset, MSAR, SSDD | 11339 | 96.1 -> 94.9 (0/2) | not run yet | not run yet |
+| Crop waste of the source (note 3, P5) | in between (AIR_SARShip) | 303 | 82.8 -> 80.0 (0/2) | not run yet | not run yet |
+| Source dataset | AIR_SARShip | 303 | 82.8 -> 80.0 (0/2) | not run yet | not run yet |
+| Source dataset | HRSID | 2947 | 94.8 -> 91.0 (0/2) | not run yet | not run yet |
+| Source dataset | MSAR | 3106 | 92.2 -> 91.4 (0/2) | not run yet | not run yet |
+| Source dataset | OGSOD | 4673 | 81.8 -> 79.8 (1/2) | not run yet | not run yet |
+| Source dataset | SADD | 496 | 95.8 -> 95.6 (1/2) | not run yet | not run yet |
+| Source dataset | SAR-AIRcraft | 5959 | 96.8 -> 98.8 (1/2) | not run yet | not run yet |
+| Source dataset | SIVED | 1230 | 82.4 -> 81.5 (1/2) | not run yet | not run yet |
+| Source dataset | SSDD | 269 | 90.2 -> 94.2 (2/2) | not run yet | not run yet |
+| Source dataset | Shipdataset | 5017 | 99.7 -> 99.4 (1/2) | not run yet | not run yet |
+| Other objects in the chip | alone | 18866 | 96.7 -> 96.1 (1/2) | not run yet | not run yet |
+| Other objects in the chip | with neighbors | 5134 | 77.6 -> 77.1 (1/2) | not run yet | not run yet |
+| Object type | aircraft | 6742 | 94.4 -> 96.1 (1/2) | not run yet | not run yet |
+| Object type | bridge | 3259 | 96.0 -> 90.6 (1/2) | not run yet | not run yet |
+| Object type | car | 1230 | 82.4 -> 81.5 (1/2) | not run yet | not run yet |
+| Object type | harbor | 373 | 59.5 -> 58.2 (0/2) | not run yet | not run yet |
+| Object type | ship | 10681 | 97.4 -> 96.1 (1/2) | not run yet | not run yet |
+| Object type | tank | 1715 | 63.9 -> 68.6 (2/2) | not run yet | not run yet |
 
 ## Test: FAIR-CSAR. SSL on SARDet-100K
 
@@ -280,6 +383,41 @@ The results page scores the two chip tests by the average over object types, so 
 | Object type | Warship | 91 | 22.3 -> 20.9 (1/3) | 22.3 -> 20.9 (2/3) | 22.3 -> 20.1 (0/3) |
 | Satellite | GF3 | 4206 | 46.6 -> 47.2 (2/3) | 46.6 -> 47.6 (2/3) | 46.6 -> 47.4 (2/3) |
 | Satellite | GF3B | 280 | 51.4 -> 50.1 (1/3) | 51.4 -> 49.4 (1/3) | 51.4 -> 49.3 (2/3) |
+
+## Test: FAIR-CSAR. SSL on ATRNet-STAR
+
+| Situation | Group | Pictures | Brightness rule | DINOSAR map | SARMAE |
+|---|---|---|---|---|---|
+| All test pictures | all | 4486 | 48.4 -> 48.0 (1/3) | 48.4 -> 48.3 (2/3) | 48.4 -> 47.6 (0/3) |
+| Object size (longer side) | small (up to 42 px) | 1547 | 54.3 -> 55.3 (3/3) | 54.3 -> 54.4 (2/3) | 54.3 -> 53.7 (0/3) |
+| Object size (longer side) | medium (42 to 69 px) | 1499 | 51.5 -> 50.0 (1/3) | 51.5 -> 50.6 (2/3) | 51.5 -> 50.3 (0/3) |
+| Object size (longer side) | large (over 69 px) | 1440 | 38.8 -> 38.2 (1/3) | 38.8 -> 39.3 (2/3) | 38.8 -> 38.4 (1/3) |
+| Object category | Aircraft | 813 | 26.4 -> 25.8 (1/3) | 26.4 -> 27.9 (2/3) | 26.4 -> 25.4 (1/3) |
+| Object category | Bridge | 227 | 28.5 -> 24.5 (0/3) | 28.5 -> 25.4 (0/3) | 28.5 -> 24.7 (1/3) |
+| Object category | Ship | 1928 | 34.2 -> 33.6 (1/3) | 34.2 -> 34.0 (1/3) | 34.2 -> 31.6 (0/3) |
+| Object category | Tank | 1340 | 87.7 -> 89.5 (2/3) | 87.7 -> 87.1 (1/3) | 87.7 -> 90.5 (2/3) |
+| Object category | Tower_Crane | 178 | 32.0 -> 24.5 (0/3) | 32.0 -> 33.5 (2/3) | 32.0 -> 28.8 (2/3) |
+| Object type | Airbus_A220 | 216 | 37.5 -> 36.7 (2/3) | 37.5 -> 42.7 (2/3) | 37.5 -> 35.2 (2/3) |
+| Object type | Airbus_A320 | 72 | 21.8 -> 21.8 (2/3) | 21.8 -> 19.4 (1/3) | 21.8 -> 14.8 (1/3) |
+| Object type | Airbus_A330 | 53 | 42.1 -> 46.5 (2/3) | 42.1 -> 47.8 (2/3) | 42.1 -> 44.0 (1/3) |
+| Object type | Boeing737 | 77 | 25.1 -> 26.8 (1/3) | 25.1 -> 26.8 (1/3) | 25.1 -> 24.7 (2/3) |
+| Object type | Boeing767 | 48 | 43.8 -> 28.5 (0/3) | 43.8 -> 43.8 (1/3) | 43.8 -> 49.3 (1/3) |
+| Object type | Boeing777 | 31 | 8.6 -> 6.5 (1/3) | 8.6 -> 11.8 (2/3) | 8.6 -> 5.4 (0/3) |
+| Object type | Bridge | 227 | 28.5 -> 24.5 (0/3) | 28.5 -> 25.4 (0/3) | 28.5 -> 24.7 (1/3) |
+| Object type | Bulk_Carrier | 58 | 20.7 -> 26.4 (2/3) | 20.7 -> 24.7 (3/3) | 20.7 -> 21.8 (1/3) |
+| Object type | Container_Ship | 99 | 27.3 -> 23.9 (0/3) | 27.3 -> 21.5 (0/3) | 27.3 -> 16.5 (0/3) |
+| Object type | General_Cargo_Ship | 745 | 42.8 -> 44.1 (2/3) | 42.8 -> 44.0 (2/3) | 42.8 -> 41.9 (2/3) |
+| Object type | Gulfstream | 79 | 7.6 -> 3.0 (0/3) | 7.6 -> 3.0 (1/3) | 7.6 -> 5.9 (1/3) |
+| Object type | Helicopter | 78 | 17.5 -> 25.2 (2/3) | 17.5 -> 22.7 (2/3) | 17.5 -> 22.2 (2/3) |
+| Object type | Motion_Defocusing_Ship | 182 | 46.0 -> 51.1 (1/3) | 46.0 -> 46.2 (2/3) | 46.0 -> 41.9 (0/3) |
+| Object type | Oil_Tanker | 76 | 10.1 -> 8.8 (1/3) | 10.1 -> 8.8 (1/3) | 10.1 -> 9.6 (1/3) |
+| Object type | Other_Aircraft | 113 | 16.8 -> 16.2 (1/3) | 16.8 -> 16.5 (1/3) | 16.8 -> 16.8 (1/3) |
+| Object type | Other_Ship | 677 | 29.0 -> 24.5 (0/3) | 29.0 -> 27.4 (1/3) | 29.0 -> 24.2 (0/3) |
+| Object type | Tank | 1340 | 87.7 -> 89.5 (2/3) | 87.7 -> 87.1 (1/3) | 87.7 -> 90.5 (2/3) |
+| Object type | Tower_Crane | 178 | 32.0 -> 24.5 (0/3) | 32.0 -> 33.5 (2/3) | 32.0 -> 28.8 (2/3) |
+| Object type | Warship | 91 | 14.7 -> 15.4 (2/3) | 14.7 -> 16.8 (2/3) | 14.7 -> 23.4 (3/3) |
+| Satellite | GF3 | 4206 | 48.2 -> 47.9 (1/3) | 48.2 -> 48.0 (2/3) | 48.2 -> 47.4 (0/3) |
+| Satellite | GF3B | 280 | 50.6 -> 49.6 (0/3) | 50.6 -> 52.3 (2/3) | 50.6 -> 50.8 (2/3) |
 
 ## Test: SARDet-100K detection. SSL on SARDet-100K
 
