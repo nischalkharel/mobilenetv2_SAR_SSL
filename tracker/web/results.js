@@ -3,14 +3,14 @@
 let B = "1pct";
 const DATA = {};
 const TESTS = [
-  {id: "atr", file: "classification", base: "a0", name: "ATRNet-STAR test", what: "40 vehicle types"},
-  {id: "sd", file: "chips", base: "c_base", name: "SARDet-100K test", what: "6 object types"},
-  {id: "fair", file: "fair_chips", base: "f_base", name: "FAIR-CSAR test", what: "22 object types"},
+  {id: "atr", file: "classification", base: "a0", name: "ATRNet-STAR test", what: "40 vehicle types", ft: "the ATRNet-STAR training chips", test: "ATRNet-STAR test chips (29,284)"},
+  {id: "sd", file: "chips", base: "c_base", name: "SARDet-100K test", what: "6 object types", ft: "object chips cut from the SARDet-100K training images", test: "object chips cut from the SARDet-100K test images (24,000)"},
+  {id: "fair", file: "fair_chips", base: "f_base", name: "FAIR-CSAR test", what: "22 object types", ft: "object chips cut from the FAIR-CSAR training images", test: "object chips cut from the FAIR-CSAR test images (4,486)"},
 ];
 const PILES = [
-  {id: "atr", name: "ATRNet-STAR", what: "vehicle chips", img: "plain/img/m_atr.jpg"},
-  {id: "sd", name: "SARDet-100K", what: "mixed scenes", img: "plain/img/m_sd.jpg"},
-  {id: "fair", name: "FAIR-CSAR", what: "1 m scene tiles", img: "plain/img/m_fair.jpg"},
+  {id: "atr", name: "ATRNet-STAR", what: "vehicle chips", n: "about 65,000", img: "plain/img/m_atr.jpg"},
+  {id: "sd", name: "SARDet-100K", what: "mixed scenes", n: "94,034", img: "plain/img/m_sd.jpg"},
+  {id: "fair", name: "FAIR-CSAR", what: "1 m scene tiles", n: "19,036", img: "plain/img/m_fair.jpg"},
 ];
 // [SSL images][test] -> row ids in the data files
 const STD = {
@@ -45,8 +45,8 @@ const lbl = () => B.replace("pct", " %");
 const repDots = d => `<i class="reps">${d.map(v => `<b class="${v > 0 ? "" : "o"}"></b>`).join("")}</i>`;
 const each = d => d.map(v => sg(r1(v))).join(", ");
 const tint = v => { const p = Math.min(100, Math.abs(v) / 16 * 100); return `color-mix(in oklab, var(--${v >= 0 ? "up" : "down"}) ${(12 + 0.7 * p).toFixed(0)}%, var(--mid))`; };
-const pile = p => `<div class="pile"><img src="${p.img}" alt=""><span>${p.name}<small>${p.what}</small></span></div>`;
-const headTest = t => `<div class="h">${t.name}<small>${t.what}</small></div>`;
+const pile = p => `<div class="pile"><img src="${p.img}" alt=""><span><small class="pre">SSL on</small>${p.name}<small>${p.n} ${p.what}, no labels</small></span></div>`;
+const headTest = t => `<div class="h">${t.name}<small>${t.what}</small>${t.ft ? `<small class="path"><b>Fine-tune:</b> ${lbl()} of the labels of ${t.ft}<br><b>Test:</b> ${t.test}</small>` : ""}</div>`;
 const example = h => `<p class="ex"><b>How to read it.</b> ${h}</p>`;
 
 function s1() {
@@ -145,7 +145,7 @@ const CAT = [["object_centre", "object in the center", "var(--up)", 1], ["object
 const share = (r, id) => id === "no_object" ? r.local.bright_no_object + r.local.background : r.local[id];
 const FN = {dino: "Random (plain DINO)", brightness: "Brightness rule", sarmae: "SARMAE", dinosar: "DINOSAR map"};
 const CPN = {1: "Random crops", 2: "Brightness rule", 3: "SARMAE", 4: "DINOSAR map"};
-const CPT = [...TESTS.map(t => ({...t, pre: t.id === "atr" ? "x" : t.id === "sd" ? "c" : "f", base: t.id === "atr" ? "x_cp_base" : t.base})), {id: "det", file: "detection", base: "d_base", name: "SARDet-100K detection", what: "find and label objects (mAP)", pre: "d"}];
+const CPT = [...TESTS.map(t => ({...t, pre: t.id === "atr" ? "x" : t.id === "sd" ? "c" : "f", base: t.id === "atr" ? "x_cp_base" : t.base})), {id: "det", file: "detection", base: "d_base", name: "SARDet-100K detection", what: "find and label objects (mAP)", ft: "the SARDet-100K training images", test: "SARDet-100K test images (11,613)", pre: "d"}];
 const CPR = [["V", PILES[0]], ["S", PILES[1]], ["F", PILES[2]]];
 function chg(c) { return c ? `<td class="ch ${better(c) ? "hi" : worse(c) ? "lo" : "soft"}" data-tip="${c.a.toFixed(1)} against ${c.r.toFixed(1)} (each repeat: ${each(c.d)})${c.n < 3 ? ". Only " + c.n + " repeats so far" : ""}">${sg(c.diff)}</td>` : `<td class="ch soft">–</td>`; }
 let FIND = 2;
@@ -154,7 +154,7 @@ function grid(a, b, aName, bName) {
   let n = 0, up = 0, down = 0, h = `<div class="h">SSL images</div>` + CPT.map(headTest).join("");
   CPR.forEach(([r, p]) => { h += pile(p); CPT.forEach(t => {
     const c = cmp(t.file, a(t, r), b(t, r)), same = p.id === t.id || (t.id === "det" && p.id === "sd");
-    if (!c) { h += `<div class="cell none${same ? " same" : ""}">${r === "V" ? "SSL training still running" : t.id === "det" ? "detection still running" : "not run yet"}</div>`; return; }
+    if (!c) { h += `<div class="cell none${same ? " same" : ""}">${t.id === "det" ? "detection not finished" : "not tested yet"}</div>`; return; }
     if (full(c)) { n++; up += better(c); down += worse(c); }
     h += `<div class="cell${same ? " same" : ""}" style="background:${tint(c.diff * (t.id === "atr" ? 3 : 4))}" data-tip="${aName} ${c.a.toFixed(1)}, ${bName} ${c.r.toFixed(1)}. Change ${sg(c.diff)} points (each repeat: ${each(c.d)})"><span class="big">${sg(c.diff)}</span><span class="vs">${c.a.toFixed(1)} vs ${c.r.toFixed(1)} ${repDots(c.d)}</span>${c.n < 3 ? `<span class="two">${c.n} repeats</span>` : ""}</div>`; }); });
   return {html: `<div class="wrap"><div class="heat2">${h}</div></div>`, n, up, down};
@@ -180,7 +180,7 @@ function sA() {
       return `<tr><td>${CPN[k]}${v.length && v.length < 3 ? `<small>${v.length} repeats</small>` : ""}</td><td><b>${v.length ? r1(mean(v)).toFixed(1) : "–"}</b></td>${chg(c0)}${k > 1 ? chg(c1) : "<td></td>"}</tr>`; }).join("");
     const same = p.id === t.id || (t.id === "det" && p.id === "sd");
     if (![1, 2, 3, 4].some(k => present(get(t.file, id(k))).length)) {
-      h += `<div class="panel empty${same ? " same" : ""}"><p>${r === "V" ? "SSL training still running" : t.id === "det" ? "Detection still running" : "Not run yet"}</p></div>`; return; }
+      h += `<div class="panel empty${same ? " same" : ""}"><p>${t.id === "det" ? "Detection not finished" : "Not tested yet"}</p></div>`; return; }
     h += `<div class="panel${same ? " same" : ""}"><table class="cmp cp4"><thead><tr><th></th><th>score</th><th>vs no SSL</th><th>vs random</th></tr></thead><tbody><tr><td>No SSL</td><td><b>${b.length ? r1(mean(b)).toFixed(1) : "–"}</b></td><td></td><td></td></tr>${rows}</tbody></table></div>`; }); });
   const ex = cmp("classification", "x_cp_S2", "x_cp_S1"), e0 = cmp("classification", "x_cp_S2", "x_cp_base");
   const how = ex && e0 ? example(`Box: SSL on SARDet-100K, ATRNet-STAR test, row "Brightness rule". With ${lbl()} labels it scores <b>${pct(ex.a)}</b>. No SSL scores ${pct(e0.r)}, so <b>vs no SSL</b> = ${sg(e0.diff)}. Random crops score ${pct(ex.r)}, so <b>vs random</b> = ${sg(ex.diff)}.`) : "";
@@ -205,11 +205,11 @@ function s6() {
     const p = D.pools[k]; if (!p) return; const W = 460, L = 128, w = W - L - 6; let g = "";
     p.rows.forEach((r, i) => { const y = 6 + i * 40; let x = L; g += `<text x="${L - 8}" y="${y + 19}" font-size="12" text-anchor="end" fill="var(--fg)">${FN[r.finder]}</text>`;
       CAT.forEach(([id, l, c, o]) => { const v = share(r, id) * 100, ww = v / 100 * w; g += `<g data-tip="${FN[r.finder]}: ${fx(v)} % ${l}"><rect x="${x + 1}" y="${y}" width="${Math.max(0, ww - 2)}" height="28" rx="3" fill="${c}" opacity="${o}"/>${ww > 15 ? `<text x="${x + ww / 2}" y="${y + 18.5}" font-size="11.5" font-weight="600" text-anchor="middle" fill="var(--fg)">${v.toFixed(0)}</text>` : ""}</g>`; x += ww; }); });
-    h += `<div class="panel"><h3>${name}<small>${p.pictures.toLocaleString("en-US")} pictures, share of small crops (%)</small></h3><svg viewBox="0 0 ${W} 166" role="img">${g}</svg></div>`;
+    h += `<div class="panel"><h3>SSL images: ${name}<small>${p.pictures.toLocaleString("en-US")} pictures. Share of the small SSL training crops (%). No fine-tuning, no test.</small></h3><svg viewBox="0 0 ${W} 166" role="img">${g}</svg></div>`;
   });
   $("c6").innerHTML = h;
   const pc = v => (100 * v).toFixed(0) + " %", row = (k, f) => D.pools[k].rows.find(x => x.finder === f), none = (k, f) => pc(share(row(k, f), "no_object"));
-  $("a6").innerHTML = `Small crops with <b>no object</b>, random vs brightness rule: SARDet-100K ${none("sardet", "dino")} vs <b>${none("sardet", "brightness")}</b>, ATRNet-STAR ${none("atrnet", "dino")} vs <b>${none("atrnet", "brightness")}</b>, FAIR-CSAR ${none("fair_tiles", "dino")} vs <b>${none("fair_tiles", "brightness")}</b>.`;
+  $("a6").innerHTML = `<span class="nofine">Not a test score: this counts what the crops show that SSL trains on, before any fine-tuning or testing.</span> Small crops with <b>no object</b>, random vs brightness rule: SARDet-100K ${none("sardet", "dino")} vs <b>${none("sardet", "brightness")}</b>, ATRNet-STAR ${none("atrnet", "dino")} vs <b>${none("atrnet", "brightness")}</b>, FAIR-CSAR ${none("fair_tiles", "dino")} vs <b>${none("fair_tiles", "brightness")}</b>.`;
   $("k6").innerHTML = `<span class="legend" style="margin:0 0 6px">${CAT.map(([, l, c, o]) => `<span><i class="lb" style="background:${c};opacity:${o}"></i>${l}</span>`).join("")}</span>Crop sizes, number of crops and training length are the same in all four rows; only the position changes. Each crop gets the first group that fits: its center is inside an object's labeled box; else at least half of a box is inside it; else a smaller piece; else no object. Small crops only (8 of the 10 per picture). Training never reads labels; they are used only to measure this chart. <b>FAIR-CSAR caution:</b> 12,737 of its 19,036 pictures have no labeled object, because only some object types are labeled, so its "no object" share is too high.`;
 }
 
