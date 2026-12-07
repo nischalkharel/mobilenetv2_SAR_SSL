@@ -170,6 +170,7 @@ def chips():
             "test_acc": round(100 * mt["mean_per_class_accuracy"], 2), "test_overall": round(100 * mt["overall_accuracy"], 2),
             "per_class": {c: round(100 * v, 1) for c, v in mc["per_class_accuracy"].items()},
             "per_source": {c: round(100 * v, 1) for c, v in mc["per_source_accuracy"].items()},
+            "per_source_n": mc.get("per_source_count"),   # chips per source on the clean test (for pooled source groups)
             "n_clean": mc["num_chips"], "n_test": mt["num_chips"],
             "best_epoch": info.get("best_epoch"), "epochs_run": len(hist), "train_minutes": fnum(info.get("train_minutes"), 1),
             "started": info.get("started"), "finished": info.get("finished"), "commit": (info.get("git") or {}).get("commit", "")[:7],
