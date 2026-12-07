@@ -154,7 +154,16 @@ def linear(ssl):
     if not p.exists():
         return None
     rows = list(csv.DictReader(p.open(encoding="utf-8")))
-    return {"source": "CropPlacement/outputs/frozen_probe/frozen_probe.csv (CropPlacement/analysis/frozen_probe.py)", "rows": rows}
+    checks = {}   # every SSL backbone the probe read must be the exported model of the clean run of that row and repeat
+    for r in rows:
+        m = re.match(r"^cp_([SFV])(\d)$", r["model"])
+        if not m:
+            continue
+        c = ssl.get((m[1], int(m[2]), int(r["split"])))
+        ok = bool(c) and r["backbone_sha256"] in c["all_sha"] and c["folder"] in r["backbone"]
+        checks[(r["model"], r["split"])] = {"model": f"{POOLS[m[1]]}, {STYLES[int(m[2])]}, repeat {r['split']}", "file": r["backbone"], "clean": ok}
+    return {"source": "CropPlacement/outputs/frozen_probe/frozen_probe.csv (CropPlacement/analysis/frozen_probe.py)", "rows": rows,
+            "checks": list(checks.values())}
 
 
 def main():
@@ -166,7 +175,9 @@ def main():
     pc = out["probes"]["checks"]
     print(f"wrote {OUT}: looks {'yes' if out['looks'] else 'no'}, probe models {len(pc)} "
           f"({sum(c['clean'] for c in pc)} match a clean SSL run), linear probe {'yes' if out['linear'] else 'not run yet'}")
-    for c in pc:
+    lc = (out["linear"] or {}).get("checks", [])
+    print(f"linear probe models {len(lc)} ({sum(c['clean'] for c in lc)} match a clean SSL run)")
+    for c in pc + lc:
         if not c["clean"]:
             print("  NOT CLEAN:", c)
 
