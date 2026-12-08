@@ -3,7 +3,10 @@
 #   cd /ihome/ageorge/nik96/mobilenetv2_SAR_SSL && DRY=1 bash LabelsVsSSL/crc/launch.sh      # show what would be submitted
 #   cd /ihome/ageorge/nik96/mobilenetv2_SAR_SSL && SMOKE=1 bash LabelsVsSSL/crc/launch.sh    # pipeline check of every job first (minutes)
 #   cd /ihome/ageorge/nik96/mobilenetv2_SAR_SSL && bash LabelsVsSSL/crc/launch.sh            # the real runs
+#   cd /ihome/ageorge/nik96/mobilenetv2_SAR_SSL && BOX_FILL=1 bash LabelsVsSSL/crc/launch.sh # later: the detector shares the first round leaves out
 # Optional: SOURCES="sardet" FORMS="chips" REPEATS="1" to submit a part. BOX_SHARES / CHIP_SHARES change the shares.
+# BOX_FILL=1 submits ONLY the detector at 20, 40, 50, 60 % (one job) and 70, 80, 90 % (a second job) per source and
+# repeat, so the detector has the same 12 shares as the chips. Two jobs because one would not fit the one-day limit.
 # Jobs (per source, form and repeat): chips = every share in one job; boxes = the small shares in one job and the
 # 100 % run in its own job (it is the long one). A job already queued or running under the same name is not resubmitted,
 # and a share whose completed run exists is skipped inside the job. When the jobs are done:
@@ -27,7 +30,12 @@ sub() {  # sub <job name> <args...>
 [ -n "$DRY" ] || check_space 8 || exit 1
 for S in $SOURCES; do for F in $FORMS; do for R in $REPEATS; do
     P=lvs${SMOKE:+smoke}_${S}_${F}_s${R}
-    if [ "$F" = chips ]; then
+    if [ -n "$BOX_FILL" ]; then
+        if [ "$F" = boxes ]; then
+            sub "${P}_fill1" "$S" boxes "$R" "20 40 50 60"
+            sub "${P}_fill2" "$S" boxes "$R" "70 80 90"
+        fi
+    elif [ "$F" = chips ]; then
         sub "$P" "$S" chips "$R" "$CHIP_SHARES"
     else
         sub "${P}_small" "$S" boxes "$R" "$BOX_SHARES"

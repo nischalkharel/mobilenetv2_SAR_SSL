@@ -33,7 +33,10 @@ labels are used: the chip form sees one object at a time, the box form sees the 
   source are never compared with numbers of the other, only the pattern is.
 - Labeled share N: 1, 3, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100 %. At 100 % the labeled pictures are exactly the
   SSL pictures. The lists are nested and continue the old 1 %, 3 %, 10 % lists (`make_lists.py` stops unless it
-  reproduces them). The detector runs 1, 3, 10, 30, 100 % first (it is the expensive form).
+  reproduces them). The detector runs 1, 3, 10, 30, 100 % first (it is the expensive form: the other seven shares
+  cost about 80 GPU-hours for three repeats). Until then chips and boxes are compared only at those five shares.
+  Rule (Nischal, 2026-12-08): if the detector curve of a source shows anything we want to use, its other seven
+  shares are run before any claim, so both forms have the same 12 shares (`BOX_FILL=1 bash LabelsVsSSL/crc/launch.sh`).
   The share follows the old drawing rules, so it is close to, not exactly, N % of the SSL pictures: on SARDet-100K
   it is N % of each source collection's official training count (1 % = 962 pictures = 1.02 % of the SSL pictures);
   on FAIR-CSAR it is N % of the objects with at least 5 per class (1 % = 270 to 313 objects in 121 to 136 slices).
@@ -152,6 +155,12 @@ cd /ihome/ageorge/nik96/mobilenetv2_SAR_SSL && sbatch --job-name=lvs_frozen Labe
 ```
 
 The last command can be submitted again as more runs finish; it keeps what it already scored.
+
+Later, to give the detector the same 12 shares as the chips (then submit the frozen job again):
+
+```
+cd /ihome/ageorge/nik96/mobilenetv2_SAR_SSL && BOX_FILL=1 bash LabelsVsSSL/crc/launch.sh
+```
 
 Estimated cost on an A100, from the old runs' measured speed (not measured for this study): SARDet-100K chips about
 7 to 9 GPU-hours per repeat for all 12 shares; SARDet-100K detector about 9 GPU-hours per repeat for 1, 3, 10, 30,
