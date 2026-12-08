@@ -14,22 +14,24 @@ mean average precision (mAP, times 100). P1 to P6 are the predictions written on
 
 ## 0. Bottom line
 
-1. We have one solid positive result, and it is real: with SSL on a scene dataset (SARDet-100K or FAIR-CSAR) and the
+1. SSL itself helps the compact model almost everywhere (it beats the ImageNet start in 27 of 27 frozen comparisons
+   and 27 of 33 fine-tuned ones). On the crop question we have one solid positive result, and it is real: with SSL on a scene dataset (SARDet-100K or FAIR-CSAR) and the
    frozen model tested on ATRNet-STAR, placing DINO's crops on bright spots beats random crops in all 3 repeats at
    every label amount, from both scene datasets (6 of 6 comparisons).
 2. It is narrow. It shows on one test dataset (ATRNet-STAR), mostly in the frozen test. After fine-tuning it survives
    at 1 % labels from both scene datasets, at 3 % only with SSL on SARDet-100K, and is gone or slightly negative at
    10 %. The two chip tests show nothing or a small loss in their main score.
-3. It is not a new method. DINOSAR (2026) already published "content-placed DINO crops give better frozen features
+3. It is not a new method. DINOSAR (Tang et al., 2026) already published "content-placed DINO crops give better frozen features
    on ATRNet-STAR". Our brightness rule is within 0.7 points of the DINOSAR map and never ahead of it with SSL on
    SARDet-100K.
 4. What is new is the controlled picture around it: crop content measured per dataset, position changed alone, three
    crop finders side by side, frozen and fine-tuned on the same models, the cases where it does not help, a compact
    CNN, and predictions written in advance including the ones that failed.
-5. Verdict today: enough for a conference paper at IGARSS or workshop level (all three reviewers agree). An IEEE GRSL
-   letter today would most likely get major revision or reject. IEEE JSTARS needs clearly more work; IEEE TGRS and a
-   main-track vision venue are not realistic with this evidence. Three checks that need no new SSL training decide
-   whether it can go higher. The most important one is a second vehicle test set.
+5. Venue. You plan to submit to IEEE SMC-IT/SCC 2027 (space computing; Pittsburgh in summer 2027 is what you told me, no 2027 call is posted yet). For that audience
+   the compact model and its cost should lead, and crop placement should be one controlled experiment inside the
+   paper (section 6, reworked 2026-12-08). The agents judged remote-sensing venues only: conference level (IGARSS or
+   a workshop) today, a GRSL letter most likely major revision or reject today, journals not realistic yet. Nobody
+   assessed SMC-IT/SCC; check its scope and page limit with your advisor.
 
 ## 1. Your direct questions
 
@@ -94,6 +96,23 @@ difference 0.005). The audit of the three stories found 169 score comparisons: 1
    classifier 19.87 vs 22.84. Its crop comparison table is frozen only; the same page also lists SARDet-100K
    detection, 54.22 AP for random-crop DINO vs 55.28 for the full DINOSAR model. All of this was read from its
    repository; the journal article itself could not be opened and must be read before we write.
+
+   How close we are to DINOSAR, point by point (DINOSAR column from its repository):
+
+   | | DINOSAR | Ours |
+   |---|---|---|
+   | Model | ViT-S (21.4 M parameters) and ViT-B (85.3 M); no CNN and nothing smaller than ViT-S in the repository | MobileNetV2, about 2.3 M parameters |
+   | SSL images | one mixed pool of 7 million tiles (five public datasets plus commercial scenes) | three separate pools: scenes only, tiles only, chips only |
+   | Tests | ATRNet-STAR, SARDet-100K detection, MSTAR with a few examples per class, FUSAR-Ship, SAR-ACD | ATRNet-STAR, SARDet-100K detection, two chip tests |
+   | Labels | full labels, or a few examples per class | 1 %, 3 %, 10 % of the labels |
+   | Crop comparison | frozen ATRNet-STAR scores for a ViT-S after 5 epochs, plus one detection number for the full model | frozen and fine-tuned, every test, 3 repeats |
+   | What changes in the crops | position together with other rules; whether its random-crop baseline used the same size ranges is not stated in what we read | position only |
+   | Where it fails | not reported | SSL on chips, the chip tests, 10 % labels fine-tuned |
+
+   So a paper whose headline is "place the crops on objects" can fairly be called a smaller replication of DINOSAR.
+   What DINOSAR does not have is a model this small (about nine times smaller than its smaller
+   model, 2.3 M vs 21.4 M parameters), one SSL pool at a time, and the finding that fine-tuning removes most of the
+   gain. Tests with few labels are not ours alone: DINOSAR and others report them as a few examples per class.
 4. **Prediction timing.** By count, 5 predictions held (P1, P2, P4, P6a, P6b) and 3 failed (P1b, P3, P5). But P1 and
    P2 would also pass with zero effect, and for P4 (detection) the six fine-tunes it is judged on had finished on the
    cluster 41 to 56 minutes before the predictions were committed (the scores reached the PC three days later). For
@@ -124,7 +143,7 @@ difference 0.005). The audit of the three stories found 169 score comparisons: 1
 
 ## 5. The three candidate stories
 
-### Story 1 (recommended): "Where DINO's crops land on SAR scenes: a position-only test on a compact model"
+### Story 1 (the controlled experiment inside the paper): "Where DINO's crops land on SAR scenes: a position-only test on a compact model"
 
 - **Problem.** SSL methods like DINO learn by comparing random crops of a picture. They were designed on photos
   with one centered object. SAR datasets used for SSL are often wide scenes where objects are small and rare. People
@@ -159,9 +178,9 @@ difference 0.005). The audit of the three stories found 169 score comparisons: 1
   chips out of 652 would give, an estimate). SSL on the target's own chips gives far more (34.7 vs 26.1 at 1 %
   labels, fine-tuned). Frozen use is low in absolute terms (39.1 frozen vs 73.9 fine-tuned at 10 % labels) and no
   real frozen use case was tested. 3 repeats, one fine-tune seed. "Compact" is a setting, not something we compared.
-- **Venue.** IGARSS or workshop today.
+- **Venue.** As a paper on its own: IGARSS or workshop today, and exposed to "DINOSAR did this".
 
-### Story 2: "What a compact model gets from SAR SSL: which pictures, which test, which evaluation"
+### Story 2 (recommended lead for SMC-IT/SCC): "What a compact model gets from SAR SSL: which pictures, which test, which evaluation"
 
 - **Claim.** A controlled study for one compact model: SSL beats the ImageNet start almost everywhere (frozen 27 of
   27, fine-tuned 27 of 33); on the ATRNet-STAR test the choice of SSL pictures matters most (own chips 34.7 vs scenes
@@ -173,8 +192,9 @@ difference 0.005). The audit of the three stories found 169 score comparisons: 1
 - **What is missing for a study paper.** One SSL method, one backbone, no large SAR model as reference, no CPU cost
   table. Reviewers also flagged: the validation sets used to pick settings are larger than the 1 % training sets
   (800 vs 652 chips on ATRNet-STAR), and the no-SSL baseline was not tuned separately.
-- **Venue.** IGARSS today as a case study. A journal version needs a second backbone or method, a public SAR
-  foundation model under our protocol, and CPU numbers. This is the natural frame for the thesis.
+- **Venue.** The best fit for SMC-IT/SCC once the cost table and a large-model reference are added (experiments 0
+  and 9). At a remote-sensing venue: IGARSS today as a case study; a journal version also needs a second backbone
+  or method. This is also the natural frame for the thesis.
 
 ### Story 3: "A simple brightness rule is all you need for crop placement"
 
@@ -187,33 +207,70 @@ difference 0.005). The audit of the three stories found 169 score comparisons: 1
 - **Use.** One section inside Story 1 ("a simple finder is enough; attention from a masked-autoencoder model, used
   this way, is worse"), not a headline.
 
-## 6. Recommendation
+## 6. Recommendation (reworked 2026-12-08 for SMC-IT/SCC)
 
-**Write Story 1 with Story 2 as its first half.** One paper: first the plain facts for a compact model (SSL helps;
-own pictures matter most on ATRNet-STAR), then the crop question as the controlled experiment, with the frozen vs
-fine-tuned result and the boundaries as the main content. Present the frozen test as a measurement of what SSL put
-into the features, not as the way the model would be deployed. Do not sell a method. Do not use "negative
-transfer", "pre-registered", "beats DINOSAR", "archive", or "cross-dataset" without the qualifier. Note that this
-blend is my synthesis; the reviewers each attacked one story, not the blend.
+**Lead with Story 2 and put Story 1 inside it.** The earlier version of this section put crop placement first and
+aimed at IGARSS. Two things changed that: you plan to submit to SMC-IT/SCC, and you pointed out that the crop result
+alone reads as "DINOSAR with a bit more control", which is a fair objection (table in section 3). The agents reviewed
+the stories for remote-sensing venues; this section is my synthesis for the new venue and was not attacked by them.
 
-Target: IGARSS 2027 is the realistic first venue. A third-party listing gives its deadline as about January 10 or
-11, 2027; that date is not checked on the official site.
+The paper, in the order you asked claims to be made:
 
-Before writing: read the DINOSAR article itself, then run the three no-training checks (experiments 1 to 3 below)
-with predictions written first. They decide the level:
+1. **The problem.** SAR models that run on board or on small computers must be small. The published SAR SSL
+   models are large: the smallest we found are an 11 M SAR-SimCLR baseline (Inkawhich 2025) and DINOSAR's ViT-S
+   (21.4 M). We found no paper that reports what DINO-style SSL gives a model of MobileNetV2 size (about 2.3 M) on
+   ATRNet-STAR, SARDet-100K or FAIR-CSAR; the nearest is a MobileNet with hand-made pretext tasks on 1,345 chips of
+   another dataset.
+2. **What is done today, and what we get from it.** Start from ImageNet weights and train on the few labels:
+   20.7 / 43.2 / 72.0 on ATRNet-STAR with 1 / 3 / 10 % of the labels.
+3. **What we saw.** SSL on unlabeled SAR helps the small model almost everywhere (frozen 27 of 27 comparisons,
+   fine-tuned 27 of 33). How much depends mostly on which pictures: ATRNet-STAR's own chips give 34.7 / 56.7 / 77.8,
+   another dataset's scenes give 23.3 / 46.5 / 73.5 (SARDet-100K). The help is
+   large with few labels and smaller at 10 % (77.8 vs 72.0 from own chips, 73.5 vs 72.0 from SARDet-100K scenes).
+4. **What we realized.** When only another dataset's scenes are available, many of DINO's small crops show plain
+   background (40.7 % on SARDet-100K, 34.7 % on FAIR-CSAR, 12.3 % on ATRNet-STAR chips).
+5. **The fix we tested.** Move the crops onto bright spots, nothing else changed, with a label-free rule that takes
+   51 seconds for all of SARDet-100K.
+6. **What it achieved.** Brightness rule vs random crops, ATRNet-STAR test, SSL on SARDet-100K and on FAIR-CSAR.
+   Frozen: 39.1 vs 33.7 and 39.5 vs 36.2 at 10 % labels (3/3). Fine-tuned: 26.1 vs 23.3 and
+   25.9 vs 24.1 at 1 % labels (3/3); nothing at 10 % (73.9 vs 73.5, 2/3; 73.9 vs 74.4, 0/3).
+7. **Why.** The placed-crop model starts ahead and enough labels let the other catch up (measured for one case).
+   The link to fewer empty crops is the best predictor, not a proven cause.
+8. **Where it applies and where not.** Few labels, no unlabeled pictures of the target itself, vehicle recognition
+   on ATRNet-STAR. Not on the chip tests, not with SSL on chips, not after fine-tuning with 10 % labels.
+9. **New, old, addition.** Old: SAR SSL beats ImageNet weights; content-placed crops help frozen features (DINOSAR).
+   New: all of it at this model size; one SSL pool at a time (that a pool with the target's own chips helps
+   is already published for a large model); position changed alone; a simple rule about as good as the published map; frozen and fine-tuned on the same
+   models; the cases where it fails.
+10. **What is still missing for this audience.** What the small model costs and saves (CPU time, memory, size)
+    against the large models, and how far its accuracy is from one of them on the same label sets. Without these,
+    "compact" is a setting of the study and not a result. These are experiments 0 and 9 below.
+11. **Why it matters.** It tells someone with an on-board size limit and few labels what SAR SSL buys, which
+    unlabeled pictures to collect, and that a change to the crops that costs under a minute helps when only other datasets are available.
 
-- Second vehicle set positive and the gain is on the vehicle: the claim becomes "SSL on scenes helps vehicle
-  recognition". With extra fine-tune seeds and a tuned no-SSL baseline (experiment 4) that is a defensible GRSL
-  letter. A journal version would still need a second backbone or method and a large-model reference.
-- Second vehicle set null: the claim stays "on ATRNet-STAR"; publish as a conference paper and let the thesis lean
-  on Story 2.
+Wording rules stay: no "negative transfer", "pre-registered", "beats DINOSAR", "archive", or "cross-dataset" without
+the qualifier. Present the frozen test as a measurement of what SSL put into the features. A frozen backbone with a
+small head that can be swapped or uplinked is a plausible argument for a space audience, but we have not tested
+such a use and the agents could not confirm a source for it; ask your advisor before leaning on it.
 
-## 7. Optional experiments, ranked by value for cost
+Timing: no 2027 call was found on 2026-12-08. The 2025 and 2026 editions both had a full-paper deadline of April 4
+(the 2026 edition was in Pasadena in August). Early April 2027 is a guess from that pattern. The checker found that the 2025 call allowed 10 pages and that the 2026 call had an optional abstract due
+January 3; neither is confirmed for 2027.
 
-None of the 36 SSL models is on the PC, so all of these run on the cluster.
+What decides how strong the paper is:
+
+- Experiments 0 and 9 (cost table, large-model reference) make the compact-model claim a result. Do these first.
+- Experiment 1 (second vehicle set): if positive, the crop result becomes "SSL on scenes helps vehicle recognition";
+  if null, it stays "on ATRNet-STAR" and gets less space in the paper.
+- Experiments 2 and 3 protect the frozen result from the two easiest attacks.
+
+## 7. Optional experiments
+
+None of the 36 SSL models is on the PC, so everything except experiment 0 runs on the cluster. Numbers are labels, not ranks; the order for SMC-IT/SCC is given under the table.
 
 | # | Experiment | Tests what | Cost | Helps if / hurts if |
 |---|---|---|---|---|
+| 0 | CPU time per picture, peak memory, file size and parameter count of MobileNetV2 against ViT-S and ViT-B at the same input size | what the small model saves | no training; about a day on the PC (torch is installed; ViT-S has to be built from torchvision's ViT class; report thread count and operation counts; a desktop CPU is not flight hardware) | needed to call "compact" a result at a space-computing venue |
 | 1 | Frozen test of the 24 scene-SSL models on a second vehicle set. The 10 MSTAR vehicle types are on the PC inside ATRNet-STAR's 50-class folder (3,671 training and 3,203 test chips; whether the cluster copy has them is not confirmed); also ATRNet-STAR's held-out condition splits | whether the gain exists beyond one test | no training; feature extraction and a linear classifier | 3/3 from both scene datasets: claim generalizes. Null: claim shrinks to ATRNet-STAR |
 | 2 | Frozen test on edited chips: vehicle only, background only, ATRNet-STAR re-cut tight, chip tests re-cut wide | whether the gain is on the vehicle; why chip tests show nothing | no training | gain survives vehicle-only: object story holds. Gain lives in background: story changes |
 | 3 | Frozen test again with nearest-neighbor scoring (DINOSAR's protocol), the full settings grid, and normalization statistics recomputed | that the frozen gain is not an artifact of the test | no training | gap unchanged: robust |
@@ -222,35 +279,37 @@ None of the 36 SSL models is on the PC, so all of these run on the cluster.
 | 6 | Fine-tuned and frozen scores on ATRNet-STAR's shift splits (new scene, angle, band) for the scene-SSL models | published work suggests frozen advantages may survive under shift | roughly 3 GPU-hours per condition (not designed yet) | placed model more robust: a fine-tuned benefit |
 | 7 | One SSL variant that removes empty crops without a shared anchor (redraw empty crops at random), 3 repeats | empty crops vs shared anchor as the cause | about 22 GPU-hours | separates the two explanations |
 | 8 | One controlled SSL variant, 3 repeats: published crops on the enlarged 512 px pictures (or old windows on original pictures) | which change flipped SSL on SARDet-100K from harmful (17.8) to helpful (23.3; no SSL 20.7) | about 22 GPU-hours per variant | a clean result would be a second, larger finding: how crops are sized decides the sign of transfer, and it shows after fine-tuning |
-| 9 | One public SAR foundation model, frozen and fine-tuned, on our label sets, with parameters and CPU time | makes "compact" a result | a few GPU-hours plus about a day of code | needed for any journal version |
+| 9 | One public large SAR model, frozen and fine-tuned, on our label sets (DINOSAR's ViT-S and ViT-B weights are released) | how far the small model is from a large one | a few GPU-hours plus about a day of code | shows the accuracy given up for the size saved; risk: the large model may be far ahead, and its SSL images may overlap our tests (unknown). A SARMAE ViT-B checkpoint is already in the repo's models folder |
 | 10 | Detection for SSL on ATRNet-STAR; a mixed SSL pool (the sponsors' ask) | completes the table | about 24 GPU-hours (needs disk cleanup); about 22 per placement | low priority |
 
-Suggested order: write predictions, then 1, 2, 3 (one small cluster job each), then 4 and 5, then decide on 7 and 8.
+Suggested order for SMC-IT/SCC: 0 and 9 first (they make the compact-model claim a result). Then write predictions and run 1, 2, 3 (one small cluster job each). Then 4 and 5. Then decide on 7 and 8, which are only needed if the paper wants to explain causes. 6 and 10 last.
 
 ## 8. What a reviewer will say, and our answer
 
 | Attack | Answer today |
 |---|---|
-| "DINOSAR did this." | Yes for the direction. We isolate position, compare finders, test fine-tuned, show where it fails, on a compact CNN. We cite it as the large-scale result and ours as the controlled test. |
+| "DINOSAR did this." | Yes for the direction of the crop result, which is why it is one experiment and not the headline. The paper is about a model about nine times smaller than DINOSAR's smaller one; DINOSAR is cited as the large-model result, and ours adds position alone, fine-tuned scores and where it fails. |
+| "What does the small model cost and save?" | No answer until experiments 0 and 9. |
 | "The gain disappears after fine-tuning. Who cares?" | It stays with few labels (26.1 vs 23.3 at 1 %). Frozen features are how one backbone serves several small heads, retrieval and nearest-neighbor use (none of these tested by us). And the disappearance is itself a result that the published crop comparison does not report. A stronger answer needs experiment 5 or 6. |
 | "One test dataset." | Two scene datasets both give it. Beyond ATRNet-STAR: no defense until experiment 1. |
 | "Is it the vehicle or the background?" | No defense until experiment 2. |
 | "Empty crops are not shown to be the cause." | Agreed; we say "linked to", not "caused by". Experiment 7 would separate the two explanations. |
 | "Three repeats, one fine-tune seed." | Effects quoted as solid are 4 to 10 times the repeat spread when frozen and 2 to 3 times when fine-tuned at 1 % labels; smaller ones are not claimed. Experiment 4 adds seeds. |
 | "If you have unlabeled chips of the target, none of this matters." | True (34.7 vs 26.1 at 1 % labels). The result is for the case where only other datasets are available; we must say so. |
-| "Why MobileNetV2 only? Why not distill from a big SAR model?" | Scope of the study; stated as a limit. A journal version needs experiment 9. |
+| "Why MobileNetV2 only? Why not distill from a big SAR model?" | Scope of the study; stated as a limit. Experiment 9 gives the large-model reference; distillation is not tested. |
 | "Your 1 % labels use a larger labeled validation set." | True (800 validation vs 652 training chips on ATRNet-STAR); the same for every model, so comparisons are fair, but it must be stated. |
 
 ## 9. TL;DR
 
 - **What we tested and why.** Whether all the clean results add up to a defensible paper, which story is best, and
   whether the numbers and claims survive hostile review.
-- **What we found.** The numbers are right. One finding is solid and narrow: placing DINO's crops helps a compact
+- **What we found.** The numbers are right. SSL helps the compact model almost everywhere. On crop placement one finding is
+  solid and narrow: placing DINO's crops helps a compact
   model's frozen features, and fine-tuning with 1 % labels, when SSL is on scenes and the test is ATRNet-STAR. It is
   not a new method, the old "scene SSL hurts" story is gone, and why only ATRNet-STAR benefits is unknown.
-- **How good or bad.** Enough for a conference paper as a careful controlled study. Not yet enough for a letter or
-  journal paper.
-- **What is next.** Read the DINOSAR article. Then three cheap checks with no SSL training (second vehicle set,
-  vehicle-only vs background-only, robustness of the frozen test), predictions written first. Their outcome decides
-  between a letter-level paper on "SSL on scenes helps vehicle recognition" and a conference paper plus a thesis
-  built on the broader study.
+- **How good or bad.** Enough for a conference paper as a careful controlled study (judged for remote-sensing
+  conferences; SMC-IT/SCC was not assessed). The crop result alone is too
+  close to DINOSAR to carry a paper; a model this small, one SSL pool at a time, is what we did not find published.
+- **What is next.** For SMC-IT/SCC: lead with the compact-model study. Read the DINOSAR article. Measure the cost
+  table on the PC and score one large SAR model on our label sets. Then three cheap checks with no SSL training
+  (second vehicle set, vehicle-only vs background-only, robustness of the frozen test), predictions written first.
