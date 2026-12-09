@@ -41,4 +41,4 @@ for SHARE in $SHARES; do
         python "LabelsVsSSL/train_$FORM.py" --source "$SOURCE" --share "$SHARE" --repeat "$REPEAT" --device cuda    # no GPU = stop at once, never a CPU run
     fi
 done
-crc-job-stats
+crc-job-stats || echo "(crc-job-stats failed; the work above is not affected)"    # a hiccup of the statistics tool must not mark the job failed

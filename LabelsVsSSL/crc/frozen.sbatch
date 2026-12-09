@@ -31,4 +31,4 @@ for CKPT in last best quarter half; do
     python LabelsVsSSL/frozen_atrnet.py --ssl "$SSL" --device cuda --checkpoint "$CKPT"
     python LabelsVsSSL/summarize.py --checkpoint "$CKPT"
 done
-crc-job-stats
+crc-job-stats || echo "(crc-job-stats failed; the work above is not affected)"    # a hiccup of the statistics tool must not mark the job failed
