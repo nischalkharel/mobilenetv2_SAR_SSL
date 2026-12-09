@@ -1,0 +1,48 @@
+{
+  "study": "LabelsVsSSL",
+  "source": "FAIR-CSAR",
+  "form": "chips",
+  "share_pct": 70,
+  "repeat": 1,
+  "seed": 0,
+  "epochs": 30,
+  "loader_workers": 0,
+  "drop_last": true,
+  "init": {
+    "type": "imagenet",
+    "backbone_checkpoint": null
+  },
+  "recipe_file": "FAIR_chips/config_finetune.json",
+  "data": {
+    "chip_size": 128,
+    "input_size": 224,
+    "normalize_mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "normalize_std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "augment_hflip_p": 0.5,
+    "augment_translate_pad": 8,
+    "num_workers": 0
+  },
+  "train": {
+    "seed": 0,
+    "epochs": 30,
+    "batch_size": 64,
+    "optimizer": "adamw",
+    "lr": 0.0005,
+    "weight_decay": 0.01,
+    "scheduler": "cosine",
+    "device": "cuda",
+    "log_every_batches": 50,
+    "selection": "epoch with the highest mean per-class accuracy on the selection chips (earliest on ties)"
+  },
+  "main_checkpoint": "last epoch (backbone_last.pth), no selection labels",
+  "selection": "backbone.pth: epoch with the highest mean per-class accuracy on the source's selection chips (earliest on ties)",
+  "smoke": false
+}
