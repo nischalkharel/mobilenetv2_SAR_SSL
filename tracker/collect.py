@@ -10,6 +10,7 @@ the response-map CSVs. Writes:
     maps.json             frozen-backbone response maps on ATRNet chips and on SARDet scenes
     runs.json             every SSL and fine-tune run folder: status, time, cost, loss curve
     crops.json            crop-position runs: what the crops show, state of the SSL runs
+    labels_vs_ssl.json    LabelsVsSSL: frozen ATRNet-STAR scores of the labeled-training backbones and their SSL partners
     meta.json             when this was collected and at which commit
 """
 import argparse
@@ -328,6 +329,48 @@ def crops():
     return out
 
 
+# ---- labels versus SSL (LabelsVsSSL: labeled share of the source pictures against SSL on all of them) ----------
+def labels_vs_ssl():
+    """Frozen ATRNet-STAR scores of every backbone of the LabelsVsSSL study, for labels.html. Nothing is typed by hand."""
+    root = REPO / "LabelsVsSSL" / "outputs"
+    out = {"passes": {}, "runs": {}, "checks": {}, "source_test_check": []}
+    for name, folder in (("last", "frozen_atrnet"), ("best", "frozen_atrnet_best"), ("quarter", "frozen_atrnet_quarter"), ("half", "frozen_atrnet_half")):
+        lines = {}
+        for r in read_csv(root / folder / "frozen_atrnet.csv"):
+            source = {"SARDet-100K": "sardet", "FAIR-CSAR": "fair", "-": "none"}[r["source"]]
+            form = "chips" if "chips" in r["model"] else "boxes" if "boxes" in r["model"] else r["kind"]      # chips | boxes | ssl | none
+            key = f"{source}|{form}|{r['share_pct']}"
+            line = lines.setdefault(key, {"source": source, "form": form, "share": int(r["share_pct"]) if r["share_pct"] else None, "scores": {}})
+            line["scores"][f"{r['atrnet_labels']}/{r['repeat']}"] = round(100 * float(r["test_accuracy"]), 3)
+        out["passes"][name] = list(lines.values())
+        check = read_json(root / folder / "check_against_cropplacement.json")
+        if check:
+            out["checks"][name] = {k: check[k] for k in ("status", "rows_expected", "rows_compared", "largest_difference_in_accuracy")}
+    for folder in sorted((root / "train").glob("*")):                      # one labeled-training run per folder
+        info = read_json(folder / "run_info.json")
+        if not info or info.get("status") != "completed":
+            continue
+        source = "sardet" if "SARDet" in info["source"] else "fair"
+        test = info.get("source_test_clean") or {}
+        own = test.get("overall_accuracy") if info["form"] == "chips" else test.get("map")
+        out["runs"][f"{source}|{info['form']}|{info['share_pct']}|{info['repeat']}"] = {
+            "pictures": info["labeled_pictures"], "objects": info["labeled_objects"], "epochs": info["epochs"], "steps": info.get("steps"),
+            "minutes": info.get("train_minutes"), "best_epoch": info.get("best_epoch"), "own_test": None if own is None else round(100 * own, 2)}
+    # repeat 1 on SARDet-100K at 1, 3, 10 % is the same recipe as the earlier no-SSL runs: both scores on the source's own test
+    for share in (1, 3, 10):
+        old = next(iter(sorted((REPO / "SARDet_chips" / "outputs" / "finetune").glob(f"*_S1_imagenet_mobilenetv2_{share}pct_split1_seed0"))), None)
+        info = read_json(old / "run_info.json") if old else None
+        new = out["runs"].get(f"sardet|chips|{share}|1")
+        if info and new:
+            out["source_test_check"].append({"form": "chips", "share": share, "before": round(100 * info["test"]["test_clean"]["overall_accuracy"], 2), "now": new["own_test"]})
+        old = next(iter(sorted((REPO / "SARDet" / "baseline_SARDet" / "outputs" / "finetune").glob(f"*_baseline_imagenet_{share}pct_split1_seed0"))), None)
+        m = read_json(old / "eval_best_test_clean" / "metrics.json") if old else None
+        new = out["runs"].get(f"sardet|boxes|{share}|1")
+        if m and new:
+            out["source_test_check"].append({"form": "boxes", "share": share, "before": round(100 * m["map"], 2), "now": new["own_test"]})
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--run-compare", action="store_true", help="re-run both compare scripts first (slow: reads every eval file)")
@@ -336,7 +379,7 @@ def main():
         subprocess.run([sys.executable, str(REPO / "SARDet_to_ATR" / "compare.py")], check=True, cwd=REPO)
         subprocess.run([sys.executable, str(REPO / "SARDet" / "compare" / "compare.py")], check=True, cwd=REPO / "SARDet")
     OUT.mkdir(parents=True, exist_ok=True)
-    data = {"classification": classification(), "detection": detection(), "chips": chips(), "fair_chips": fair_chips(), "maps": maps(), "runs": runs(), "crops": crops()}
+    data = {"classification": classification(), "detection": detection(), "chips": chips(), "fair_chips": fair_chips(), "maps": maps(), "runs": runs(), "crops": crops(), "labels_vs_ssl": labels_vs_ssl()}
     try:
         commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, cwd=REPO).stdout.strip()
     except OSError:

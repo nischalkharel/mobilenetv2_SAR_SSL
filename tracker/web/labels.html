@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Labels versus SSL · SAR SSL tracker</title>
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="findings.css">
+<link rel="stylesheet" href="labels.css">
+</head>
+<body class="own-keys">
+<div class="top"><div class="in"><span class="brand">SAR SSL tracker</span><nav id="nav"></nav><span class="meta" id="meta"></span></div></div>
+<main class="fd lv">
+  <h1>Labels versus SSL</h1>
+  <p class="lead">We have a pile of SAR pictures from one dataset and want a good small model for a different dataset. Is it better to <b>label part of the pile</b> and train on those labels, or to run <b>SSL on the whole pile with no labels</b>? Every score on this page is on the ATRNet-STAR test set.</p>
+  <ol class="steps3">
+    <li><b>Train</b> MobileNetV2 on the source dataset (SARDet-100K or FAIR-CSAR) in one of three ways: SSL with no labels, labeled chips, or labeled boxes</li>
+    <li><b>Freeze</b> the network. It is never trained on ATRNet-STAR.</li>
+    <li><b>Test</b>: a small classifier is trained on its features with 1 %, 3 % or 10 % of the ATRNet-STAR labels and scored on the ATRNet-STAR test chips</li>
+  </ol>
+  <div class="box3"><dl>
+    <dt>No SSL</dt><dd>MobileNetV2 with its ImageNet weights, no training on the source dataset. Every other line starts from these weights.</dd>
+    <dt>SSL</dt><dd>DINO with its published crop settings and random crops, on every picture of the source dataset, no labels.</dd>
+    <dt>Labeled chips</dt><dd>Classification: each labeled object is cut out as a small chip and the network learns to name its class.</dd>
+    <dt>Labeled boxes</dt><dd>Detection: the network is the backbone of a detector (Faster R-CNN) that learns to find and name the objects in whole pictures.</dd>
+    <dt>Labeled share</dt><dd>How many of the source pictures have labels: 1 % to 100 %. Each share is its own training from the ImageNet weights. Chips and boxes use the same labels.</dd>
+  </dl></div>
+  <p class="check" id="status"></p>
+
+  <section id="answer"></section>
+  <section id="curves"></section>
+  <section id="scores"></section>
+  <section id="length"></section>
+  <section id="preds"></section>
+  <section id="checks"></section>
+  <section id="limits"></section>
+  <section id="tldr"></section>
+</main>
+<script src="app.js"></script>
+<script src="labels.js"></script>
+</body>
+</html>
