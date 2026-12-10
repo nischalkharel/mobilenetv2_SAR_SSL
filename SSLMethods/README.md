@@ -58,9 +58,9 @@ gives the same shares within 0.1 point on SARDet-100K and 0.3 point on ATRNet-ST
 
 Two counts per crop:
 
-1. **Two-way (the headline).** For every labeled box, the share of that box's area inside the crop; the crop keeps
-   the largest share (one object at a time, shares of different objects are never added). "At least 50 % of a box"
-   or "less than 50 % of every box, or no object" (the latter split into "touches a box" and "no labeled object").
+1. **Three-way (the headline).** For every labeled box, the share of that box's area inside the crop; the crop keeps
+   the largest share (one object at a time, shares of different objects are never added). Three groups that add to
+   100 %: "at least 50 % of a box", "less than 50 % of every box" (part of an object), "no labeled object".
    Example: 10 % of object A and 41 % of object B = less than 50 %. Two objects at 55 % each = one crop with at
    least 50 % (how often two or more objects reach 50 % is its own column).
 2. **Five labels** (the code of `CropPlacement/measure.py`, checked in this order): crop center inside a box; else

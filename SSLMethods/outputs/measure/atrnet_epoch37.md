@@ -2,22 +2,22 @@
 
 Written 2026-12-10T15:30:56 by SSLMethods/measure.py. Pictures processed: 65,387 (every picture of the pool); pictures without any labeled object: 0. Labeled boxes are read only here.
 
-## Two-way count: is at least half of one labeled object in the crop?
+## Three-way count: how much of a labeled object is in the crop?
 
-Per crop: the largest share of ONE labeled box that lies inside the crop (shares of different objects are never added). The first two number columns add to 100 %; the next two split the second one.
+Per crop: the largest share of ONE labeled box that lies inside the crop (shares of different objects are never added). The three shares add to 100 %. The last two columns are side notes (parts of the first two groups).
 
-| Method, crop placement | Pictures | Crops | at least 50 % of a box | less than 50 % of every box, or no object | of which: less than 50 % of every box | of which: no labeled object | crop center on an object, yet under 50 % of its box | two or more objects at 50 % or more |
-|---|---|---|---|---|---|---|---|---|
-| DINO, random crops | 65,387 | small crops (96 px), 523,096 | 40.8 % | 59.2 % | 45.5 % | 13.7 % | 13.8 % | 0.0 % |
-| DINO, random crops | 65,387 | large crops (224 px), 130,774 | 97.3 % | 2.7 % | 2.7 % | 0.1 % | 0.3 % | 0.0 % |
-| DINO, random crops | 65,387 | all crops, 653,870 | 52.1 % | 47.9 % | 36.9 % | 11.0 % | 11.1 % | 0.0 % |
-| DINO, brightness rule | 65,387 | small crops (96 px), 523,096 | 57.2 % | 42.8 % | 33.0 % | 9.9 % | 16.4 % | 0.0 % |
-| DINO, brightness rule | 65,387 | large crops (224 px), 130,774 | 96.8 % | 3.2 % | 3.1 % | 0.1 % | 0.4 % | 0.0 % |
-| DINO, brightness rule | 65,387 | all crops, 653,870 | 65.1 % | 34.9 % | 27.0 % | 7.9 % | 13.2 % | 0.0 % |
-| LeJEPA, random crops | 65,387 | large crops (224 px), 523,096 | 92.8 % | 7.2 % | 6.8 % | 0.4 % | 1.2 % | 0.0 % |
-| LeJEPA, brightness rule | 65,387 | large crops (224 px), 523,096 | 93.5 % | 6.5 % | 6.0 % | 0.5 % | 1.2 % | 0.0 % |
-| SparK, random crops | 65,387 | large crops (224 px), 65,387 | 100.0 % | 0.0 % | 0.0 % | 0.0 % | 0.0 % | 0.0 % |
-| SparK, brightness rule (measured only, not a run) | 65,387 | large crops (224 px), 65,387 | 99.9 % | 0.1 % | 0.1 % | 0.0 % | 0.0 % | 0.0 % |
+| Method, crop placement | Pictures | Crops | at least 50 % of a box | less than 50 % of every box (part of an object) | no labeled object in the crop | side note: crop center on an object, yet under 50 % of its box | side note: two or more objects at 50 % or more |
+|---|---|---|---|---|---|---|---|
+| DINO, random crops | 65,387 | small crops (96 px), 523,096 | 40.8 % | 45.5 % | 13.7 % | 13.8 % | 0.0 % |
+| DINO, random crops | 65,387 | large crops (224 px), 130,774 | 97.3 % | 2.7 % | 0.1 % | 0.3 % | 0.0 % |
+| DINO, random crops | 65,387 | all crops, 653,870 | 52.1 % | 36.9 % | 11.0 % | 11.1 % | 0.0 % |
+| DINO, brightness rule | 65,387 | small crops (96 px), 523,096 | 57.2 % | 33.0 % | 9.9 % | 16.4 % | 0.0 % |
+| DINO, brightness rule | 65,387 | large crops (224 px), 130,774 | 96.8 % | 3.1 % | 0.1 % | 0.4 % | 0.0 % |
+| DINO, brightness rule | 65,387 | all crops, 653,870 | 65.1 % | 27.0 % | 7.9 % | 13.2 % | 0.0 % |
+| LeJEPA, random crops | 65,387 | large crops (224 px), 523,096 | 92.8 % | 6.8 % | 0.4 % | 1.2 % | 0.0 % |
+| LeJEPA, brightness rule | 65,387 | large crops (224 px), 523,096 | 93.5 % | 6.0 % | 0.5 % | 1.2 % | 0.0 % |
+| SparK, random crops | 65,387 | large crops (224 px), 65,387 | 100.0 % | 0.0 % | 0.0 % | 0.0 % | 0.0 % |
+| SparK, brightness rule (measured only, not a run) | 65,387 | large crops (224 px), 65,387 | 99.9 % | 0.1 % | 0.0 % | 0.0 % | 0.0 % |
 
 ## Five-way label (the earlier measurement; shares add to 100 % in every line)
 

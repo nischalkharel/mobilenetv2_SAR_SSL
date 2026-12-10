@@ -29,10 +29,10 @@ a straight-line classifier on top. Tick a box when its numbers are on the tracke
 
 - [x] Crop count, DINO, all three datasets (five labels)
 - [x] Crop count, LeJEPA and SparK, SARDet-100K (94,034 pictures) and ATRNet-STAR chips (65,387)
-- [x] Two-way count (at least 50 % of one box / less or no object) for both datasets
+- [x] Three-way count (at least 50 % of one box / part of an object / no object) for both datasets
 - [x] Example pictures with every crop framed (7 pictures)
 - [ ] Same count on FAIR-CSAR (19,036 tiles): one short CRC job, run first
-- [ ] Put the two-way table and 2 example pictures on the tracker page
+- [ ] Put the three-way table and 2 example pictures on the tracker page
 - [ ] Say it plainly: wasted crops are mostly a DINO small-crop effect; one contributor, not the whole reason
 
 ## 5. Brightness rule: crops moved onto bright spots

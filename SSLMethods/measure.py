@@ -14,7 +14,7 @@ epoch 0) is asked for its crops, and each crop gets ONE of the five labels of Cr
 shares add up to 100 %): object in the middle / whole object, off-center / part of an object only / bright, no labeled
 object / plain background. Labeled boxes are read ONLY here, to describe; no run reads them.
 
-Two-way count (the headline, added 2026-12-10): for each crop, take every labeled box of the picture and compute the
+Three-way count (the headline, added 2026-12-10): for each crop, take every labeled box of the picture and compute the
 share of THAT box's area that lies inside the crop. The crop's score is the LARGEST of these shares (one object at a
 time; shares of different objects are never added). Then
     "at least 50 % of a box"         the largest share is 50 % or more (one object is mostly in view)
@@ -195,17 +195,17 @@ def markdown(S, pool_name, meta):
     L = [f"# What each method's crops show, pool {pool_name} ({meta['pictures']:,} pictures, seed 0 = split 1, epoch {meta['epoch']})", "",
          f"Written {meta['written']} by SSLMethods/measure.py. Pictures processed: {meta['pictures']:,} ({'limited trial run' if meta.get('limit') else 'every picture of the pool'}); "
          f"pictures without any labeled object: {meta['pictures_without_labeled_object']:,}. Labeled boxes are read only here.", "",
-         "## Two-way count: is at least half of one labeled object in the crop?", "",
+         "## Three-way count: how much of a labeled object is in the crop?", "",
          "Per crop: the largest share of ONE labeled box that lies inside the crop (shares of different objects are never added). "
-         "The first two number columns add to 100 %; the next two split the second one.", "",
-         f"| Method, crop placement | Pictures | Crops | {COVER_PLAIN['ge50']} | less than 50 % of every box, or no object | of which: {COVER_PLAIN['lt50']} | "
-         f"of which: {COVER_PLAIN['none']} | {COVER_PLAIN['lt50_center_on_object']} | {COVER_PLAIN['two_or_more_ge50']} |", "|---|---|---|---|---|---|---|---|---|"]
+         "The three shares add to 100 %. The last two columns are side notes (parts of the first two groups).", "",
+         f"| Method, crop placement | Pictures | Crops | {COVER_PLAIN['ge50']} | {COVER_PLAIN['lt50']} (part of an object) | {COVER_PLAIN['none']} in the crop | "
+         f"side note: {COVER_PLAIN['lt50_center_on_object']} | side note: {COVER_PLAIN['two_or_more_ge50']} |", "|---|---|---|---|---|---|---|---|"]
     for rid, t in S.items():
         for kind, label in kinds:
             if kind not in t or (kind == "all" and "local" not in t):
                 continue
             b = t[kind]["box_cover"]
-            L.append(f"| {t['name']} | {meta['pictures']:,} | {label}, {t[kind]['crops']:,} | {pct(b['ge50'])} | {pct(b['lt50'] + b['none'])} | {pct(b['lt50'])} | "
+            L.append(f"| {t['name']} | {meta['pictures']:,} | {label}, {t[kind]['crops']:,} | {pct(b['ge50'])} | {pct(b['lt50'])} | "
                      f"{pct(b['none'])} | {pct(b['lt50_center_on_object'])} | {pct(b['two_or_more_ge50'])} |")
     L += ["", "## Five-way label (the earlier measurement; shares add to 100 % in every line)", "",
           "Checked in this order: crop center inside a labeled box = object in the middle; else at least 50 % of one box inside = whole object, "
