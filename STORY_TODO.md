@@ -13,7 +13,7 @@ a straight-line classifier on top. Tick a box when its numbers are on the tracke
 
 - [x] DINO: fine-tuned 34.7 / 56.7 / 77.8, frozen 30.3 / 43.1 / 56.5
 - [x] Early runs (October, 100 epochs instead of 144, same SSL seed in every repeat, fine-tuned only):
-      DINO 35.1 / 56.5 / 77.6, LeJEPA 36.2 / 56.6 / 75.5, SparK 24.6 / 50.3 / 74.6
+      DINO 35.1 / 55.9 / 77.6, LeJEPA 36.2 / 56.6 / 75.5, SparK 24.6 / 50.3 / 74.6
 - [ ] Decide: quote the early LeJEPA and SparK runs with that note, or rerun at 144 epochs (6 runs, built, not run)
 - [ ] Frozen test of LeJEPA and SparK on own chips (missing either way)
 
