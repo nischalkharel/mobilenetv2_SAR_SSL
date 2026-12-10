@@ -51,9 +51,11 @@ window.JOURNEY = {
 
     { kind: "Why", title: "On scenes, many of DINO's small crops show only plain background",
       text: "Measured on each dataset. It is one contributor, not the whole reason: fixing it recovers 5.4 of the 22.8 points between SSL on SARDet-100K scenes (33.7) and SSL on own chips (56.5), frozen network.",
-      bars: [{ cap: "Share of small crops with plain background", max: 80, unit: " %", rows: [["ATRNet-STAR chips", 12.3, "base"], ["FAIR-CSAR tiles", 34.7, "warn"], ["SARDet-100K scenes", 40.7, "warn"]] }],
+      bars: [{ cap: "Share of small crops with plain background", max: 80, unit: " %", rows: [["ATRNet-STAR chips", 12.3, "base"], ["FAIR-CSAR tiles", 34.7, "warn"], ["SARDet-100K scenes", 40.7, "warn"]] },
+             { cap: "Same count for each method's own crops, SARDet-100K scenes (measured 2026-12-10, no training)", max: 80, unit: " %", rows: [["DINO small crops (8 of its 10)", 40.7, "warn"], ["DINO large crops", 8.4, "base"], ["LeJEPA (8 large crops)", 11.5, "base"], ["SparK (1 large crop)", 2.7, "base"]] }],
       strength: "narrow", strengthText: "measured; best explanation, not proven",
-      src: "Paper case review, section 4" },
+      note: "Plain-background crops are mostly a DINO small-crop effect. LeJEPA and SparK cut larger crops, so little is wasted at crop level. SparK has its own version: 82.6 % of the patches it must redraw are plain background.",
+      src: "Paper case review, section 4; SSLMethods/outputs/measure" },
 
     { kind: "What we did about it", title: "Moved the crops onto bright spots, and changed nothing else",
       text: "A rule with no labels that takes 51 seconds for all of SARDet-100K. Compared with two other crop finders: the attention of a large SAR model (SARMAE) and the DINOSAR content map.",

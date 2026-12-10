@@ -1,0 +1,54 @@
+{
+  "run_name": "S7_spark_sardet_ssl_mobilenetv2",
+  "method": "spark_published_placed",
+  "_note": "Row S7 (2026-12-10): SparK with its published crop recipe (1 crop of 67-100 % of the picture's area resized to 224 px, flip only: pretrain/utils/imagenet.py of the authors), random crop positions. Pool: SARDet-100K official train scenes (94,034), original pictures; 100 epochs x 1469 steps. Crops are cut from the original picture by CropPlacement/crop_data.py, as the clean DINO rows. Every 'spark' and 'optim' value equals SARDet/SparK_SARDet/config_ssl.json; the warm-up covers the same share of training in every pool.",
+  "pool": "sardet",
+  "overrides": {
+    "color_jitter_p": 0.0,
+    "_note": "color_jitter_p 0: the published SparK recipe is crop + flip only (no brightness / contrast jitter)"
+  },
+  "spark_views": {
+    "blur_p": 0.0,
+    "_blur_note": "one 224 px crop per picture; the authors use crop + flip only, so no blur"
+  },
+  "crops": {
+    "placement": "random",
+    "spots_file": null,
+    "global_crops_scale": [
+      0.67,
+      1.0
+    ],
+    "crop_ratio": [
+      0.75,
+      1.3333333333333333
+    ],
+    "global_crop_size": 224,
+    "spot_offset_range": [
+      0.25,
+      0.75
+    ],
+    "_note": "area 67-100 % of the picture = the authors' pretrain/utils/imagenet.py; ratio 3/4-4/3 = torchvision default"
+  },
+  "spark": {
+    "mask_ratio": 0.6,
+    "densify_norm": "bn",
+    "_densify_note": "set explicitly: the authors' arg_util.py leaves it EMPTY (no normalisation) for any model name without 'resnet'/'convnext'",
+    "decoder_width": 768,
+    "recon_channels": 1,
+    "_recon_note": "1 = reconstruct the single SAR channel (A3 change); 3 = the authors' literal target, which here would include the per-channel ImageNet offsets (CHANGES.md)",
+    "precision": "fp32",
+    "_precision_note": "true float32: TF32 is switched OFF for cudnn and matmul in SparKMethod.build (flags recorded in run output and the export)"
+  },
+  "optim": {
+    "optimizer": "lamb",
+    "base_lr": 0.0002,
+    "_lr_note": "peak lr = base_lr x batch_size / 256 = 5e-5 at the shared batch 64 (the authors' rule, arg_util.py L132; paper Section 4.1)",
+    "beta2": 0.95,
+    "_beta2_note": "set explicitly: arg_util.py leaves beta2 = 0.0 for any model name without 'resnet'/'convnext'",
+    "weight_decay": 0.04,
+    "weight_decay_end": 0.2,
+    "max_grad_norm": 5.0,
+    "warmup_epochs": 2.5,
+    "_warmup_note": "2.5 of 100 epochs = 3672 steps, the same share of training as the SARDet-100K value (2.5 of 100 epochs)"
+  }
+}

@@ -46,6 +46,10 @@ FOLDERS = {"dino": ("SARDet/DINO_SARDet", "dino_ssl_mobilenetv2"), "lejepa": ("S
                ("S1", "dino_sardet"), ("S2", "brightness_sardet"), ("S3", "sarmae_sardet"), ("S4", "dinosar_sardet"),
                ("F1", "dino_fair_tiles"), ("F2", "brightness_fair_tiles"), ("F3", "sarmae_fair_tiles"), ("F4", "dinosar_fair_tiles"),
                ("V1", "dino_atrnet"), ("V2", "brightness_atrnet"), ("V3", "sarmae_atrnet"), ("V4", "dinosar_atrnet"))},   # V = ATRNet-STAR chips (144 epochs)
+           # SSLMethods (2026-12-10): LeJEPA and SparK with their published crop recipes, same pictures and steps as cp_<S|F|V>1-4;
+           # 5 = LeJEPA random crops, 6 = LeJEPA crops on brightness spots, 7 = SparK random crops
+           **{f"cp_{p}{k}": ("SSLMethods", f"{p}{k}_{m}_{pool}_ssl_mobilenetv2") for p, pool in (("S", "sardet"), ("F", "fair_tiles"), ("V", "atrnet"))
+              for k, m in ((5, "lejepa"), (6, "lejepa_brightness"), (7, "spark"))},
            # arm I: the same engine on the ATRNet-STAR SSL pool (in-domain); atr_dino = plain DINO of that engine, the paired reference
            "atr_dino": ("RegionSSL/DINO_reference", "dino_suite_atr_ssl_mobilenetv2"),
            "atr_regiondino_so": ("RegionSSL/RegionDINO_scene_object", "regiondino_so_atr_ssl_mobilenetv2"),

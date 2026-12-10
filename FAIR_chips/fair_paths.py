@@ -89,6 +89,7 @@ SARDET_METHODS = {"sardet_dino": "dino", "sardet_regiondino_o": "regiondino_o", 
 ATR_METHODS = ["atr_a_dino", "atr_a_lejepa", "atr_a_spark", "atr_dino", "atr_regiondino_o", "atr_regiondino_o_random",
                "atr_regiondino_o_teacher", "atr_regiondino_o_teacher_random", "atr_regiondino_o_gradient", "atr_regiondino_o_gradient_random"]
 CP_METHODS = [f"cp_{p}{k}" for p in "SFV" for k in "1234"]     # CropPlacement (2026-12-02): published DINO, only the crop positions differ
+CP_METHODS += [f"cp_{p}{k}" for p in "SFV" for k in "567"]     # SSLMethods (2026-12-10): 5 LeJEPA random crops, 6 LeJEPA brightness-placed crops, 7 SparK random crops
 METHODS = ["imagenet"] + FAIR_METHODS + list(SARDET_METHODS) + ATR_METHODS + CP_METHODS
 
 OUTPUT_ROOT = HERE / "outputs"

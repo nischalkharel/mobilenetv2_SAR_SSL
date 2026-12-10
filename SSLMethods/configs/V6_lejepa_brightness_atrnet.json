@@ -1,0 +1,52 @@
+{
+  "run_name": "V6_lejepa_brightness_atrnet_ssl_mobilenetv2",
+  "method": "lejepa_published_placed",
+  "_note": "Row V6 (2026-12-10): LeJEPA with its published crop recipe for CNNs (8 crops, all 224 px, 30-100 % of the picture's area, README of the authors), crops placed on up to 5 brightness spots (the spot file of DINO row 2; only the positions change). Pool: the split's ATRNet-STAR SOC-40 SSL chips (about 65,400 native 128-px chips); 144 epochs x 1021 steps. Crops are cut from the original picture by CropPlacement/crop_data.py, as the clean DINO rows. Every 'lejepa' and 'optim' value equals SARDet/LeJEPA_SARDet/config_ssl.json; the warm-up covers the same share of training in every pool.",
+  "pool": "atrnet",
+  "overrides": {
+    "epochs": 144,
+    "_note": "144 epochs x about 1,021 steps = about 147,000 optimizer steps, matched to the SARDet-100K pool (146,900), as DINO row V1"
+  },
+  "lejepa_views": {
+    "n_global_views": 8,
+    "_views_note": "8 crops, all at 224 px (paper Section 5.1: for non-ViT backbones all views are global); no small crops",
+    "blur_p": 0.5
+  },
+  "crops": {
+    "placement": "spots",
+    "spots_file": "brightness_atrnet.npz",
+    "global_crops_scale": [
+      0.3,
+      1.0
+    ],
+    "crop_ratio": [
+      0.75,
+      1.3333333333333333
+    ],
+    "global_crop_size": 224,
+    "spot_offset_range": [
+      0.25,
+      0.75
+    ],
+    "_note": "area 30-100 % of the picture = the authors' README global views; ratio 3/4-4/3 = torchvision default; spot_offset_range: where the spot sits inside a placed crop"
+  },
+  "lejepa": {
+    "proj_hidden_dim": 2048,
+    "proj_dim": 512,
+    "lamb": 0.05,
+    "num_slices": 1024,
+    "t_max": 3.0,
+    "n_points": 17
+  },
+  "optim": {
+    "optimizer": "adamw",
+    "lr": 0.0005,
+    "_lr_note": "absolute value from the authors' README (5e-4); NOT scaled with the batch size, unlike DINO",
+    "weight_decay": 0.0005,
+    "warmup_epochs": 1.44,
+    "warmup_start_factor": 0.01,
+    "final_lr_ratio": 0.001,
+    "precision": "bf16",
+    "_warmup_note": "1.44 of 144 epochs = 1470 steps, the same share of training as the SARDet-100K value (1 of 100 epochs)"
+  }
+}

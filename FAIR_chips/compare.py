@@ -57,14 +57,17 @@ LABELS = {"imagenet": f"SSL-none / FINETUNE-{_F} / TEST-{_F} / ImageNet start",
           "atr_regiondino_o_gradient": f"SSL-ATRNet-STAR chips / FINETUNE-{_F} / TEST-{_F} / RegionDINO object-only, gradient (DINOSAR content map) regions",
           "atr_regiondino_o_gradient_random": f"SSL-ATRNet-STAR chips / FINETUNE-{_F} / TEST-{_F} / gradient-size random windows (control)",
           **{f"cp_{r}{k}": f"SSL-{d} / FINETUNE-{_F} / TEST-{_F} / published DINO, crops at {p}" for r, d in (("S", "SARDet-100K"), ("F", f"{_F} tiles, 500 epochs"), ("V", "ATRNet-STAR chips"))
-             for k, p in ((1, "random places"), (2, "brightness-rule spots"), (3, "SARMAE spots"), (4, "DINOSAR-map spots"))}}
+             for k, p in ((1, "random places"), (2, "brightness-rule spots"), (3, "SARMAE spots"), (4, "DINOSAR-map spots"))},
+          **{f"cp_{r}{k}": f"SSL-{d} / FINETUNE-{_F} / TEST-{_F} / {p}" for r, d in (("S", "SARDet-100K"), ("F", f"{_F} tiles, 500 epochs"), ("V", "ATRNet-STAR chips"))
+             for k, p in ((5, "published LeJEPA crops, random places"), (6, "published LeJEPA crops, brightness-rule spots"), (7, "published SparK crops, random places"))}}
 REF = {"fair_dino_tiles": "imagenet", "fair_ro_tiles": "fair_dino_tiles", "fair_ror_tiles": "fair_dino_tiles",
        "fair_dino_down": "imagenet", "fair_ro_down": "fair_dino_down", "fair_ror_down": "fair_dino_down",
        "fair_dino_tiles500": "imagenet", "fair_ro_tiles500": "fair_dino_tiles500", "fair_ror_tiles500": "fair_dino_tiles500",
        "fair_rot_tiles500": "fair_ro_tiles500", "fair_rotr_tiles500": "fair_rot_tiles500",
        "fair_rog_tiles500": "fair_ro_tiles500", "fair_rogr_tiles500": "fair_rog_tiles500",
        "sardet_dino": "imagenet", "sardet_regiondino_o": "sardet_dino", "sardet_regiondino_o_random": "sardet_dino", "fair_lejepa_tiles500": "imagenet", "fair_spark_tiles500": "imagenet", "sardet_lejepa": "imagenet", "sardet_spark": "imagenet", "sardet_regiondino_o_teacher": "sardet_regiondino_o", "sardet_regiondino_o_teacher_random": "sardet_regiondino_o_teacher", "sardet_regiondino_o_gradient": "sardet_regiondino_o", "sardet_regiondino_o_gradient_random": "sardet_regiondino_o_gradient", "atr_a_dino": "imagenet", "atr_a_lejepa": "imagenet", "atr_a_spark": "imagenet", "atr_dino": "imagenet", "atr_regiondino_o": "atr_dino", "atr_regiondino_o_random": "atr_dino", "atr_regiondino_o_teacher": "atr_regiondino_o", "atr_regiondino_o_teacher_random": "atr_regiondino_o_teacher", "atr_regiondino_o_gradient": "atr_regiondino_o", "atr_regiondino_o_gradient_random": "atr_regiondino_o_gradient",
-       **{f"cp_{r}{k}": "imagenet" if k == 1 else f"cp_{r}1" for r in "SFV" for k in (1, 2, 3, 4)}}
+       **{f"cp_{r}{k}": "imagenet" if k == 1 else f"cp_{r}1" for r in "SFV" for k in (1, 2, 3, 4)},
+       **{f"cp_{r}{k}": f"cp_{r}5" if k == 6 else "imagenet" for r in "SFV" for k in (5, 6, 7)}}
 BUDGETS = list(fp.BUDGETS)
 RUN_RE = re.compile(r"^(?P<stamp>\d{8}-\d{6})_F1_(?P<method>.+)_mobilenetv2_(?P<budget>\d+pct)_split(?P<split>[123])_seed0$")
 

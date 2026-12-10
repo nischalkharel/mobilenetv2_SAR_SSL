@@ -40,7 +40,9 @@ METHODS = ("imagenet",      # no SSL, through this same script (the reference of
            "atr_regiondino_o_teacher", "atr_regiondino_o_teacher_random", "atr_regiondino_o_gradient", "atr_regiondino_o_gradient_random",
            # CropPlacement: published DINO, only the crop positions differ (run names XA_cp_S<k>_sardetssl_... / XF_cp_F<k>_fairssl_...)
            "cp_S1", "cp_S2", "cp_S3", "cp_S4", "cp_F1", "cp_F2", "cp_F3", "cp_F4",
-           "cp_V1", "cp_V2", "cp_V3", "cp_V4")      # SSL on the ATRNet-STAR chips (run names XI_cp_V<k>_atrssl_...)
+           "cp_V1", "cp_V2", "cp_V3", "cp_V4",      # SSL on the ATRNet-STAR chips (run names XI_cp_V<k>_atrssl_...)
+           # SSLMethods (2026-12-10): 5 = LeJEPA random crops, 6 = LeJEPA brightness-placed crops, 7 = SparK random crops (same run-name rules as rows 1-4)
+           *(f"cp_{p}{k}" for p in "SFV" for k in "567"))
 
 
 def main():
@@ -79,7 +81,11 @@ def main():
             cfg["run_name"] = cfg["run_name"].replace("XA_cp_", "XI_cp_").replace("_sardetssl_", "_atrssl_")
         cfg["cross_dataset"] = {"ssl_dataset": ("FAIR-CSAR-V1.0 SL trainval tiles (500 epochs)" if fair else "ATRNet-STAR SOC-40 train (the split's SSL pool, 144 epochs)"
                                                 if args.method.startswith("cp_V") else "SARDet-100K official train scenes (100 epochs)"),
-                                "downstream_dataset": "ATRNet-STAR SOC-40", "arm": "CropPlacement (published DINO, only the crop positions differ)", "ssl_method": args.method}
+                                "downstream_dataset": "ATRNet-STAR SOC-40", "ssl_method": args.method,
+                                "arm": {"5": "SSLMethods (LeJEPA, published crop recipe, random crop positions)",
+                                        "6": "SSLMethods (LeJEPA, published crop recipe, crops placed on brightness spots)",
+                                        "7": "SSLMethods (SparK, published crop recipe, random crop positions)"}.get(
+                                            args.method[-1], "CropPlacement (published DINO, only the crop positions differ)")}
     elif args.method.startswith("dino_"):    # PoolComposition: plain DINO on a fixed subset of the SARDet pool (run names XA_dino_<subset>_sardetssl_...)
         subset = args.method.removeprefix("dino_")
         cfg["cross_dataset"] = {"ssl_dataset": f"SARDet-100K, {subset} subset only (PoolComposition/data/pool_{subset}.csv, matched steps)",
