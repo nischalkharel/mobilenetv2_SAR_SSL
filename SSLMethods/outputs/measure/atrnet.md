@@ -1,6 +1,27 @@
 # What each method's crops show, pool atrnet (65,387 pictures, seed 0 = split 1, epoch 0)
 
-Written 2026-12-10T11:26:43 by SSLMethods/measure.py. Labeled boxes are read only here. Pictures without a labeled object: 0. Shares add to 100 % in every line.
+Written 2026-12-10T15:20:23 by SSLMethods/measure.py. Pictures processed: 65,387 (every picture of the pool); pictures without any labeled object: 0. Labeled boxes are read only here.
+
+## Two-way count: is at least half of one labeled object in the crop?
+
+Per crop: the largest share of ONE labeled box that lies inside the crop (shares of different objects are never added). The first two number columns add to 100 %; the next two split the second one.
+
+| Method, crop placement | Pictures | Crops | at least 50 % of a box | less than 50 % of every box, or no object | of which: less than 50 % of every box | of which: no labeled object | crop center on an object, yet under 50 % of its box | two or more objects at 50 % or more |
+|---|---|---|---|---|---|---|---|---|
+| DINO, random crops | 65,387 | small crops (96 px), 523,096 | 40.9 % | 59.1 % | 45.4 % | 13.7 % | 13.9 % | 0.0 % |
+| DINO, random crops | 65,387 | large crops (224 px), 130,774 | 97.2 % | 2.8 % | 2.7 % | 0.1 % | 0.3 % | 0.0 % |
+| DINO, random crops | 65,387 | all crops, 653,870 | 52.1 % | 47.9 % | 36.9 % | 11.0 % | 11.1 % | 0.0 % |
+| DINO, brightness rule | 65,387 | small crops (96 px), 523,096 | 57.0 % | 43.0 % | 33.1 % | 9.9 % | 16.5 % | 0.0 % |
+| DINO, brightness rule | 65,387 | large crops (224 px), 130,774 | 96.8 % | 3.2 % | 3.1 % | 0.1 % | 0.4 % | 0.0 % |
+| DINO, brightness rule | 65,387 | all crops, 653,870 | 65.0 % | 35.0 % | 27.1 % | 8.0 % | 13.3 % | 0.0 % |
+| LeJEPA, random crops | 65,387 | large crops (224 px), 523,096 | 92.8 % | 7.2 % | 6.8 % | 0.4 % | 1.2 % | 0.0 % |
+| LeJEPA, brightness rule | 65,387 | large crops (224 px), 523,096 | 93.6 % | 6.4 % | 5.9 % | 0.5 % | 1.2 % | 0.0 % |
+| SparK, random crops | 65,387 | large crops (224 px), 65,387 | 100.0 % | 0.0 % | 0.0 % | 0.0 % | 0.0 % | 0.0 % |
+| SparK, brightness rule (measured only, not a run) | 65,387 | large crops (224 px), 65,387 | 99.9 % | 0.1 % | 0.1 % | 0.0 % | 0.0 % | 0.0 % |
+
+## Five-way label (the earlier measurement; shares add to 100 % in every line)
+
+Checked in this order: crop center inside a labeled box = object in the middle; else at least 50 % of one box inside = whole object, off-center; else any overlap with a box = part of an object only; else (no box touched) a bright cluster of 16 or more pixels = bright, no labeled object; else plain background. So plain background means no labeled box touched at all and nothing bright.
 
 | Method, crop placement | Crops | object in the middle | whole object, off-center | part of an object only | bright, no labeled object | plain background | crop side px 5 / 50 / 95 % |
 |---|---|---|---|---|---|---|---|
@@ -15,7 +36,7 @@ Written 2026-12-10T11:26:43 by SSLMethods/measure.py. Labeled boxes are read onl
 | SparK, random crops | large crops (224 px), 65,387 | 61.0 % | 39.0 % | 0.0 % | 0.0 % | 0.0 % | 106 / 113 / 123 |
 | SparK, brightness rule (measured only, not a run) | large crops (224 px), 65,387 | 66.5 % | 33.4 % | 0.1 % | 0.0 % | 0.0 % | 106 / 113 / 123 |
 
-SparK only: what its 49 patches per crop show (it must redraw a random 60 % of them):
+## SparK only: what its 49 patches per crop show (it must redraw a random 60 % of them)
 
 | Method, crop placement | Patches | touches a labeled object | bright, no labeled object | plain background |
 |---|---|---|---|---|

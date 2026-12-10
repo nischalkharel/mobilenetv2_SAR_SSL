@@ -51,9 +51,22 @@ object already.
 
 ## Crop measurement (complete for two picture sets)
 
-`python SSLMethods/measure.py --pool sardet` replays the exact crops of epoch 0, repeat 1, and gives each crop one
-of five labels (the code of `CropPlacement/measure.py`). The DINO lines reproduce the earlier measurement exactly
-(40.7 % and 8.4 % plain background on SARDet-100K), which checks the replay. Numbers: `outputs/measure/*.md`.
+`python SSLMethods/measure.py --pool sardet` replays the exact crops of one epoch (default the first), repeat 1, for
+every picture of the pool. Crop positions depend only on the repeat's seed, the epoch number and the picture, never
+on the network, so the epoch only changes which random draws are counted (`--epoch 37` was measured as a check and
+gives the same shares within 0.1 point on SARDet-100K and 0.3 point on ATRNet-STAR). Numbers: `outputs/measure/*.md`.
+
+Two counts per crop:
+
+1. **Two-way (the headline).** For every labeled box, the share of that box's area inside the crop; the crop keeps
+   the largest share (one object at a time, shares of different objects are never added). "At least 50 % of a box"
+   or "less than 50 % of every box, or no object" (the latter split into "touches a box" and "no labeled object").
+   Example: 10 % of object A and 41 % of object B = less than 50 %. Two objects at 55 % each = one crop with at
+   least 50 % (how often two or more objects reach 50 % is its own column).
+2. **Five labels** (the code of `CropPlacement/measure.py`, checked in this order): crop center inside a box; else
+   at least 50 % of one box inside; else any overlap; else no box touched but a bright cluster; else plain
+   background. The DINO lines reproduce the earlier measurement exactly (40.7 % and 8.4 % plain background on
+   SARDet-100K), which checks the replay.
 
 ## Checks run on the PC (2026-12-10)
 
