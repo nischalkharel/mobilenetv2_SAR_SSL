@@ -12,9 +12,10 @@ a straight-line classifier on top. Tick a box when its numbers are on the tracke
 ## 2. SSL on ATRNet-STAR's own chips, each technique
 
 - [x] DINO: fine-tuned 34.7 / 56.7 / 77.8, frozen 30.3 / 43.1 / 56.5
-- [ ] LeJEPA: 3 SSL runs on CRC (built, not run)
-- [ ] SparK: 3 SSL runs on CRC (built, not run)
-- [ ] Fine-tune and frozen test of both (scripts ready)
+- [x] Early runs (October, 100 epochs instead of 144, same SSL seed in every repeat, fine-tuned only):
+      DINO 35.1 / 56.5 / 77.6, LeJEPA 36.2 / 56.6 / 75.5, SparK 24.6 / 50.3 / 74.6
+- [ ] Decide: quote the early LeJEPA and SparK runs with that note, or rerun at 144 epochs (6 runs, built, not run)
+- [ ] Frozen test of LeJEPA and SparK on own chips (missing either way)
 
 ## 3. SSL on other datasets, tested on ATRNet-STAR, next to no SSL
 
