@@ -14,14 +14,16 @@ a straight-line classifier on top. Tick a box when its numbers are on the tracke
 - [x] DINO: fine-tuned 34.7 / 56.7 / 77.8, frozen 30.3 / 43.1 / 56.5
 - [x] Early runs (October, 100 epochs instead of 144, same SSL seed in every repeat, fine-tuned only):
       DINO 35.1 / 55.9 / 77.6, LeJEPA 36.2 / 56.6 / 75.5, SparK 24.6 / 50.3 / 74.6
-- [ ] Decide: quote the early LeJEPA and SparK runs with that note, or rerun at 144 epochs (6 runs, built, not run)
-- [ ] Frozen test of LeJEPA and SparK on own chips (missing either way)
+- [x] Decided 2026-12-10: use clean runs only. The early runs above stay as a side note, not in the main table
+- [ ] LeJEPA and SparK, clean reruns at 144 epochs: 6 SSL runs on CRC (built, not run)
+- [ ] Fine-tune and frozen test of both (scripts ready)
 
 ## 3. SSL on other datasets, tested on ATRNet-STAR, next to no SSL
 
 - [x] DINO, SSL on SARDet-100K: fine-tuned 23.3 / 46.5 / 73.5, frozen 16.2 / 23.5 / 33.7
 - [x] DINO, SSL on FAIR-CSAR: fine-tuned 24.1 / 47.4 / 74.4, frozen 17.6 / 25.9 / 36.2
 - [ ] LeJEPA, SSL on SARDet-100K and on FAIR-CSAR: 6 runs (built, not run)
+      (November runs exist but used our own fixed-window crops, not the published crop recipe, so they do not count)
 - [ ] SparK, SSL on SARDet-100K and on FAIR-CSAR: 6 runs (built, not run)
 - [ ] Fine-tune and frozen test of those 12 networks
 - [ ] One chart: no SSL, own chips, SARDet-100K, FAIR-CSAR, for all three techniques
