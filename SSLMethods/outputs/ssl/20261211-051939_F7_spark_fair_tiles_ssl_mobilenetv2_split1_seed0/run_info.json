@@ -1,0 +1,166 @@
+{
+  "kind": "ssl",
+  "status": "completed",
+  "started": "2026-12-11T05:19:39",
+  "run_dir": "/ihome/ageorge/nik96/mobilenetv2_SAR_SSL/SSLMethods/outputs/ssl/20261211-051939_F7_spark_fair_tiles_ssl_mobilenetv2_split1_seed0",
+  "config": {
+    "run_name": "F7_spark_fair_tiles_ssl_mobilenetv2",
+    "method": "spark_published_placed",
+    "common": {
+      "epochs": 500,
+      "batch_size": 64,
+      "seed_rule": "split - 1",
+      "num_workers": 8,
+      "export_rule": "final epoch, no selection",
+      "seed": 0
+    },
+    "views": {
+      "resize_rule": "detector_512",
+      "global_size": 224,
+      "local_size": 96,
+      "zoom_range": [
+        0.75,
+        1.33
+      ],
+      "hflip_p": 0.5,
+      "brightness": 0.4,
+      "contrast": 0.4,
+      "color_jitter_p": 0.0,
+      "blur_sigma": [
+        0.1,
+        2.0
+      ],
+      "solarization_p": 0.0
+    },
+    "_overrides": {
+      "epochs": 500,
+      "color_jitter_p": 0.0
+    },
+    "pool": "fair_tiles",
+    "spark_views": {
+      "blur_p": 0.0,
+      "_blur_note": "one 224 px crop per picture; the authors use crop + flip only, so no blur"
+    },
+    "crops": {
+      "placement": "random",
+      "spots_file": null,
+      "global_crops_scale": [
+        0.67,
+        1.0
+      ],
+      "crop_ratio": [
+        0.75,
+        1.3333333333333333
+      ],
+      "global_crop_size": 224,
+      "spot_offset_range": [
+        0.25,
+        0.75
+      ],
+      "_note": "area 67-100 % of the picture = the authors' pretrain/utils/imagenet.py; ratio 3/4-4/3 = torchvision default"
+    },
+    "spark": {
+      "mask_ratio": 0.6,
+      "densify_norm": "bn",
+      "_densify_note": "set explicitly: the authors' arg_util.py leaves it EMPTY (no normalisation) for any model name without 'resnet'/'convnext'",
+      "decoder_width": 768,
+      "recon_channels": 1,
+      "_recon_note": "1 = reconstruct the single SAR channel (A3 change); 3 = the authors' literal target, which here would include the per-channel ImageNet offsets (CHANGES.md)",
+      "precision": "fp32",
+      "_precision_note": "true float32: TF32 is switched OFF for cudnn and matmul in SparKMethod.build (flags recorded in run output and the export)"
+    },
+    "optim": {
+      "optimizer": "lamb",
+      "base_lr": 0.0002,
+      "_lr_note": "peak lr = base_lr x batch_size / 256 = 5e-5 at the shared batch 64 (the authors' rule, arg_util.py L132; paper Section 4.1)",
+      "beta2": 0.95,
+      "_beta2_note": "set explicitly: arg_util.py leaves beta2 = 0.0 for any model name without 'resnet'/'convnext'",
+      "weight_decay": 0.04,
+      "weight_decay_end": 0.2,
+      "max_grad_norm": 5.0,
+      "warmup_epochs": 12.5,
+      "_warmup_note": "12.5 of 500 epochs = 3712 steps, the same share of training as the SARDet-100K value (2.5 of 100 epochs)"
+    },
+    "smoke": false
+  },
+  "git": {
+    "commit": "ad35aa55b6e6303439851bef72a565a35e78d9f4",
+    "branch": "SmokeTest_Mobilenet_with_DINO",
+    "uncommitted_changes": true
+  },
+  "environment": {
+    "python": "3.13.16",
+    "torch": "2.10.0+cu128",
+    "platform": "Linux-5.14.0-503.22.1.el9_5.x86_64-x86_64-with-glibc2.34",
+    "hostname": "gpu-n49.crc.pitt.edu",
+    "cpu_count": 64,
+    "slurm_job_id": "4921065",
+    "cuda_available": true,
+    "torchvision": "0.25.0+cu128",
+    "gpu": "NVIDIA A100-PCIE-40GB",
+    "gpu_memory_gb": 39.5
+  },
+  "dataset_root": "/ix/ageorge/nik96/data/SARDet_100K",
+  "split": 1,
+  "command": "SSLMethods/train_ssl.py --config SSLMethods/configs/F7_spark_fair_tiles.json",
+  "method": "spark_published_placed",
+  "initialization": {
+    "kind": "imagenet",
+    "file": "/ix/ageorge/nik96/data/mobilenet_v2_imagenet1k_v2.pth",
+    "sha256": "1f19491f7357621f8e418089d3f596c54b18cbd1f567da83b98135a4a707fc35"
+  },
+  "checkpoint_rule": "final epoch, fixed in advance; the SSL loss never selects a checkpoint",
+  "export_rule": "encoder (MobileNetV2 features), final epoch",
+  "views_per_image": 1,
+  "view_plan": {
+    "recipe": "the method's published crop recipe: torchvision RandomResizedCrop on the original picture (CropPlacement/crop_data.py), all crops at the global size",
+    "plan": [
+      [
+        "global",
+        1,
+        0.0
+      ]
+    ],
+    "placement": "random",
+    "global_crops_scale": [
+      0.67,
+      1.0
+    ],
+    "crop_ratio": [
+      0.75,
+      1.3333333333333333
+    ],
+    "global_crop_size": 224,
+    "spot_offset_range": [
+      0.25,
+      0.75
+    ]
+  },
+  "cost": {
+    "epochs_done": 500,
+    "optimizer_steps": 148500,
+    "images_seen": 9504000,
+    "view_forwards": 9504000,
+    "train_minutes": 1006.33,
+    "gpu_hours": 16.772,
+    "peak_gpu_memory_gb": 12.64
+  },
+  "view_box_coverage": {
+    "note": "crop content is measured by CropPlacement/measure_crops.py on the whole pool (exact replay), not here"
+  },
+  "schedule_fingerprint": "d1e426756239d2fae7eeee03b5ada7f67e49da341920590a3c0d74e91f822d4a",
+  "steps_per_epoch": 297,
+  "total_steps": 148500,
+  "num_trainable_parameters": 26803521,
+  "measured_seconds_per_step": 0.3841,
+  "estimated_hours_for_all_epochs": 15.84,
+  "exported_backbone": {
+    "file": "backbone_epoch500.pth",
+    "state_sha256": "fb869b42c63c1b020afa5fd9134be477ace6b82259e6160da73d73697ed73546",
+    "file_sha256": "0e45f491cd7f3912b6812b1105e32958ef868badd71780339479a577107f6e3e",
+    "num_tensors": 312
+  },
+  "finished": "2026-12-11T22:19:41",
+  "wall_minutes": 1020.03,
+  "peak_gpu_memory_gb": 12.64
+}

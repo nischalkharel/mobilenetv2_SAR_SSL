@@ -1,0 +1,187 @@
+{
+  "status": "completed",
+  "started": "2026-12-12T17:50:35",
+  "environment": {
+    "python": "3.13.16",
+    "torch": "2.10.0+cu128",
+    "torchvision": "0.25.0+cu128",
+    "platform": "Linux-5.14.0-503.22.1.el9_5.x86_64-x86_64-with-glibc2.34",
+    "device": "cuda",
+    "cpu_threads": 1,
+    "gpu": "NVIDIA A100-PCIE-40GB"
+  },
+  "git": {
+    "commit": "9a1c47c3725e57330aa649b282a48e3800a51bb5",
+    "uncommitted_changes": true
+  },
+  "model_selection": "epoch with highest validation accuracy (earliest on ties)",
+  "initialization": {
+    "type": "backbone_checkpoint",
+    "file": "/ihome/ageorge/nik96/mobilenetv2_SAR_SSL/SSLMethods/outputs/ssl/20261211-063744_V5_lejepa_atrnet_ssl_mobilenetv2_split3_seed2/backbone_epoch144.pth",
+    "sha256": "6db35b8b9ff8a5464c51ec6967816ef6e209ef9354082c5660bc9cbf09d6e684",
+    "ssl_record": {
+      "ssl_method": "lejepa_published_placed",
+      "ssl_run_dir": "/ihome/ageorge/nik96/mobilenetv2_SAR_SSL/SSLMethods/outputs/ssl/20261211-063744_V5_lejepa_atrnet_ssl_mobilenetv2_split3_seed2",
+      "ssl_epoch": 144,
+      "ssl_epochs_planned": 144,
+      "ssl_seed": 2,
+      "split": 3,
+      "ssl_config": {
+        "run_name": "V5_lejepa_atrnet_ssl_mobilenetv2",
+        "method": "lejepa_published_placed",
+        "common": {
+          "epochs": 144,
+          "batch_size": 64,
+          "seed_rule": "split - 1",
+          "num_workers": 8,
+          "export_rule": "final epoch, no selection",
+          "seed": 2
+        },
+        "views": {
+          "resize_rule": "detector_512",
+          "global_size": 224,
+          "local_size": 96,
+          "zoom_range": [
+            0.75,
+            1.33
+          ],
+          "hflip_p": 0.5,
+          "brightness": 0.4,
+          "contrast": 0.4,
+          "color_jitter_p": 0.8,
+          "blur_sigma": [
+            0.1,
+            2.0
+          ],
+          "solarization_p": 0.0
+        },
+        "_overrides": {
+          "epochs": 144
+        },
+        "pool": "atrnet",
+        "lejepa_views": {
+          "n_global_views": 8,
+          "_views_note": "8 crops, all at 224 px (paper Section 5.1: for non-ViT backbones all views are global); no small crops",
+          "blur_p": 0.5
+        },
+        "crops": {
+          "placement": "random",
+          "spots_file": null,
+          "global_crops_scale": [
+            0.3,
+            1.0
+          ],
+          "crop_ratio": [
+            0.75,
+            1.3333333333333333
+          ],
+          "global_crop_size": 224,
+          "spot_offset_range": [
+            0.25,
+            0.75
+          ],
+          "_note": "area 30-100 % of the picture = the authors' README global views; ratio 3/4-4/3 = torchvision default; spot_offset_range: where the spot sits inside a placed crop"
+        },
+        "lejepa": {
+          "proj_hidden_dim": 2048,
+          "proj_dim": 512,
+          "lamb": 0.05,
+          "num_slices": 1024,
+          "t_max": 3.0,
+          "n_points": 17
+        },
+        "optim": {
+          "optimizer": "adamw",
+          "lr": 0.0005,
+          "_lr_note": "absolute value from the authors' README (5e-4); NOT scaled with the batch size, unlike DINO",
+          "weight_decay": 0.0005,
+          "warmup_epochs": 1.44,
+          "warmup_start_factor": 0.01,
+          "final_lr_ratio": 0.001,
+          "precision": "bf16",
+          "_warmup_note": "1.44 of 144 epochs = 1470 steps, the same share of training as the SARDet-100K value (1 of 100 epochs)"
+        },
+        "smoke": false
+      },
+      "ssl_manifest": {
+        "pool": "atrnet",
+        "ssl_pool_csv": "/ihome/ageorge/nik96/mobilenetv2_SAR_SSL/preprocessing_dataset/split3/ssl_training_data.csv",
+        "csv_sha256": "58c0f0abb23c481e44727ebc32986c6d47544d8c00d7af7a0dac91ef705967cb",
+        "columns_available_to_the_method": [
+          "relative_path"
+        ],
+        "note": "chips of the official train folder only; validation and labeled chips of the split are excluded by the CSV; the test folder is never read by SSL",
+        "pool_dataset": "ATRNet-STAR SOC-40 train chips (the split's ssl_training_data.csv, as used by A1)",
+        "used_file_list_sha256": "726103a6c6c1b5fb774c407c884ccbfd885dfdac20388c5c84d51e5ebd372b8b",
+        "num_images": 65400,
+        "labels_used": "none",
+        "labels_read_for_diagnostic_only": "view_box_coverage and region_box_diagnostic: GT boxes of up to 300 pool images, logged in run_info / manifests.json, never seen by training",
+        "regions": {
+          "pool": "atrnet",
+          "placement": "random",
+          "sha256": null,
+          "spot_file": null,
+          "crop_recipe": {
+            "recipe": "the method's published crop recipe: torchvision RandomResizedCrop on the original picture (CropPlacement/crop_data.py), all crops at the global size",
+            "plan": [
+              [
+                "global",
+                8,
+                0.5
+              ]
+            ],
+            "placement": "random",
+            "global_crops_scale": [
+              0.3,
+              1.0
+            ],
+            "crop_ratio": [
+              0.75,
+              1.3333333333333333
+            ],
+            "global_crop_size": 224,
+            "spot_offset_range": [
+              0.25,
+              0.75
+            ]
+          },
+          "augmentation_after_crop": {
+            "hflip_p": 0.5,
+            "color_jitter_p": 0.8,
+            "brightness": 0.4,
+            "contrast": 0.4,
+            "blur_sigma": [
+              0.1,
+              2.0
+            ]
+          }
+        }
+      },
+      "ssl_cost": {
+        "epochs_done": 144,
+        "optimizer_steps": 147024,
+        "images_seen": 9409536,
+        "view_forwards": 75276288,
+        "train_minutes": 915.48,
+        "gpu_hours": 15.258,
+        "peak_gpu_memory_gb": 19.8
+      },
+      "initialization_before_ssl": {
+        "kind": "imagenet",
+        "file": "/ix/ageorge/nik96/data/mobilenet_v2_imagenet1k_v2.pth",
+        "sha256": "1f19491f7357621f8e418089d3f596c54b18cbd1f567da83b98135a4a707fc35"
+      },
+      "exported": {
+        "which": "encoder (single network)",
+        "excluded_from_export": "projector, optimizer, SIGReg step"
+      },
+      "num_tensors": 312,
+      "state_sha256": "bbb21b29d970e5752318cca53554fd1ea3f3532f8983872c6ff6a74faab5eacc"
+    }
+  },
+  "num_parameters": 2275112,
+  "finished": "2026-12-12T17:52:27",
+  "train_minutes": 1.64,
+  "best_epoch": 25,
+  "best_val_acc": 0.36500000953674316
+}

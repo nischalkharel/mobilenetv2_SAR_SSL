@@ -1,0 +1,163 @@
+{
+  "kind": "ssl",
+  "status": "completed",
+  "started": "2026-12-11T09:15:28",
+  "run_dir": "/ihome/ageorge/nik96/mobilenetv2_SAR_SSL/SSLMethods/outputs/ssl/20261211-091528_F6_lejepa_brightness_fair_tiles_ssl_mobilenetv2_split1_seed0",
+  "config": {
+    "run_name": "F6_lejepa_brightness_fair_tiles_ssl_mobilenetv2",
+    "method": "lejepa_published_placed",
+    "common": {
+      "epochs": 500,
+      "batch_size": 64,
+      "seed_rule": "split - 1",
+      "num_workers": 8,
+      "export_rule": "final epoch, no selection",
+      "seed": 0
+    },
+    "views": {
+      "resize_rule": "detector_512",
+      "global_size": 224,
+      "local_size": 96,
+      "zoom_range": [
+        0.75,
+        1.33
+      ],
+      "hflip_p": 0.5,
+      "brightness": 0.4,
+      "contrast": 0.4,
+      "color_jitter_p": 0.8,
+      "blur_sigma": [
+        0.1,
+        2.0
+      ],
+      "solarization_p": 0.0
+    },
+    "_overrides": {
+      "epochs": 500
+    },
+    "pool": "fair_tiles",
+    "lejepa_views": {
+      "n_global_views": 8,
+      "_views_note": "8 crops, all at 224 px (paper Section 5.1: for non-ViT backbones all views are global); no small crops",
+      "blur_p": 0.5
+    },
+    "crops": {
+      "placement": "spots",
+      "spots_file": "brightness_fair_tiles.npz",
+      "global_crops_scale": [
+        0.3,
+        1.0
+      ],
+      "crop_ratio": [
+        0.75,
+        1.3333333333333333
+      ],
+      "global_crop_size": 224,
+      "spot_offset_range": [
+        0.25,
+        0.75
+      ],
+      "_note": "area 30-100 % of the picture = the authors' README global views; ratio 3/4-4/3 = torchvision default; spot_offset_range: where the spot sits inside a placed crop"
+    },
+    "lejepa": {
+      "proj_hidden_dim": 2048,
+      "proj_dim": 512,
+      "lamb": 0.05,
+      "num_slices": 1024,
+      "t_max": 3.0,
+      "n_points": 17
+    },
+    "optim": {
+      "optimizer": "adamw",
+      "lr": 0.0005,
+      "_lr_note": "absolute value from the authors' README (5e-4); NOT scaled with the batch size, unlike DINO",
+      "weight_decay": 0.0005,
+      "warmup_epochs": 5,
+      "warmup_start_factor": 0.01,
+      "final_lr_ratio": 0.001,
+      "precision": "bf16",
+      "_warmup_note": "5 of 500 epochs = 1485 steps, the same share of training as the SARDet-100K value (1 of 100 epochs)"
+    },
+    "smoke": false
+  },
+  "git": {
+    "commit": "9a1c47c3725e57330aa649b282a48e3800a51bb5",
+    "branch": "SmokeTest_Mobilenet_with_DINO",
+    "uncommitted_changes": true
+  },
+  "environment": {
+    "python": "3.13.16",
+    "torch": "2.10.0+cu128",
+    "platform": "Linux-5.14.0-503.22.1.el9_5.x86_64-x86_64-with-glibc2.34",
+    "hostname": "gpu-n43.crc.pitt.edu",
+    "cpu_count": 64,
+    "slurm_job_id": "4921192",
+    "cuda_available": true,
+    "torchvision": "0.25.0+cu128",
+    "gpu": "NVIDIA A100-PCIE-40GB",
+    "gpu_memory_gb": 39.5
+  },
+  "dataset_root": "/ix/ageorge/nik96/data/SARDet_100K",
+  "split": 1,
+  "command": "SSLMethods/train_ssl.py --config SSLMethods/configs/F6_lejepa_brightness_fair_tiles.json",
+  "method": "lejepa_published_placed",
+  "initialization": {
+    "kind": "imagenet",
+    "file": "/ix/ageorge/nik96/data/mobilenet_v2_imagenet1k_v2.pth",
+    "sha256": "1f19491f7357621f8e418089d3f596c54b18cbd1f567da83b98135a4a707fc35"
+  },
+  "checkpoint_rule": "final epoch, fixed in advance; the SSL loss never selects a checkpoint",
+  "export_rule": "encoder backbone (the single network; no teacher), final epoch",
+  "views_per_image": 8,
+  "view_plan": {
+    "recipe": "the method's published crop recipe: torchvision RandomResizedCrop on the original picture (CropPlacement/crop_data.py), all crops at the global size",
+    "plan": [
+      [
+        "global",
+        8,
+        0.5
+      ]
+    ],
+    "placement": "spots",
+    "global_crops_scale": [
+      0.3,
+      1.0
+    ],
+    "crop_ratio": [
+      0.75,
+      1.3333333333333333
+    ],
+    "global_crop_size": 224,
+    "spot_offset_range": [
+      0.25,
+      0.75
+    ]
+  },
+  "cost": {
+    "epochs_done": 500,
+    "optimizer_steps": 148500,
+    "images_seen": 9504000,
+    "view_forwards": 76032000,
+    "train_minutes": 951.96,
+    "gpu_hours": 15.866,
+    "peak_gpu_memory_gb": 19.8
+  },
+  "view_box_coverage": {
+    "note": "crop content is measured by CropPlacement/measure_crops.py on the whole pool (exact replay), not here"
+  },
+  "schedule_fingerprint": "c6fae5aa8207e6317076aab41730d1691b69c5d13809385dd9dba4a6356cc47a",
+  "steps_per_epoch": 297,
+  "total_steps": 148500,
+  "num_trainable_parameters": 10100992,
+  "measured_seconds_per_step": 0.3655,
+  "estimated_hours_for_all_epochs": 15.08,
+  "exported_backbone": {
+    "file": "backbone_epoch500.pth",
+    "state_sha256": "7a8568d3f80835880fbe68dcfa914d6a125fa4c4736fd318df2ee7cb8184e7ea",
+    "file_sha256": "99b1de326e766f42d5c3a95da66811af358b62d5e096c4af782607bdaf6d905c",
+    "num_tensors": 312
+  },
+  "finished": "2026-12-12T01:16:49",
+  "wall_minutes": 961.34,
+  "peak_gpu_memory_gb": 19.8
+}
