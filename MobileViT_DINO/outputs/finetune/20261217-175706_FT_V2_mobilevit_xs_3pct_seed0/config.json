@@ -1,0 +1,46 @@
+{
+  "run_name": "FT_V2_mobilevit_xs_3pct",
+  "_note": "MobileViT-XS fine-tune. 'data' and 'train' are SARDet_to_ATR/config_finetune.json unchanged (the MobileNetV2 fine-tune settings); only the network and the labeled set named below differ.",
+  "init": {
+    "type": "backbone_checkpoint",
+    "backbone_checkpoint": "/ihome/ageorge/nik96/mobilenetv2_SAR_SSL/MobileViT_DINO/outputs/ssl/20261215-060919_V2_brightness_atrnet_ssl_mobilevit_xs_split1_seed0/backbone_epoch144.pth"
+  },
+  "data": {
+    "train_csv": "labeled_set.csv",
+    "val_csv": "validation.csv",
+    "input_size": 224,
+    "normalize_mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "normalize_std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "augment_hflip_p": 0.5,
+    "augment_translate_pad": 8,
+    "cache_in_memory": true,
+    "num_workers": 0
+  },
+  "train": {
+    "seed": 0,
+    "epochs": 30,
+    "batch_size": 64,
+    "optimizer": "adamw",
+    "lr": 0.0005,
+    "weight_decay": 0.01,
+    "scheduler": "cosine",
+    "device": "cuda",
+    "log_every_batches": 25,
+    "_note": "Same values as Experiments/Baseline/config.json (A0) and the A1/A2/A3 fine-tunes; only the backbone initialization differs."
+  },
+  "architecture": "mobilevit_xs",
+  "ssl": {
+    "ssl_pictures": "ATRNet-STAR chips",
+    "crops": "bright-spot crops",
+    "ssl_run": "V2_brightness_atrnet_ssl_mobilevit_xs"
+  },
+  "smoke": false
+}
